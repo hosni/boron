@@ -8,7 +8,7 @@ description: >-
 # تقویم‌ها
 
 بورون درایورهای حسابی (PHP خالص) و ICU (`ext-intl`) دارد. درایور سفارشی را از طریق
-[`CalendarRegistry`](./api/calendar-registry.md) ثبت کنید.
+[`CalendarRegistry`](../api/calendar-registry.md) ثبت کنید.
 
 ## درایورهای داخلی
 

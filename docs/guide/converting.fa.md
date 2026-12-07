@@ -8,7 +8,7 @@ description: >-
 # تبدیل
 
 هر لحظهٔ `Boron\Carbon` را به تقویم دیگر تصویر کنید. timestamp عوض نمی‌شود؛ یک
-[`CalendarDate`](./api/calendar-date.md) تغییرناپذیر برای سال/ماه/روز می‌گیرید.
+[`CalendarDate`](../api/calendar-date.md) تغییرناپذیر برای سال/ماه/روز می‌گیرید.
 
 ```php
 use Boron\Carbon;

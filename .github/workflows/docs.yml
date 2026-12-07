@@ -38,6 +38,7 @@ jobs:
       - name: Build site
         env:
           SITE_URL: https://hosni.github.io/boron/
+          NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build --strict
 
       - name: Upload Pages artifact

@@ -7,7 +7,7 @@ description: >-
 
 # تقویم‌های سفارشی
 
-[`Boron\Calendars\CalendarInterface`](./api/calendar-drivers.md) را پیاده کنید یا
+[`Boron\Calendars\CalendarInterface`](../api/calendar-drivers.md) را پیاده کنید یا
 از غلاف ICU برای هر کلیدواژهٔ ICU استفاده کنید.
 
 ```php
