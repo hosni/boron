@@ -1,9 +1,0 @@
-/* Keep Persian/Arabic body text readable when Latin code tokens appear mid-line. */
-.md-typeset {
-  word-break: break-word;
-}
-
-/* Avoid huge author/credit styling — footer and Author page stay quiet. */
-.md-footer-meta__item--author a {
-  opacity: 0.9;
-}

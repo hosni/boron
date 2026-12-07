@@ -1,3 +1,7 @@
+# Deploy VitePress docs to GitHub Pages (https://hosni.github.io/boron).
+#
+# Repo settings: Settings → Pages → Source = GitHub Actions.
+
 name: Docs
 
 on:
@@ -5,9 +9,14 @@ on:
     branches: [master, docs-rewrite]
     paths:
       - "docs/**"
-      - "mkdocs.yml"
-      - ".readthedocs.yaml"
-      - "docs/requirements.txt"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -22,37 +31,47 @@ concurrency:
 
 jobs:
   build:
+    name: Build VitePress
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: docs/requirements.txt
+          node-version: "20"
+          cache: npm
 
-      - name: Install MkDocs
-        run: pip install -r docs/requirements.txt
+      - name: Install dependencies
+        run: npm ci || npm install
 
-      - name: Build site
+      - name: Build docs
+        run: npm run docs:build
         env:
-          SITE_URL: https://hosni.github.io/boron/
-          NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build --strict
+          DOCS_BASE: /boron/
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: docs/.vitepress/dist
 
   deploy:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy Pages
+        id: deployment
         uses: actions/deploy-pages@v4

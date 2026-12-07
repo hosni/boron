@@ -13,7 +13,7 @@ Jalali/Shamsi, Hijri, and Gregorian.**
 Install once, keep the Carbon API, convert and format at the UI boundary.
 (The periodic-table nod next to Carbon is only the name — see the docs intro.)
 
-**Docs:** [hosni.github.io/boron](https://hosni.github.io/boron/) ·
+**Docs:** [English](https://hosni.github.io/boron/en/) · [فارسی](https://hosni.github.io/boron/fa/) · [العربية](https://hosni.github.io/boron/ar/) · [README فارسی](README.fa.md)
 [Read the Docs](https://boron.readthedocs.io/) ·
 [فارسی](https://hosni.github.io/boron/fa/) ·
 [العربية](https://hosni.github.io/boron/ar/) ·

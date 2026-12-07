@@ -11,3 +11,7 @@ composer.phar
 /venv/
 __pycache__/
 *.py[cod]
+/node_modules/
+/docs/.vitepress/cache/
+/docs/.vitepress/dist/
+
