@@ -1,7 +1,7 @@
 # بورون
 
 [![Tests](https://github.com/hosni/boron/actions/workflows/tests.yml/badge.svg)](https://github.com/hosni/boron/actions/workflows/tests.yml)
-[![Docs](https://readthedocs.org/projects/boron/badge/?version=latest)](https://boron.readthedocs.io/fa/latest/?badge=latest)
+[![Docs](https://readthedocs.org/projects/boron/badge/?version=latest)](https://boron.readthedocs.io/fa/latest/)
 [![Latest Version](https://img.shields.io/packagist/v/boron/carbon.svg?label=packagist)](https://packagist.org/packages/boron/carbon)
 [![PHP Version](https://img.shields.io/packagist/php-v/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
 [![Total Downloads](https://img.shields.io/packagist/dt/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
@@ -12,7 +12,7 @@
 > بورون (B) عنصر **۵** جدول تناوبی است. کربن (C) عنصر **۶**.
 > بورون درست کنار کربن نشسته — کمی سبک‌تر، و تقویم‌های بیشتری می‌شناسد. :)
 
-**مستندات:** [boron.readthedocs.io](https://boron.readthedocs.io/fa/latest/) · [English README](README.md)
+**مستندات:** [فارسی](https://boron.readthedocs.io/fa/latest/) · [English](https://boron.readthedocs.io/en/latest/) · [العربية](https://boron.readthedocs.io/ar/latest/) · [README انگلیسی](README.md)
 
 بورون یک **سامانهٔ چندتقویمی** روی Carbon اضافه می‌کند: جلالی (شمسی / هجری شمسی)،
 هجری قمری و میلادی، با تبدیل آزادانه بین آن‌ها. کل قابلیت‌های کربن را دارید —

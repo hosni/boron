@@ -1,8 +1,10 @@
-# Read the Docs — VitePress build
+# Read the Docs — VitePress build (one RTD project per language)
 # https://docs.readthedocs.com/platform/stable/intro/vitepress.html
+# https://docs.readthedocs.com/platform/stable/localization.html
 #
-# One VitePress source is published here and on GitHub Pages.
-# Page slugs match (e.g. …/en/mental-model); RTD adds /<lang>/<version>/.
+# Parent project (English) + translation projects (fa, ar) share this repo.
+# READTHEDOCS_LANGUAGE selects which locale VitePress builds as the site root,
+# so URLs are /en/latest/, /fa/latest/, /ar/latest/ (not /en/latest/fa/).
 
 version: 2
 

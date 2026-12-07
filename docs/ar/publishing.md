@@ -1,18 +1,18 @@
 ---
 title: نشر المستندات
-description: انشر نفس وثائق VitePress على hosni.github.io/boron وboron.readthedocs.io بأسماء صفحات متطابقة.
+description: نشر وثائق Boron على GitHub Pages وRead the Docs على /en/latest و/fa/latest و/ar/latest.
 ---
 
 # نشر المستندات
 
-مشروع VitePress واحد هو **مصدر الوثائق الوحيد**، ويُنشر في المكانين:
+| المضيف | الإنجليزية | الفارسية | العربية |
+|---|---|---|---|
+| [GitHub Pages](https://hosni.github.io/boron/) | `/boron/` | `/boron/fa/` | `/boron/ar/` |
+| [Read the Docs](https://boron.readthedocs.io/) | `/en/latest/` | `/fa/latest/` | `/ar/latest/` |
 
-| المضيف | الدور | مثال |
-|---|---|---|
-| [GitHub Pages](https://hosni.github.io/boron/) | العنوان الأساسي / العلامة الشخصية | `https://hosni.github.io/boron/ar/mental-model` |
-| [Read the Docs](https://boron.readthedocs.io/) | مرآة بإصدارات | `https://boron.readthedocs.io/en/latest/ar/mental-model` |
-
-أسماء الصفحات واحدة (`ar/mental-model` …). يضيف RTD البادئة `/<لغة>/<إصدار>/`.
+للحصول على `/fa/latest/` و`/ar/latest/` أنشئ **مشروع RTD لكل لغة** واربط مشروعي
+الفارسية والعربية كترجمات للمشروع الأب (الإنجليزية). التفاصيل في
+[صفحة Publishing الإنجليزية](https://hosni.github.io/boron/publishing).
 
 ## المعاينة المحلية
 
@@ -21,6 +21,6 @@ npm install
 npm run docs:dev
 ```
 
-- `http://127.0.0.1:5173/boron/en/`
-- `http://127.0.0.1:5173/boron/fa/`
-- `http://127.0.0.1:5173/boron/ar/`
+- الإنجليزية: `http://127.0.0.1:5173/boron/`
+- الفارسية: `http://127.0.0.1:5173/boron/fa/`
+- العربية: `http://127.0.0.1:5173/boron/ar/`

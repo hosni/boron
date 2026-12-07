@@ -1,19 +1,18 @@
 ---
 title: انتشار مستندات
-description: انتشار همان مستندات VitePress روی hosni.github.io/boron و boron.readthedocs.io با slug یکسان صفحات.
+description: انتشار مستندات بورون روی GitHub Pages و Read the Docs با نشانی‌های /en/latest و /fa/latest.
 ---
 
 # انتشار مستندات
 
-یک پروژهٔ VitePress **تنها منبع مستندات** است و در هر دو جا منتشر می‌شود:
+| میزبان | انگلیسی | فارسی | عربی |
+|---|---|---|---|
+| [GitHub Pages](https://hosni.github.io/boron/) | `/boron/` | `/boron/fa/` | `/boron/ar/` |
+| [Read the Docs](https://boron.readthedocs.io/) | `/en/latest/` | `/fa/latest/` | `/ar/latest/` |
 
-| میزبان | نقش | نمونه |
-|---|---|---|
-| [GitHub Pages](https://hosni.github.io/boron/) | نشانی اصلی / برند شخصی | `https://hosni.github.io/boron/fa/mental-model` |
-| [Read the Docs](https://boron.readthedocs.io/) | آینهٔ نسخه‌دار | `https://boron.readthedocs.io/en/latest/fa/mental-model` |
-
-نام صفحات یکی است (`fa/mental-model` و …). RTD پیشوند `/<زبان>/<نسخه>/` می‌گذارد؛
-GitHub Pages پایهٔ `/boron/` را دارد.
+برای `/fa/latest/` باید در RTD **یک پروژه به ازای هر زبان** بسازید و پروژه‌های
+فارسی و عربی را به‌عنوان Translation به پروژهٔ اصلی (انگلیسی) وصل کنید.
+جزئیات در [نسخهٔ انگلیسی Publishing](https://hosni.github.io/boron/publishing).
 
 ## پیش‌نمایش محلی
 
@@ -22,6 +21,6 @@ npm install
 npm run docs:dev
 ```
 
-- `http://127.0.0.1:5173/boron/en/`
-- `http://127.0.0.1:5173/boron/fa/`
-- `http://127.0.0.1:5173/boron/ar/`
+- انگلیسی: `http://127.0.0.1:5173/boron/`
+- فارسی: `http://127.0.0.1:5173/boron/fa/`
+- عربی: `http://127.0.0.1:5173/boron/ar/`

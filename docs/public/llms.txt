@@ -14,19 +14,19 @@ composer require boron/carbon
 
 Requirements: PHP ^8.1, Carbon ^3.0 (Laravel 11–13). Optional: ext-intl.
 
-## Docs (same page slugs on both hosts)
+## Docs
 
 Canonical (GitHub Pages):
 
-- https://hosni.github.io/boron/en/
+- https://hosni.github.io/boron/
 - https://hosni.github.io/boron/fa/
 - https://hosni.github.io/boron/ar/
 
-Read the Docs mirror (adds /lang/version/ before the same slugs):
+Read the Docs (one RTD project per language):
 
-- https://boron.readthedocs.io/en/latest/en/
-- https://boron.readthedocs.io/en/latest/fa/
-- https://boron.readthedocs.io/en/latest/ar/
+- https://boron.readthedocs.io/en/latest/
+- https://boron.readthedocs.io/fa/latest/
+- https://boron.readthedocs.io/ar/latest/
 
 Packagist: https://packagist.org/packages/boron/carbon  
 Source: https://github.com/hosni/boron  

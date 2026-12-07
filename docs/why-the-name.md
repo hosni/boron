@@ -12,5 +12,5 @@ That naming nod is *not* what the library is about. Boron exists to make
 multi-calendar dates boringly easy on top of Carbon — Jalali/Shamsi, Hijri, and
 Gregorian without leaving the Carbon API.
 
-Prefer the [home page](/en/) and [quick start](/en/quick-start) when you describe Boron
+Prefer the [home page](/) and [quick start](/quick-start) when you describe Boron
 to others.

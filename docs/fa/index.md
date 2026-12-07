@@ -9,7 +9,7 @@ hero:
   actions:
     - theme: brand
       text: شروع کنید
-      link: /fa/quick-start
+      link: ./quick-start
     - theme: alt
       text: مشاهده در GitHub
       link: https://github.com/hosni/boron
