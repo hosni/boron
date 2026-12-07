@@ -1,3 +1,43 @@
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/Vazirmatn-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --vp-c-brand-1: #0f766e;
   --vp-c-brand-2: #0d9488;
@@ -9,6 +49,20 @@
   --vp-home-hero-image-filter: blur(44px);
 }
 
+/* Vazirmatn (modern Vazir) for Persian & Arabic only */
+html[lang='fa-IR'],
+html[lang='ar'],
+html[dir='rtl'] {
+  --vp-font-family-base: 'Vazirmatn', 'Tahoma', 'Segoe UI', sans-serif;
+}
+
+html[lang='fa-IR'] body,
+html[lang='ar'] body,
+html[dir='rtl'] body {
+  font-family: var(--vp-font-family-base);
+  font-feature-settings: 'ss01';
+}
+
 [dir='rtl'] .vp-doc th,
 [dir='rtl'] .vp-doc td {
   text-align: start;
@@ -17,6 +71,7 @@
 [dir='rtl'] .vp-doc div[class*='language-'] {
   direction: ltr;
   text-align: left;
+  font-family: var(--vp-font-family-mono);
 }
 
 .boron-root-redirect .VPNav,
