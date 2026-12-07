@@ -1,0 +1,20 @@
+# Read the Docs — VitePress build
+# https://docs.readthedocs.com/platform/stable/intro/vitepress.html
+#
+# One VitePress source is published here and on GitHub Pages.
+# Page slugs match (e.g. …/en/mental-model); RTD adds /<lang>/<version>/.
+
+version: 2
+
+build:
+  os: ubuntu-24.04
+  tools:
+    nodejs: "20"
+  jobs:
+    install:
+      - npm ci
+    build:
+      html:
+        - npm run docs:build
+        - mkdir -p "$READTHEDOCS_OUTPUT/html"
+        - cp -a docs/.vitepress/dist/. "$READTHEDOCS_OUTPUT/html/"

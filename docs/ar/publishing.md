@@ -1,24 +1,18 @@
 ---
 title: نشر المستندات
-description: انشر وثائق بورون باستخدام VitePress على hosni.github.io/boron مع /en/ و/fa/ و/ar/.
+description: انشر نفس وثائق VitePress على hosni.github.io/boron وboron.readthedocs.io بأسماء صفحات متطابقة.
 ---
 
 # نشر المستندات
 
-تُبنى وثائق بورون باستخدام [VitePress](https://vitepress.dev/) (نفس أسلوب
-[EdgeTrust](https://hosni.github.io/laravel-edge-trust/)).
+مشروع VitePress واحد هو **مصدر الوثائق الوحيد**، ويُنشر في المكانين:
 
-| المضيف | الدور | الرابط |
+| المضيف | الدور | مثال |
 |---|---|---|
-| GitHub Pages | الوثائق العامة الأساسية | [https://hosni.github.io/boron/](https://hosni.github.io/boron/) |
+| [GitHub Pages](https://hosni.github.io/boron/) | العنوان الأساسي / العلامة الشخصية | `https://hosni.github.io/boron/ar/mental-model` |
+| [Read the Docs](https://boron.readthedocs.io/) | مرآة بإصدارات | `https://boron.readthedocs.io/en/latest/ar/mental-model` |
 
-| اللغة | المسار |
-|---|---|
-| English | `/boron/en/` |
-| فارسی | `/boron/fa/` |
-| العربية | `/boron/ar/` |
-
-الجذر `/boron/` يعيد التوجيه إلى `/boron/en/`.
+أسماء الصفحات واحدة (`ar/mental-model` …). يضيف RTD البادئة `/<لغة>/<إصدار>/`.
 
 ## المعاينة المحلية
 
@@ -27,7 +21,6 @@ npm install
 npm run docs:dev
 ```
 
-- الجذر: `http://127.0.0.1:5173/boron/`
-- الإنجليزية: `http://127.0.0.1:5173/boron/en/`
-- الفارسية: `http://127.0.0.1:5173/boron/fa/`
-- العربية: `http://127.0.0.1:5173/boron/ar/`
+- `http://127.0.0.1:5173/boron/en/`
+- `http://127.0.0.1:5173/boron/fa/`
+- `http://127.0.0.1:5173/boron/ar/`

@@ -146,20 +146,43 @@ const arLabels = {
   changelog: 'سجل التغييرات',
 }
 
-// GitHub Pages path. Local `vitepress dev` also uses this base.
-const base = process.env.DOCS_BASE
-  || (process.env.READTHEDOCS_CANONICAL_URL
-    ? new URL(process.env.READTHEDOCS_CANONICAL_URL).pathname.replace(/\/$/, '')
-    : '/boron/')
+// GH Pages: /boron/  |  RTD: /en/latest (from READTHEDOCS_CANONICAL_URL)  |  local default: /boron/
+function resolveBase(): string {
+  if (process.env.DOCS_BASE) {
+    return process.env.DOCS_BASE
+  }
+  if (process.env.READTHEDOCS_CANONICAL_URL) {
+    return new URL(process.env.READTHEDOCS_CANONICAL_URL).pathname.replace(/\/$/, '') || '/'
+  }
+  return '/boron/'
+}
+
+const resolvedBase = resolveBase()
+const base = resolvedBase.endsWith('/') ? resolvedBase : `${resolvedBase}/`
+const canonicalOrigin = 'https://hosni.github.io/boron'
 
 export default defineConfig({
-  base: base.endsWith('/') ? base : `${base}/`,
+  base,
   title: 'Boron',
   description:
     'Multi-calendar dates for PHP and Laravel — Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement.',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
+
+  // Prefer GitHub Pages as the SEO canonical host; RTD is a versioned mirror.
+  transformPageData(pageData) {
+    const relative = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '')
+    const path = relative === '' || relative === 'index'
+      ? '/'
+      : `/${relative}/`.replace(/\/+/g, '/')
+    const canonical = `${canonicalOrigin}${path === '/' ? '/' : path}`
+
+    pageData.frontmatter.head ??= []
+    pageData.frontmatter.head.push(['link', { rel: 'canonical', href: canonical }])
+  },
 
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
@@ -182,7 +205,7 @@ export default defineConfig({
           'Multi-calendar dates for PHP and Laravel — Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement.',
       },
     ],
-    ['meta', { property: 'og:url', content: 'https://hosni.github.io/boron/' }],
+    ['meta', { property: 'og:url', content: `${canonicalOrigin}/` }],
     [
       'script',
       { type: 'application/ld+json' },
@@ -192,7 +215,7 @@ export default defineConfig({
         name: 'Boron',
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'PHP 8.1+',
-        url: 'https://hosni.github.io/boron/en/',
+        url: `${canonicalOrigin}/en/`,
         downloadUrl: 'https://packagist.org/packages/boron/carbon',
         codeRepository: github,
         license: 'https://opensource.org/licenses/MIT',

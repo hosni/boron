@@ -13,11 +13,8 @@ Jalali/Shamsi, Hijri, and Gregorian.**
 Install once, keep the Carbon API, convert and format at the UI boundary.
 (The periodic-table nod next to Carbon is only the name — see the docs intro.)
 
-**Docs:** [English](https://hosni.github.io/boron/en/) · [فارسی](https://hosni.github.io/boron/fa/) · [العربية](https://hosni.github.io/boron/ar/) · [README فارسی](README.fa.md)
-[Read the Docs](https://boron.readthedocs.io/) ·
-[فارسی](https://hosni.github.io/boron/fa/) ·
-[العربية](https://hosni.github.io/boron/ar/) ·
-[README فارسی](README.fa.md)
+**Docs (GitHub Pages):** [English](https://hosni.github.io/boron/en/) · [فارسی](https://hosni.github.io/boron/fa/) · [العربية](https://hosni.github.io/boron/ar/)  
+**Docs (Read the Docs):** [boron.readthedocs.io](https://boron.readthedocs.io/en/latest/en/) · [README فارسی](README.fa.md)
 
 Boron adds a **multi-calendar system** on top of Carbon: Jalali (Shamsi /
 Solar Hijri), Hijri (Islamic / Lunar) and Gregorian, freely convertible to
