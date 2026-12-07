@@ -1,0 +1,56 @@
+---
+title: یکپارچه‌سازی لاراول
+description: "بورون را با لاراول ۱۱ تا ۱۳ به کار ببرید: Date::use خودکار، و now() و castهای"
+---
+
+# یکپارچه‌سازی لاراول
+
+## نسخه‌های پشتیبانی‌شده
+
+| لاراول | Carbon | بورون |
+|---|---|---|
+| ۱۱ | Carbon ۳ | ✅ |
+| ۱۲ | Carbon ۳ | ✅ |
+| ۱۳ | Carbon ۳ | ✅ |
+| ≤ ۱۰ | Carbon ۲ | ❌ |
+
+## کار پرووایدر
+
+`Boron\Laravel\BoronServiceProvider` خودکشف می‌شود و:
+
+۱. `Date::use(Boron\Carbon::class)` را صدا می‌زند تا `now()`، `today()`، facadeی
+   `Date` و castهای `datetime` نوع `Boron\Carbon` برگردانند.
+۲. بخش **Boron** را در `php artisan about` ثبت می‌کند.
+
+خروج از discovery:
+
+```json
+"extra": {
+    "laravel": {
+        "dont-discover": ["boron/carbon"]
+    }
+}
+```
+
+## استفادهٔ رایج
+
+```php
+use Boron\Carbon;
+use Illuminate\Support\Facades\Date;
+
+Date::now()->toJalali();
+now()->toCalendarDateString('jalali');
+$user->created_at->calendarFormat('Y/m/d', 'jalali', 'fa', true);
+
+$post->published_at = Carbon::parseFromCalendar('jalali', $request->input('published_at'));
+```
+
+## پیش‌فرض جلالی در کل اپ
+
+```php
+// AppServiceProvider::boot()
+\Boron\Carbon::setDefaultCalendar('jalali');
+\Boron\Carbon::setDefaultCalendarLocale('fa');
+```
+
+جزئیات PHPStan و Boost در صفحات مربوط.

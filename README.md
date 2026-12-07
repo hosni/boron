@@ -7,12 +7,14 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
 [![License](https://img.shields.io/packagist/l/boron/carbon.svg)](https://github.com/hosni/boron/blob/master/LICENSE)
 
-**A multi-calendar, drop-in replacement for [Carbon](https://carbon.nesbot.com/).**
+**Multi-calendar dates for PHP and Laravel — a drop-in Carbon replacement for
+Jalali/Shamsi, Hijri, and Gregorian.**
 
-> Boron (B) is element **5** of the periodic table. Carbon (C) is element **6**.
-> Boron sits right next to Carbon - a little lighter, and it knows more calendars. :)
+Install once, keep the Carbon API, convert and format at the UI boundary.
+(The periodic-table nod next to Carbon is only the name — see the docs intro.)
 
-**Docs:** [boron.readthedocs.io](https://boron.readthedocs.io/) · [مستندات فارسی](https://boron.readthedocs.io/fa/latest/) · [README فارسی](README.fa.md)
+**Docs (GitHub Pages):** [English](https://hosni.github.io/boron/en/) · [فارسی](https://hosni.github.io/boron/fa/) · [العربية](https://hosni.github.io/boron/ar/)  
+**Docs (Read the Docs):** [boron.readthedocs.io](https://boron.readthedocs.io/en/latest/en/) · [README فارسی](README.fa.md)
 
 Boron adds a **multi-calendar system** on top of Carbon: Jalali (Shamsi /
 Solar Hijri), Hijri (Islamic / Lunar) and Gregorian, freely convertible to

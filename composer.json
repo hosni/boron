@@ -1,6 +1,6 @@
 {
     "name": "boron/carbon",
-    "description": "Boron (B, atomic number 5) - a multi-calendar (Jalali/Shamsi, Hijri, Gregorian) drop-in replacement for Carbon (C, atomic number 6).",
+    "description": "Multi-calendar dates for PHP and Laravel: Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement.",
     "license": "MIT",
     "type": "library",
     "keywords": [
@@ -17,7 +17,10 @@
         "gregorian",
         "laravel",
         "intl",
-        "icu"
+        "icu",
+        "multi-calendar",
+        "solar-hijri",
+        "umm-al-qura"
     ],
     "authors": [
         {
@@ -28,7 +31,7 @@
     ],
     "homepage": "https://github.com/hosni/boron",
     "support": {
-        "docs": "https://boron.readthedocs.io",
+        "docs": "https://hosni.github.io/boron/en/",
         "issues": "https://github.com/hosni/boron/issues",
         "source": "https://github.com/hosni/boron"
     },
