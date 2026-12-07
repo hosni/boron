@@ -1,3 +1,11 @@
+---
+title: Mental model
+description: >-
+  Understand how Boron keeps Gregorian instants under the hood while Jalali and
+  Hijri act as presentation views for input, display, and calendar arithmetic.
+keywords: Boron mental model, store Gregorian display Jalali, Carbon calendar view
+---
+
 # Mental model
 
 Keep these rules in mind and the API stays predictable.
@@ -24,8 +32,8 @@ Other calendars are a **view** used for:
 ```php
 $date = Carbon::parse('2024-03-20')->withCalendar('jalali');
 
-$date->year;           // 2024  - Gregorian (Carbon)
-$date->calendarYear;   // 1403  - Jalali (active calendar)
+$date->year;           // 2024  — Gregorian (Carbon)
+$date->calendarYear;   // 1403  — Jalali (active calendar)
 $date->format('Y-m-d');           // 2024-03-20
 $date->toCalendarDateString();    // 1403-01-01
 ```
@@ -40,4 +48,17 @@ formatting, and calendar arithmetic.
 
 `Boron\Carbon instanceof Carbon\Carbon` is `true`. Pass it anywhere Carbon is
 accepted. `toImmutable()` / `toMutable()` return Boron flavors and keep the
-active calendar - they never leak plain Carbon.
+active calendar — they never leak plain Carbon.
+
+## Laravel call sites that already work
+
+| Call site | Calendar API? |
+|---|---|
+| `now()` / `today()` | Yes (after provider boot) |
+| `Date::parse()` / `Date::now()` | Yes |
+| Eloquent datetime / custom casts | Yes |
+| `Illuminate\Support\Carbon::parse()` | **No** — still plain Carbon |
+
+Prefer `Date::`, `now()`, Eloquent attributes, or `Boron\Carbon` explicitly.
+Details: [Laravel integration](laravel/integration.md) and
+[PHPStan](laravel/phpstan.md).

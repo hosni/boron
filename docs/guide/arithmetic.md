@@ -1,3 +1,11 @@
+---
+title: Calendar arithmetic
+description: >-
+  Add Jalali or Hijri months and years with clamping, and query Eloquent by
+  calendar month boundaries using Boron’s calendar-aware methods.
+keywords: addCalendarMonths jalali, startOfCalendarMonth, Jalali month query Laravel
+---
+
 # Arithmetic
 
 Carbon's `addMonth()` / `startOfMonth()` operate on **Gregorian** months. For
@@ -42,7 +50,7 @@ $date->copy()->endOfCalendarYear();    // 1403-12-30 23:59:59 (leap)
 
 ## Days and smaller units
 
-Day / hour / minute arithmetic is calendar-independent - keep using Carbon:
+Day / hour / minute arithmetic is calendar-independent — keep using Carbon:
 
 ```php
 $date->addDays(3);

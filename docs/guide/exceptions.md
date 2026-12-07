@@ -1,3 +1,11 @@
+---
+title: Exceptions
+description: >-
+  Boron exception types for unknown calendars, invalid Jalali/Hijri dates, bad
+  parse input, unsupported ranges, and missing ext-intl.
+keywords: InvalidCalendarDateException, InvalidFormatException Boron
+---
+
 # Exceptions
 
 All Boron exceptions implement `Boron\Exceptions\BoronException`.
@@ -17,6 +25,6 @@ use Boron\Exceptions\InvalidFormatException;
 try {
     $date = Carbon::parseFromCalendar('jalali', $request->input('date'));
 } catch (InvalidFormatException $e) {
-    // add a validation error
+    // return a validation error to the user
 }
 ```

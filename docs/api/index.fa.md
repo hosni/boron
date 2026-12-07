@@ -1,15 +1,19 @@
+---
+title: مرور کلی API
+description: نقاط ورود Boron Carbon، CalendarDate، CalendarRegistry و درایورهای تقویم.
+---
+
 # مرور کلی API
 
-بورون لایه‌ای نازک از تقویم روی Carbon است. این نقاط ورود را ترجیح دهید:
+بورون لایهٔ نازک تقویم روی Carbon است. این ورودی‌ها را ترجیح دهید:
 
-| نوع | کاربرد |
+| نوع | هدف |
 |---|---|
 | [`Boron\Carbon`](carbon.md) | تاریخ/زمان mutable (ارث از `Carbon\Carbon`) |
 | [`Boron\CarbonImmutable`](carbon-immutable.md) | گونهٔ immutable |
 | [`Boron\CarbonInterface`](carbon-interface.md) | type-hint برای Carbon آگاه از تقویم |
-| [`Boron\CalendarDate`](calendar-date.md) | Y/M/D immutable در یک تقویم |
-| [`Boron\CalendarRegistry`](calendar-registry.md) | جستجوی درایور، پیش‌فرض‌ها، ثبت |
+| [`Boron\CalendarDate`](calendar-date.md) | Y/M/D تغییرناپذیر در یک تقویم |
+| [`Boron\CalendarRegistry`](calendar-registry.md) | جستجوی درایور، پیش‌فرض، ثبت |
 | [درایورهای تقویم](calendar-drivers.md) | `CalendarInterface` و داخلی‌ها |
 
-بقیه همان کربن است — به
-[مستندات Carbon](https://carbon.nesbot.com/docs/) مراجعه کنید.
+بقیه Carbon است — [مستندات Carbon](https://carbon.nesbot.com/docs/).

@@ -1,3 +1,11 @@
+---
+title: Custom calendars
+description: >-
+  Register custom or ICU-backed calendars with Boron’s CalendarRegistry and use
+  them through the same fromCalendar / toCalendarDate API.
+keywords: custom calendar Carbon PHP, register ICU calendar Boron
+---
+
 # Custom calendars
 
 Implement [`Boron\Calendars\CalendarInterface`](../api/calendar-drivers.md) or

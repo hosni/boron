@@ -1,10 +1,18 @@
+---
+title: Laravel integration
+description: >-
+  Use Boron with Laravel 11–13: auto Date::use, now() and Eloquent casts return
+  calendar-aware Carbon for Jalali and Hijri without extra wiring.
+keywords: Laravel Jalali Carbon, Date::use Boron, Eloquent Shamsi date
+---
+
 # Laravel integration
 
 ## Supported versions
 
 | Laravel | Carbon | Boron |
 |---|---|---|
-| 11 | Carbon 2 *or* 3 | ✅ (Carbon 3 required) |
+| 11 | Carbon 3 | ✅ |
 | 12 | Carbon 3 | ✅ |
 | 13 | Carbon 3 | ✅ |
 | ≤ 10 | Carbon 2 | ❌ |

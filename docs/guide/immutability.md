@@ -1,3 +1,11 @@
+---
+title: Immutability
+description: >-
+  Use Boron\CarbonImmutable for calendar-aware immutable dates. toMutable and
+  toImmutable stay inside Boron and preserve the active calendar.
+keywords: CarbonImmutable Jalali, Boron immutable calendar
+---
+
 # Immutability
 
 ```php
@@ -7,7 +15,7 @@ use Boron\CarbonImmutable;
 $date = CarbonImmutable::now()->withCalendar('jalali');
 $next = $date->addDay(); // new instance; $date unchanged
 
-$next->getCalendar()->getName(); // jalali - calendar survives modifications
+$next->getCalendar()->getName(); // jalali — calendar survives modifications
 ```
 
 ## Conversions never leak plain Carbon

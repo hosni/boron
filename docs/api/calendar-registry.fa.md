@@ -1,3 +1,9 @@
+---
+title: Boron\CalendarRegistry
+description: >-
+  ثبت و resolve درایورهای تقویم، نام مستعار و پیش‌فرض‌ها.
+---
+
 # Boron\\CalendarRegistry
 
 رجیستری مرکزی برای درایورهای تقویم، نام‌های مستعار و پیش‌فرض‌های سطح process.
@@ -25,7 +31,7 @@ CalendarRegistry::setDefaultLocale('fa');
 CalendarRegistry::getDefaultLocale();
 ```
 
-!!! note
+! note
     از کد اپ، ترجیحاً `Boron\Carbon::setDefaultCalendar()` /
     `setDefaultCalendarLocale()` را صدا بزنید — به اینجا delegate می‌شوند و API
     عمومی روی کلاس‌های تاریخ می‌ماند.

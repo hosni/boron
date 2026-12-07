@@ -1,3 +1,11 @@
+---
+title: Formatting
+description: >-
+  Format Jalali and Hijri dates with calendarFormat using PHP date tokens,
+  locales, and optional Persian or Arabic-Indic digits.
+keywords: calendarFormat jalali, format Shamsi date Laravel, Persian digits date
+---
+
 # Formatting
 
 ## calendarFormat()

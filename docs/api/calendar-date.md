@@ -1,3 +1,9 @@
+---
+title: Boron\CalendarDate
+description: >-
+  Immutable year/month/day value object in Jalali, Hijri, or any registered calendar.
+---
+
 # Boron\\CalendarDate
 
 Immutable year/month/day triple in a specific calendar. Returned by

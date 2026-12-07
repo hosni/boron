@@ -1,3 +1,9 @@
+---
+title: Boron\CalendarDate
+description: >-
+  value object تغییرناپذیر سال/ماه/روز در یک تقویم.
+---
+
 # Boron\\CalendarDate
 
 سه‌تایی immutable سال/ماه/روز در یک تقویم مشخص. خروجی

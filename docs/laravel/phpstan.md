@@ -1,3 +1,11 @@
+---
+title: PHPStan
+description: >-
+  Enable Boron’s PHPStan extension so Date::, now(), and Eloquent dates expose
+  toJalali, calendarFormat, and other multi-calendar methods to static analysis.
+keywords: PHPStan Boron Carbon, Date::fromJalali types
+---
+
 # PHPStan
 
 `Date::use(Boron\Carbon::class)` only changes **runtime**. PHPStan still reads
@@ -8,7 +16,7 @@ Boron ships a PHPStan extension that:
 
 1. Types `Date::*` factories and `now()` / `today()` as `Boron\Carbon`.
 2. Exposes the calendar API (`toJalali()`, `calendarFormat()`, `calendarYear`,
-   ...) on `Illuminate\Support\Carbon` and `Carbon\CarbonImmutable`, so Eloquent
+   …) on `Illuminate\Support\Carbon` and `Carbon\CarbonImmutable`, so Eloquent
    `$model->created_at->toJalali()` type-checks without fighting Larastan's
    datetime casts.
 3. Adds calendar factories on the Date facade: `Date::fromJalali()`,

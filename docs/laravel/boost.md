@@ -1,3 +1,11 @@
+---
+title: Laravel Boost (AI agents)
+description: >-
+  Boron ships Laravel Boost guidelines and an Agent Skill so coding agents learn
+  Jalali/Hijri Carbon patterns automatically in Boost-enabled Laravel apps.
+keywords: Laravel Boost Boron, AI agent Jalali Carbon skill
+---
+
 # Laravel Boost (AI agents)
 
 Boron ships [Laravel Boost](https://laravel.com/docs/boost) assets so AI agents

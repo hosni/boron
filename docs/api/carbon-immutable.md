@@ -1,3 +1,9 @@
+---
+title: Boron\CarbonImmutable
+description: >-
+  Immutable Carbon subclass with the same multi-calendar API as Boron\Carbon.
+---
+
 # Boron\\CarbonImmutable
 
 ```php

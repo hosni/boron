@@ -1,3 +1,10 @@
+---
+title: ساخت و پارس
+description: >-
+  نمونهٔ Carbon را از اجزای جلالی یا هجری بسازید و رشتهٔ کاربر را با رقم فارسی
+  یا عربی پارس کنید.
+---
+
 # ساخت و پارس
 
 ## از اجزای تقویم
@@ -5,19 +12,17 @@
 ```php
 use Boron\Carbon;
 
-Carbon::fromJalali(1403, 1, 1);                              // 2024-03-20 00:00
-Carbon::fromHijri(1445, 9, 10, 20, 30);                      // با زمان
-Carbon::fromCalendar('hijri-umalqura', 1445, 9, 1);          // هر تقویم
-Carbon::fromJalali(1403, 1, 1, 0, 0, 0, 'Asia/Tehran');      // timezone
+Carbon::fromJalali(1403, 1, 1);
+Carbon::fromHijri(1445, 9, 10, 20, 30);
+Carbon::fromCalendar('hijri-umalqura', 1445, 9, 1);
+Carbon::fromJalali(1403, 1, 1, 0, 0, 0, 'Asia/Tehran');
 ```
 
-نمونه‌های ساخته‌شده این‌گونه، همان تقویم را **فعال** نگه می‌دارند؛ پس
-`toCalendarDateString()` / `calendarYear` بعدی به‌طور پیش‌فرض از آن استفاده می‌کنند.
+نمونه‌های ساخته‌شده این‌طور، همان تقویم را **فعال** نگه می‌دارند.
 
-## پارس رشته‌ها
+## پارس رشته
 
-`parseFromCalendar()` قالب‌های `Y/m/d`، `Y-m-d`، `Y.m.d`، اختیاری `H:i[:s]`،
-و ارقام فارسی (۰–۹) یا عربی-هندی را می‌پذیرد:
+`parseFromCalendar()` قالب‌های `Y/m/d`، `Y-m-d`، `Y.m.d`، زمان اختیاری و رقم فارسی/عربی را می‌پذیرد:
 
 ```php
 Carbon::parseFromCalendar('jalali', '1403/01/01');
@@ -25,16 +30,8 @@ Carbon::parseFromCalendar('jalali', '1403-1-1 14:30');
 Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');
 ```
 
-ورودی نامعتبر [`InvalidFormatException`](exceptions.md) می‌اندازد — در اعتبارسنجی
-فرم آن را بگیرید.
+ورودی بد [`InvalidFormatException`](exceptions.md) پرتاب می‌کند.
 
-## از Carbon / DateTime ساده
+## از Carbon / DateTime معمولی
 
-همهٔ factoryهای کربن همچنان کار می‌کنند:
-
-```php
-Carbon::now();
-Carbon::parse('2024-03-20');
-Carbon::createFromTimestamp(1_711_000_000);
-Carbon::instance($dateTime);
-```
+همهٔ factoryهای Carbon همچنان کار می‌کنند: `now()`، `parse()`، `createFromTimestamp()`، `instance()`.

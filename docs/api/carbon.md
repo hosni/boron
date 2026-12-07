@@ -1,3 +1,9 @@
+---
+title: Boron\Carbon
+description: >-
+  Mutable drop-in Carbon subclass with Jalali, Hijri, and Gregorian calendar helpers.
+---
+
 # Boron\\Carbon
 
 ```php

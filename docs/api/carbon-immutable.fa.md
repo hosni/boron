@@ -1,3 +1,9 @@
+---
+title: Boron\CarbonImmutable
+description: >-
+  گونهٔ immutable با همان API چندتقویمی.
+---
+
 # Boron\\CarbonImmutable
 
 ```php

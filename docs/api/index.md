@@ -1,3 +1,9 @@
+---
+title: API overview
+description: >-
+  Entry points for Boron Carbon, CalendarDate, CalendarRegistry, and calendar drivers.
+---
+
 # API overview
 
 Boron is a thin calendar layer on Carbon. Prefer these entry points:

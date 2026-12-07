@@ -1,8 +1,19 @@
+---
+title: نصب
+description: >-
+  نصب boron/carbon با Composer برای PHP ۸٫۱ به بالا و Carbon ۳ / لاراول ۱۱ تا ۱۳.
+  افزونهٔ ext-intl درایورهای ICU جلالی و هجری از جمله‌ام‌القری را باز می‌کند.
+keywords: نصب بورون، composer require boron/carbon، پکیج جلالی لاراول
+---
+
 # نصب
 
 ```bash
 composer require boron/carbon
 ```
+
+در لاراول ثبت دستی سرویس‌پرووایدر لازم نیست؛ پکیج خودکشف می‌شود و
+`Date::use(Boron\Carbon::class)` را برایتان صدا می‌زند.
 
 ## پیش‌نیازها
 
@@ -10,11 +21,11 @@ composer require boron/carbon
 |---|---|
 | PHP | `^8.1` |
 | [nesbot/carbon](https://carbon.nesbot.com/) | `^3.0` |
-| `ext-intl` | اختیاری — درایورهای ICU را فعال می‌کند (`*-intl`، `hijri-umalqura`) |
+| `ext-intl` | اختیاری؛ درایورهای ICU را فعال می‌کند (`*-intl`، `hijri-umalqura`) |
 
-!!! tip "نسخه‌های لاراول"
-    بورون به Carbon 3 نیاز دارد. یعنی **لاراول ۱۱، ۱۲ و ۱۳**. لاراول ۱۰ و پایین‌تر
-    به Carbon 2 قفل شده‌اند و با این پکیج سازگار نیستند.
+! tip «نسخه‌های لاراول»
+    بورون به Carbon ۳ نیاز دارد؛ یعنی **لاراول ۱۱، ۱۲ و ۱۳**. لاراول ۱۰ و پایین‌تر
+    به Carbon ۲ قفل شده‌اند و با این پکیج سازگار نیستند.
 
 ## اختیاری: intl
 
@@ -47,3 +58,8 @@ php artisan about
 ```
 
 باید بخش **Boron** را با نسخه، کلاس تاریخ، تقویم‌ها و وضعیت ICU ببینید.
+
+## ادامه
+
+- [شروع سریع](quick-start.md) — تبدیل، پارس و قالب در چند خط
+- [یکپارچه‌سازی لاراول](laravel/integration.md) — cast، پیش‌فرض‌ها، هلپرها

@@ -1,3 +1,11 @@
+---
+title: Active calendar
+description: >-
+  Set a per-instance or app-wide active calendar so calendarYear, formatting, and
+  month math use Jalali or Hijri while Carbon getters stay Gregorian.
+keywords: setDefaultCalendar jalali, withCalendar Boron, calendarYear Carbon
+---
+
 # Active calendar
 
 Each instance can carry an active calendar used by calendar-aware members. It

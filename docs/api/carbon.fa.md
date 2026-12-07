@@ -1,3 +1,9 @@
+---
+title: Boron\Carbon
+description: >-
+  جایگزین mutable کربن با هلپرهای جلالی، هجری و میلادی.
+---
+
 # Boron\\Carbon
 
 ```php

@@ -1,8 +1,13 @@
+---
+title: Changelog
+description: Where to find Boron release notes and documentation history.
+---
+
 # Changelog
 
-All notable documentation and package changes are tracked in
+All notable package changes are tracked in
 [GitHub releases](https://github.com/hosni/boron/releases) and the
 [commit history](https://github.com/hosni/boron/commits/master).
 
-This docs site was introduced while the package is still under active
-pre-release development. Until `v1.0.0`, APIs may still change.
+This documentation rewrite adds English, Persian, and Arabic sites with SEO and
+AI-oriented discovery pages. Until `v1.0.0`, APIs may still change.

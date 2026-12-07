@@ -1,3 +1,9 @@
+---
+title: Boron\CalendarRegistry
+description: >-
+  Register and resolve calendar drivers, aliases, and process-wide defaults.
+---
+
 # Boron\\CalendarRegistry
 
 Central registry for calendar drivers, aliases, and process-wide defaults.

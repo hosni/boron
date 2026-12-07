@@ -1,8 +1,19 @@
+---
+title: Installation
+description: >-
+  Install boron/carbon with Composer for PHP 8.1+ and Carbon 3 / Laravel 11–13.
+  Optional ext-intl unlocks ICU Jalali and Hijri drivers including Umm al-Qura.
+keywords: install Boron Carbon, composer require boron/carbon, Laravel Jalali package
+---
+
 # Installation
 
 ```bash
 composer require boron/carbon
 ```
+
+No service-provider registration is required in Laravel — the package is
+auto-discovered and calls `Date::use(Boron\Carbon::class)` for you.
 
 ## Requirements
 
@@ -10,7 +21,7 @@ composer require boron/carbon
 |---|---|
 | PHP | `^8.1` |
 | [nesbot/carbon](https://carbon.nesbot.com/) | `^3.0` |
-| `ext-intl` | optional - unlocks ICU drivers (`*-intl`, `hijri-umalqura`) |
+| `ext-intl` | Optional — unlocks ICU drivers (`*-intl`, `hijri-umalqura`) |
 
 !!! tip "Laravel versions"
     Boron needs Carbon 3. That means **Laravel 11, 12, and 13**. Laravel 10 and
@@ -46,4 +57,10 @@ In a Laravel app, after install:
 php artisan about
 ```
 
-You should see a **Boron** section with version, date class, calendars, and ICU status.
+You should see a **Boron** section with version, date class, calendars, and ICU
+status.
+
+## Next
+
+- [Quick start](quick-start.md) — convert, parse, and format in a few lines  
+- [Laravel integration](laravel/integration.md) — casts, defaults, helpers

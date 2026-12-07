@@ -9,3 +9,5 @@ composer.phar
 /site/
 /.venv-docs/
 /venv/
+__pycache__/
+*.py[cod]

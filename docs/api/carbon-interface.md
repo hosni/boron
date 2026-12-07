@@ -1,3 +1,9 @@
+---
+title: Boron\CarbonInterface
+description: >-
+  Calendar-aware Carbon interface: factories, conversion, formatting, and arithmetic.
+---
+
 # Boron\\CarbonInterface
 
 ```php
