@@ -1,3 +1,5 @@
+<img src="docs/public/boron-logo-signed.png" alt="بورون، اثر حسین حسنی" width="440">
+
 # بورون
 
 [![Tests](https://github.com/hosni/boron/actions/workflows/tests.yml/badge.svg)](https://github.com/hosni/boron/actions/workflows/tests.yml)

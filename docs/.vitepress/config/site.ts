@@ -23,7 +23,6 @@ export const sharedHead: [string, Record<string, string>, string?][] = [
         'Multi-calendar dates for PHP and Laravel — Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement.',
     },
   ],
-  ['meta', { property: 'og:url', content: `${canonicalOrigin}/` }],
   [
     'script',
     { type: 'application/ld+json' },

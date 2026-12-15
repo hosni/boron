@@ -12,11 +12,16 @@ export const fa: LocaleDefinition = {
     'تاریخ چندتقویمی برای PHP و لاراول — جلالی/شمسی، هجری قمری و میلادی به‌عنوان جایگزین drop-in برای Carbon',
   // RTD may still list this language as "Iranian".
   rtdLanguages: ['fa', 'fa-ir'],
+  machineReadable: {
+    languages: 'زبان‌های مستندات',
+    fullText: 'متن کامل مستندات در قالب Markdown',
+  },
   sidebar: {
     gettingStarted: 'شروع کار',
     installation: 'نصب',
     quickStart: 'شروع سریع',
     mentalModel: 'مدل ذهنی',
+    comparison: 'مقایسه',
     guide: 'راهنما',
     calendars: 'تقویم‌ها',
     converting: 'تبدیل',

@@ -1,3 +1,5 @@
+<img src="docs/public/boron-logo-signed.png" alt="Boron by Hossein Hosni" width="440">
+
 # Boron
 
 [![Tests](https://github.com/hosni/boron/actions/workflows/tests.yml/badge.svg)](https://github.com/hosni/boron/actions/workflows/tests.yml)

@@ -4,6 +4,9 @@ title: Multi-calendar Carbon for Laravel & PHP
 description: Boron is a drop-in Carbon replacement for Jalali/Shamsi, Hijri, and Gregorian dates in PHP and Laravel.
 hero:
   name: Boron
+  image:
+    src: /boron-logo-signed.png
+    alt: Boron by Hossein Hosni
   text: Multi-calendar dates for PHP & Laravel
   tagline: Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement — install once, keep the Carbon API.
   actions:

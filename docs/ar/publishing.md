@@ -12,7 +12,7 @@ description: نشر وثائق Boron على GitHub Pages وRead the Docs على 
 
 للحصول على `/fa/latest/` و`/ar/latest/` أنشئ **مشروع RTD لكل لغة** واربط مشروعي
 الفارسية والعربية كترجمات للمشروع الأب (الإنجليزية). التفاصيل في
-[صفحة Publishing الإنجليزية](https://hosni.github.io/boron/publishing).
+[صفحة Publishing الإنجليزية](https://hosni.github.io/boron/publishing.html).
 
 ## المعاينة المحلية
 
@@ -24,3 +24,9 @@ npm run docs:dev
 - الإنجليزية: `http://127.0.0.1:5173/boron/`
 - الفارسية: `http://127.0.0.1:5173/boron/fa/`
 - العربية: `http://127.0.0.1:5173/boron/ar/`
+
+## نسخة التوثيق القابلة للقراءة آليًا
+
+ينشئ بناء الإنتاج ملف الفهرس `llms.txt` وملف التوثيق الكامل `llms-full.txt` ونسخة Markdown لكل صفحة من ملفات التوثيق المصدرية. يتّبع الفهرس أقسام القائمة الجانبية بلغتها.
+على GitHub Pages، يظهر الفهرس العربي في المسار `/boron/ar/llms.txt`. على Read the Docs، يُنشر الفهرس تحت مسار الإصدار لكل لغة، مثل `/ar/latest/llms.txt`.
+ترتبط كل صفحة HTML بنسخة Markdown وبفهرس لغتها.

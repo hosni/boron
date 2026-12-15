@@ -2,7 +2,7 @@ import type { DefaultTheme } from 'vitepress'
 import type { SidebarLabels } from './types'
 
 /** Shared sidebar shape; only the label strings differ per language. */
-export function buildSidebar(prefix: string, labels: SidebarLabels): DefaultTheme.Sidebar {
+export function buildSidebar(prefix: string, labels: SidebarLabels): DefaultTheme.SidebarItem[] {
   const p = (path: string) => `${prefix}${path}`
   return [
     {
@@ -11,6 +11,7 @@ export function buildSidebar(prefix: string, labels: SidebarLabels): DefaultThem
         { text: labels.installation, link: p('/installation') },
         { text: labels.quickStart, link: p('/quick-start') },
         { text: labels.mentalModel, link: p('/mental-model') },
+        { text: labels.comparison, link: p('/comparison') },
       ],
     },
     {

@@ -6,6 +6,7 @@ export interface SidebarLabels {
   installation: string
   quickStart: string
   mentalModel: string
+  comparison: string
   guide: string
   calendars: string
   converting: string
@@ -76,6 +77,10 @@ export interface LocaleDefinition {
   description: string
   /** Values matched against READTHEDOCS_LANGUAGE (lowercase). */
   rtdLanguages: string[]
+  machineReadable: {
+    languages: string
+    fullText: string
+  }
   sidebar: SidebarLabels
   ui: UiLabels
 }

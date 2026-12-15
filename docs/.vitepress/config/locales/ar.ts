@@ -11,11 +11,16 @@ export const ar: LocaleDefinition = {
   description:
     'تواريخ متعددة التقويمات لـ PHP وLaravel — جلالي/شمسي، هجري وميلادي كبديل drop-in لـ Carbon',
   rtdLanguages: ['ar'],
+  machineReadable: {
+    languages: 'لغات التوثيق',
+    fullText: 'التوثيق الكامل بصيغة Markdown',
+  },
   sidebar: {
     gettingStarted: 'ابدأ',
     installation: 'التثبيت',
     quickStart: 'بدء سريع',
     mentalModel: 'الفهم الذهني',
+    comparison: 'المقارنة',
     guide: 'الدليل',
     calendars: 'التقويمات',
     converting: 'التحويل',

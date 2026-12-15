@@ -4,6 +4,9 @@ title: Carbon متعدد التقويمات لـ Laravel وPHP
 description: بورون بديل drop-in لـ Carbon لتحويل التواريخ الجلالي/الشمسي والهجري والميلادي في PHP وLaravel.
 hero:
   name: بورون
+  image:
+    src: /boron-logo-signed.png
+    alt: بورون، من إنشاء حسين حسني
   text: تواريخ متعددة التقويمات لـ PHP وLaravel
   tagline: جلالي/شمسي، هجري وميلادي كبديل drop-in لـ Carbon — ثبّت مرة واحتفظ بواجهة Carbon.
   actions:

@@ -1,7 +1,8 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { discoveryHead, serveMachineReadableDocs, writeMachineReadableDocs } from './config/discovery'
 import {
   activeLocale,
-  canonicalLocalePrefix,
   resolveBase,
   resolveLocaleMode,
   resolveSrcDir,
@@ -19,10 +20,15 @@ const current = activeLocale(localeMode)
 const single = toVitePressLocale(current, localeMode)
 const srcExclude = resolveSrcExclude(localeMode)
 const locales = vitepressLocales(localeMode)
+const docsRoot = fileURLToPath(new URL('..', import.meta.url))
 
 export default defineConfig({
   base,
   srcDir: resolveSrcDir(localeMode),
+  vite: {
+    publicDir: fileURLToPath(new URL('../public', import.meta.url)),
+    plugins: [serveMachineReadableDocs(localeMode, base, srcExclude)],
+  },
   ...(srcExclude ? { srcExclude } : {}),
   title: current.title,
   description: current.description,
@@ -33,29 +39,29 @@ export default defineConfig({
   ignoreDeadLinks: false,
 
   transformPageData(pageData) {
-    const relative = pageData.relativePath
-      .replace(/(^|\/)index\.md$/, '$1')
-      .replace(/\.md$/, '')
-    let path = relative === '' || relative === 'index'
-      ? '/'
-      : `/${relative}/`.replace(/\/+/g, '/')
-
-    const localePrefix = canonicalLocalePrefix(localeMode)
-    if (localePrefix && !path.startsWith(`${localePrefix}/`) && path !== `${localePrefix}/`) {
-      path = path === '/' ? `${localePrefix}/` : `${localePrefix}${path}`
-    }
-
     pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push([
-      'link',
-      { rel: 'canonical', href: `${canonicalOrigin}${path}` },
-    ])
+    pageData.frontmatter.head.push(
+      ...discoveryHead(pageData.relativePath, localeMode, base, docsRoot),
+    )
   },
 
-  head: sharedHead,
+  sitemap: localeMode === 'all'
+    ? {
+        hostname: canonicalOrigin + '/',
+        transformItems: (items) => items.filter(({ url }) => url !== 'en/' && url !== '/en/'),
+      }
+    : undefined,
+
+  buildEnd: (config) => writeMachineReadableDocs(config, localeMode),
+
+  head: [
+    ...sharedHead,
+    ['link', { rel: 'icon', type: 'image/x-icon', href: `${base}favicon.ico` }],
+  ],
 
   themeConfig: {
     siteTitle: 'Boron',
+    logo: '/boron-icon.png',
     socialLinks: [{ icon: 'github', link: github }],
     search: { provider: 'local' },
     ...(localeMode === 'all'

@@ -56,6 +56,21 @@ DOCS_LOCALE=fa READTHEDOCS_CANONICAL_URL=https://boron.readthedocs.io/fa/latest/
 `.github/workflows/docs.yml` builds with `DOCS_BASE=/boron/` (all locales) and
 deploys `docs/.vitepress/dist`. Enable **Settings → Pages → Source = GitHub Actions**.
 
-## Machine-readable summary
+## Machine-readable documentation
 
-`docs/public/llms.txt` is copied into the built site for AI crawlers.
+The production build generates `llms.txt`, `llms-full.txt`, and individual
+Markdown pages from the docs source. The index uses the same sections as the
+localized sidebar. Update the Markdown source and sidebar to update the
+published files.
+
+The same files are available under `npm run docs:dev`, for example at
+`http://localhost:5173/boron/fa/llms.txt`.
+
+On GitHub Pages, the indexes are at `/boron/llms.txt`, `/boron/fa/llms.txt`, and
+`/boron/ar/llms.txt`. Each Read the Docs language build publishes its index at
+`llms.txt` under that language's version root. HTML pages link to their
+Markdown versions and indexes. GitHub Pages also publishes a sitemap at
+`/boron/sitemap.xml`.
+
+Crawler rules are controlled by each host's root `/robots.txt`. The
+documentation builds inherit those rules.

@@ -87,10 +87,3 @@ export function vitepressLocales(
     ]),
   )
 }
-
-/** GH Pages canonical path prefix for a single-language RTD build. */
-export function canonicalLocalePrefix(localeMode: LocaleMode): string {
-  if (localeMode === 'all') return ''
-  const locale = activeLocale(localeMode)
-  return locale.isDefault ? '' : `/${locale.code}`
-}

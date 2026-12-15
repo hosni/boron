@@ -12,11 +12,16 @@ export const en: LocaleDefinition = {
   description:
     'Multi-calendar dates for PHP and Laravel — Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement.',
   rtdLanguages: ['en'],
+  machineReadable: {
+    languages: 'Documentation languages',
+    fullText: 'Full documentation in Markdown',
+  },
   sidebar: {
     gettingStarted: 'Getting started',
     installation: 'Installation',
     quickStart: 'Quick start',
     mentalModel: 'Mental model',
+    comparison: 'Comparison',
     guide: 'Guide',
     calendars: 'Calendars',
     converting: 'Converting',
