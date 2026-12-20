@@ -11,6 +11,7 @@ use Boron\Support\WeekDays;
 use DateTimeZone;
 use JsonSerializable;
 use Stringable;
+use UnitEnum;
 
 /**
  * An immutable year/month/day triple expressed in a specific calendar.
@@ -51,7 +52,7 @@ final class CalendarDate implements Stringable, JsonSerializable
     /**
      * Re-express this date in another calendar.
      */
-    public function to(string|CalendarInterface $calendar): self
+    public function to(string|UnitEnum|CalendarInterface $calendar): self
     {
         $calendar = CalendarRegistry::resolve($calendar);
 

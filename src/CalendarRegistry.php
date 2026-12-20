@@ -10,8 +10,11 @@ use Boron\Calendars\HijriCalendar;
 use Boron\Calendars\IcuCalendar;
 use Boron\Calendars\JalaliCalendar;
 use Boron\Calendars\PersianAstronomicalCalendar;
+use Boron\Exceptions\IntlExtensionNotLoadedException;
 use Boron\Exceptions\UnknownCalendarException;
+use Boron\Support\CalendarName;
 use Closure;
+use UnitEnum;
 
 /**
  * Central registry of calendar drivers.
@@ -41,9 +44,9 @@ final class CalendarRegistry
     /**
      * Default calendar used by Boron instances that don't set one explicitly.
      */
-    public static function setDefaultCalendar(string|CalendarInterface $calendar): void
+    public static function setDefaultCalendar(string|UnitEnum|CalendarInterface $calendar): void
     {
-        if (\is_string($calendar)) {
+        if (\is_string($calendar) || $calendar instanceof UnitEnum) {
             // Resolve eagerly so invalid names fail fast.
             $calendar = self::get($calendar);
         }
@@ -71,13 +74,13 @@ final class CalendarRegistry
 
     /**
      * @param Closure(): CalendarInterface $factory
-     * @param list<string>                 $aliases
+     * @param list<string|UnitEnum>        $aliases
      */
-    public static function register(string $name, Closure|CalendarInterface $factory, array $aliases = []): void
+    public static function register(string|UnitEnum $name, Closure|CalendarInterface $factory, array $aliases = []): void
     {
         self::bootstrap();
 
-        $name = self::normalize($name);
+        $name = CalendarName::normalize($name);
 
         if ($factory instanceof CalendarInterface) {
             self::$instances[$name] = $factory;
@@ -87,39 +90,33 @@ final class CalendarRegistry
         }
 
         foreach ($aliases as $alias) {
-            self::$aliases[self::normalize($alias)] = $name;
+            self::$aliases[CalendarName::normalize($alias)] = $name;
         }
     }
 
-    public static function get(string $name): CalendarInterface
+    public static function get(string|UnitEnum $name): CalendarInterface
     {
-        self::bootstrap();
-
-        $key = self::normalize($name);
-        $key = self::$aliases[$key] ?? $key;
+        $key = self::canonicalName($name);
 
         if (isset(self::$instances[$key])) {
             return self::$instances[$key];
         }
 
         if (!isset(self::$factories[$key])) {
-            throw UnknownCalendarException::forName($name, self::names());
+            throw UnknownCalendarException::forName($key, self::names());
         }
 
         return self::$instances[$key] = (self::$factories[$key])();
     }
 
-    public static function resolve(string|CalendarInterface $calendar): CalendarInterface
+    public static function resolve(string|UnitEnum|CalendarInterface $calendar): CalendarInterface
     {
         return $calendar instanceof CalendarInterface ? $calendar : self::get($calendar);
     }
 
-    public static function has(string $name): bool
+    public static function has(string|UnitEnum $name): bool
     {
-        self::bootstrap();
-
-        $key = self::normalize($name);
-        $key = self::$aliases[$key] ?? $key;
+        $key = self::canonicalName($name);
 
         return isset(self::$instances[$key]) || isset(self::$factories[$key]);
     }
@@ -131,23 +128,48 @@ final class CalendarRegistry
     {
         self::bootstrap();
 
-        return array_values(array_unique([
+        return array_map('strval', array_values(array_unique([
             ...array_keys(self::$factories),
             ...array_keys(self::$instances),
-        ]));
+        ])));
     }
 
     public static function gregorian(): GregorianCalendar
     {
-        /**
+        /*
          * @var GregorianCalendar
          */
         return self::get('gregorian');
     }
 
-    private static function normalize(string $name): string
+    /** @return list<string> */
+    public static function availableNames(): array
     {
-        return strtolower(trim($name));
+        return array_values(array_filter(self::names(), static function (string $name): bool {
+            try {
+                self::get($name);
+
+                return true;
+            } catch (IntlExtensionNotLoadedException|UnknownCalendarException) {
+                return false;
+            }
+        }));
+    }
+
+    /** @return array<string, string> alias => registered name */
+    public static function aliases(): array
+    {
+        self::bootstrap();
+
+        return self::$aliases;
+    }
+
+    public static function canonicalName(string|UnitEnum $name): string
+    {
+        self::bootstrap();
+        $key = CalendarName::normalize($name);
+
+        return self::$aliases[$key] ?? $key;
     }
 
     private static function bootstrap(): void
@@ -158,53 +180,53 @@ final class CalendarRegistry
 
         self::$bootstrapped = true;
 
-        self::register('gregorian', static fn () => new GregorianCalendar(), ['miladi', 'gregory']);
+        self::register(Calendar::Gregorian, static fn () => new GregorianCalendar(), ['miladi', 'gregory']);
 
         self::register(
-            'jalali',
+            Calendar::Jalali,
             static fn () => new JalaliCalendar(),
             ['persian', 'shamsi', 'solar-hijri', 'jalaali'],
         );
 
         self::register(
-            'jalali-astronomical',
+            Calendar::JalaliAstronomical,
             static fn () => new PersianAstronomicalCalendar(),
             ['persian-astronomical'],
         );
 
         self::register(
-            'hijri',
+            Calendar::Hijri,
             static fn () => new HijriCalendar(),
             ['islamic', 'arabic', 'lunar-hijri', 'ghamari', 'islamic-tabular'],
         );
 
         // ICU-backed drivers (require ext-intl; they fail lazily on resolve).
         self::register(
-            'jalali-intl',
+            Calendar::JalaliIntl,
             static fn () => new IcuCalendar('persian', 'jalali-intl'),
             ['persian-intl', 'shamsi-intl'],
         );
 
         self::register(
-            'hijri-intl',
+            Calendar::HijriIntl,
             static fn () => new IcuCalendar('islamic-civil', 'hijri-intl'),
             ['islamic-civil'],
         );
 
         self::register(
-            'hijri-umalqura',
+            Calendar::HijriUmalqura,
             static fn () => new IcuCalendar('islamic-umalqura', 'hijri-umalqura'),
             ['islamic-umalqura', 'umalqura'],
         );
 
         self::register(
-            'hijri-astronomical',
+            Calendar::HijriAstronomical,
             static fn () => new IcuCalendar('islamic', 'hijri-astronomical'),
             ['islamic-astronomical'],
         );
 
         self::register(
-            'gregorian-intl',
+            Calendar::GregorianIntl,
             static fn () => new IcuCalendar('gregorian', 'gregorian-intl'),
         );
     }

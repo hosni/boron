@@ -54,6 +54,22 @@ final class CalendarRegistryTest extends TestCase
         self::assertSame(CalendarRegistry::get('my-jalali'), CalendarRegistry::get('kh'));
     }
 
+    public function testCalendarEnumInputs(): void
+    {
+        foreach (\Boron\Calendar::cases() as $case) {
+            self::assertTrue(CalendarRegistry::has($case));
+        }
+
+        CalendarRegistry::register(NumericCalendar::Fiscal, new JalaliCalendar());
+        self::assertContains('42', CalendarRegistry::availableNames());
+        self::assertSame(CalendarRegistry::get('42'), CalendarRegistry::get(NumericCalendar::Fiscal));
+        self::assertSame('jalali', CalendarRegistry::canonicalName(BusinessCalendar::Official));
+        $date = \Boron\Carbon::fromCalendar(BusinessCalendar::Official, 1403);
+        self::assertSame('2024-03-20', $date->toCalendarDateString(PureCalendar::Gregorian));
+        self::assertSame('1403-01-01', $date->withCalendar(\Boron\Calendar::Jalali)->toCalendarDateString());
+        self::assertSame(extension_loaded('intl'), in_array('jalali-intl', CalendarRegistry::availableNames(), true));
+    }
+
     public function testDefaultCalendar(): void
     {
         self::assertSame('gregorian', CalendarRegistry::getDefaultCalendar()->getName());
@@ -62,4 +78,19 @@ final class CalendarRegistryTest extends TestCase
 
         self::assertSame('jalali', CalendarRegistry::getDefaultCalendar()->getName());
     }
+}
+
+enum BusinessCalendar: string
+{
+    case Official = 'shamsi';
+}
+
+enum PureCalendar
+{
+    case Gregorian;
+}
+
+enum NumericCalendar: int
+{
+    case Fiscal = 42;
 }

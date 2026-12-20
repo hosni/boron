@@ -7,6 +7,7 @@ namespace Boron;
 use Boron\Calendars\CalendarInterface;
 use Carbon\CarbonInterface as BaseCarbonInterface;
 use DateTimeZone;
+use UnitEnum;
 
 /**
  * Boron's contract: everything Carbon can do ({@see BaseCarbonInterface}),
@@ -40,7 +41,7 @@ interface CarbonInterface extends BaseCarbonInterface
     /**
      * Set the process-wide default calendar (shared by every Boron class).
      */
-    public static function setDefaultCalendar(string|CalendarInterface $calendar): void;
+    public static function setDefaultCalendar(string|UnitEnum|CalendarInterface $calendar): void;
 
     public static function getDefaultCalendar(): CalendarInterface;
 
@@ -56,7 +57,7 @@ interface CarbonInterface extends BaseCarbonInterface
     // /////////////////////////////////////////////////////////////////
 
     public static function fromCalendar(
-        string|CalendarInterface $calendar,
+        string|UnitEnum|CalendarInterface $calendar,
         int $year,
         int $month = 1,
         int $day = 1,
@@ -87,7 +88,7 @@ interface CarbonInterface extends BaseCarbonInterface
     ): static;
 
     public static function parseFromCalendar(
-        string|CalendarInterface $calendar,
+        string|UnitEnum|CalendarInterface $calendar,
         string $value,
         DateTimeZone|string|null $timezone = null,
     ): static;
@@ -100,7 +101,7 @@ interface CarbonInterface extends BaseCarbonInterface
      * Return an instance whose active calendar is the given one (null to
      * follow the global default again).
      */
-    public function withCalendar(string|CalendarInterface|null $calendar): static;
+    public function withCalendar(string|UnitEnum|CalendarInterface|null $calendar): static;
 
     public function getCalendar(): CalendarInterface;
 
@@ -118,7 +119,7 @@ interface CarbonInterface extends BaseCarbonInterface
      */
     public function julianDayNumber(): int;
 
-    public function toCalendarDate(string|CalendarInterface|null $calendar = null): CalendarDate;
+    public function toCalendarDate(string|UnitEnum|CalendarInterface|null $calendar = null): CalendarDate;
 
     public function toJalali(): CalendarDate;
 
@@ -134,7 +135,7 @@ interface CarbonInterface extends BaseCarbonInterface
         int $year,
         int $month,
         int $day,
-        string|CalendarInterface|null $calendar = null,
+        string|UnitEnum|CalendarInterface|null $calendar = null,
     ): static;
 
     public function addCalendarMonths(int $months = 1): static;
@@ -165,9 +166,9 @@ interface CarbonInterface extends BaseCarbonInterface
     // ///////////////////////// INSPECTION /////////////////////////////
     // /////////////////////////////////////////////////////////////////
 
-    public function isCalendarLeapYear(string|CalendarInterface|null $calendar = null): bool;
+    public function isCalendarLeapYear(string|UnitEnum|CalendarInterface|null $calendar = null): bool;
 
-    public function calendarDaysInMonth(string|CalendarInterface|null $calendar = null): int;
+    public function calendarDaysInMonth(string|UnitEnum|CalendarInterface|null $calendar = null): int;
 
     // /////////////////////////////////////////////////////////////////
     // ///////////////////////// FORMATTING /////////////////////////////
@@ -175,14 +176,14 @@ interface CarbonInterface extends BaseCarbonInterface
 
     public function calendarFormat(
         string $format,
-        string|CalendarInterface|null $calendar = null,
+        string|UnitEnum|CalendarInterface|null $calendar = null,
         ?string $locale = null,
         bool $localizeDigits = false,
     ): string;
 
-    public function toCalendarDateString(string|CalendarInterface|null $calendar = null): string;
+    public function toCalendarDateString(string|UnitEnum|CalendarInterface|null $calendar = null): string;
 
-    public function toCalendarDateTimeString(string|CalendarInterface|null $calendar = null): string;
+    public function toCalendarDateTimeString(string|UnitEnum|CalendarInterface|null $calendar = null): string;
 
     // /////////////////////////////////////////////////////////////////
     // ///////////////////////// MUTABILITY /////////////////////////////
