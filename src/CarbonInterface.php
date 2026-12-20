@@ -93,6 +93,13 @@ interface CarbonInterface extends BaseCarbonInterface
         DateTimeZone|string|null $timezone = null,
     ): static;
 
+    public static function createFromCalendarFormat(
+        string|UnitEnum|CalendarInterface $calendar,
+        string $format,
+        string $value,
+        DateTimeZone|string|null $timezone = null,
+    ): static;
+
     // /////////////////////////////////////////////////////////////////
     // ////////////////////// ACTIVE CALENDAR //////////////////////////
     // /////////////////////////////////////////////////////////////////

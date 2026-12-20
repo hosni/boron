@@ -10,6 +10,8 @@ use Boron\Calendars\CalendarInterface;
 use Boron\Carbon;
 use Boron\CarbonImmutable;
 use Boron\Exceptions\InvalidFormatException;
+use Boron\Support\CalendarDateFormat;
+use Boron\Support\CalendarDateParser;
 use Boron\Support\Digits;
 use Carbon\Unit;
 use DateTimeImmutable;
@@ -122,26 +124,28 @@ trait MultiCalendar
         string $value,
         DateTimeZone|string|null $timezone = null,
     ): static {
-        $normalized = Digits::toLatin($value);
-
-        $pattern = '/^\s*(\d{1,5})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})'
-            .'(?:[T\s]+(\d{1,2})\s*:\s*(\d{1,2})(?:\s*:\s*(\d{1,2}))?)?\s*$/u';
-
-        if (!preg_match($pattern, $normalized, $matches)) {
+        $parts = CalendarDateParser::parts($value);
+        if (null === $parts) {
             throw InvalidFormatException::forValue($value, CalendarRegistry::resolve($calendar)->getName());
         }
 
-        return static::fromCalendar(
-            $calendar,
-            (int) $matches[1],
-            (int) $matches[2],
-            (int) $matches[3],
-            (int) ($matches[4] ?? 0),
-            (int) ($matches[5] ?? 0),
-            (int) ($matches[6] ?? 0),
-            $timezone,
-        );
+        return static::fromCalendar($calendar, ...$parts, timezone: $timezone);
     }
+
+    public static function createFromCalendarFormat(
+        string|UnitEnum|CalendarInterface $calendar,
+        string $format,
+        string $value,
+        DateTimeZone|string|null $timezone = null,
+    ): static {
+        $parts = CalendarDateParser::parts($value, new CalendarDateFormat($format));
+        if (null === $parts) {
+            throw InvalidFormatException::forValue($value, CalendarRegistry::resolve($calendar)->getName());
+        }
+
+        return static::fromCalendar($calendar, ...$parts, timezone: $timezone);
+    }
+
     /**
      * Active calendar of this instance; null means the global default.
      */
