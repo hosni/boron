@@ -6,9 +6,12 @@ namespace Boron\Laravel;
 
 use Boron\CalendarRegistry;
 use Boron\Carbon;
+use Boron\Laravel\Rules\CalendarDateRule;
+use Boron\Laravel\Rules\CalendarRule;
 use Composer\InstalledVersions;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -34,6 +37,29 @@ class BoronServiceProvider extends ServiceProvider
         $root = InstalledVersions::getRootPackage();
 
         return 'boron/carbon' === $root['name'] ? ($root['pretty_version'] ?? 'dev') : 'unknown';
+    }
+
+    public function boot(): void
+    {
+        $this->loadTranslationsFrom(__DIR__.'/../../resources/lang', 'boron');
+
+        Validator::extend('boron_calendar', static fn ($attribute, $value) => CalendarRule::available()->passes($value));
+        Validator::extend('boron_date', static fn ($attribute, $value, $parameters, $validator) => CalendarDateRule::fromParameters($parameters)
+            ->setData($validator->getData())->passes($attribute, $value));
+
+        foreach (['boron_calendar', 'boron_date'] as $name) {
+            Validator::replacer($name, static function ($message, $attribute, $rule, $parameters, $validator) use ($name) {
+                if ("validation.$name" !== $message) {
+                    return $message;
+                }
+
+                $text = 'boron_calendar' === $name
+                    ? trans('boron::validation.calendar')
+                    : CalendarDateRule::fromParameters($parameters)->message($attribute);
+
+                return str_replace(':attribute', $validator->getDisplayableAttribute($attribute), $text);
+            });
+        }
     }
 
     public function register(): void
