@@ -71,7 +71,7 @@ final class CalendarDateFormat
         return $this->schemaPattern;
     }
 
-    /** @return array<string, string>|null */
+    /** @return array<int|string, string>|null */
     public function match(string $latin): ?array
     {
         return preg_match('~\A'.$this->pattern.'\z~u', $latin, $matches) ? $matches : null;

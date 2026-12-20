@@ -7,8 +7,8 @@ namespace Boron\Support;
 /** @internal */
 final class CalendarDateParser
 {
-    private const FLEXIBLE = '~\A\s*(?<year>\d{1,5})\s*[-/.]\s*(?<month>\d{1,2})\s*[-/.]\s*(?<day>\d{1,2})'
-        .'(?:[T\s]+(?<hour>\d{1,2})\s*:\s*(?<minute>\d{1,2})(?:\s*:\s*(?<second>\d{1,2}))?)?\s*\z~u';
+    private const FLEXIBLE = '~\A\s*(?<year>[0-9]{1,5})\s*[-/.]\s*(?<month>[0-9]{1,2})\s*[-/.]\s*(?<day>[0-9]{1,2})'
+        .'(?:[T\s]+(?<hour>[0-9]{1,2})\s*:\s*(?<minute>[0-9]{1,2})(?:\s*:\s*(?<second>[0-9]{1,2}))?)?\s*\z~u';
 
     /** @return array{int,int,int,int,int,int}|null */
     public static function parts(string $value, ?CalendarDateFormat $format = null): ?array

@@ -12,7 +12,7 @@ use Boron\Laravel\Scramble\BoronDateRuleTransformer;
 use Boron\Laravel\Scramble\CalendarRuleTransformer;
 use Composer\InstalledVersions;
 use Dedoc\Scramble\Configuration\GeneratorConfigCollection;
-use Dedoc\Scramble\Support\RuleTransforming\NormalizedRule;
+use Dedoc\Scramble\Support\RuleTransforming\RuleProperties;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
@@ -40,7 +40,7 @@ class BoronServiceProvider extends ServiceProvider
         // Running from the package itself (tests, path repository, ...).
         $root = InstalledVersions::getRootPackage();
 
-        return 'boron/carbon' === $root['name'] ? ($root['pretty_version'] ?? 'dev') : 'unknown';
+        return 'boron/carbon' === $root['name'] ? $root['pretty_version'] : 'unknown';
     }
 
     public function boot(): void
@@ -109,7 +109,7 @@ class BoronServiceProvider extends ServiceProvider
 
     private function registerScramble(): void
     {
-        if (!$this->app->bound(GeneratorConfigCollection::class) || !method_exists(NormalizedRule::class, 'properties')) {
+        if (!$this->app->bound(GeneratorConfigCollection::class) || !class_exists(RuleProperties::class)) {
             return;
         }
 

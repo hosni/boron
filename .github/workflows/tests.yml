@@ -28,9 +28,9 @@ jobs:
 
       # Laravel (and therefore Testbench) requires PHP 8.2+; on 8.1 the
       # Laravel integration tests are skipped automatically.
-      - name: Remove Testbench on PHP 8.1
+      - name: Remove Laravel test dependencies on PHP 8.1
         if: matrix.php == '8.1'
-        run: composer remove --dev orchestra/testbench --no-update
+        run: composer remove --dev orchestra/testbench dedoc/scramble --no-update
 
       - run: composer update --prefer-dist --no-interaction --no-progress
 

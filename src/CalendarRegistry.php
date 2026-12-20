@@ -136,10 +136,12 @@ final class CalendarRegistry
 
     public static function gregorian(): GregorianCalendar
     {
-        /*
-         * @var GregorianCalendar
-         */
-        return self::get('gregorian');
+        $calendar = self::get(Calendar::Gregorian);
+        if (!$calendar instanceof GregorianCalendar) {
+            throw new \LogicException('The gregorian driver must extend GregorianCalendar.');
+        }
+
+        return $calendar;
     }
 
     /** @return list<string> */

@@ -68,11 +68,11 @@ final class BoronDateRuleTransformer implements RuleTransformer, AllRulesSchemas
     {
         $date = $schemaBag->get($context->field);
         $field = $date?->getExtensionProperty('boron-calendar-from');
-        if (!is_string($field) || !$date) {
+        if (!is_string($field)) {
             return;
         }
 
-        $choices = array_filter($schemaBag->get($field)?->enum ?? [], 'is_string');
+        $choices = array_filter($schemaBag->get($field)->enum ?? [], 'is_string');
         if ($choices) {
             $date->setDescription($date->description.' Allowed calendars include '.implode(', ', $choices).'.');
             $this->addExample($date, reset($choices));

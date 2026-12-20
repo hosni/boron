@@ -57,7 +57,7 @@ final class ValidationTest extends TestCase
             self::assertSame($input, $validator->validated()['d']);
         }
 
-        foreach (['1404/12/30', '1403/13/01', '1403/01/01 24:15', '1403-01-01T15:60', [], 5] as $input) {
+        foreach (['1404/12/30', '1403/13/01', '1403/01/01 24:15', '1403-01-01T15:60', '1403/01/01 ३:१२', [], 5] as $input) {
             self::assertTrue(Validator::make(['d' => $input], ['d' => ['boron_date:jalali']])->fails());
         }
 
@@ -125,5 +125,29 @@ final class ValidationTest extends TestCase
         self::assertTrue($errors->has('events.3.date'));
         self::assertTrue($errors->has('events.4.date_calendar'));
         self::assertFalse($errors->hasAny(['events.0.*', 'events.1.*', 'events.2.*']));
+    }
+
+    public function testCalendarConfigurationAndSubmittedNamesAreHandledSeparately(): void
+    {
+        $rules = ['d' => [CalendarDateRule::calendarField('settings.kind')]];
+        foreach ([[], ['kind' => []], ['kind' => 'unregistered']] as $settings) {
+            self::assertFalse(Validator::make(['settings' => $settings, 'd' => '2024/01/01'], $rules)->passes());
+        }
+        self::assertTrue(Validator::make(['settings' => ['kind' => 'jalali'], 'd' => '1403/02/31'], $rules)->passes());
+
+        $icu = ['settings' => ['kind' => 'hijri-umalqura'], 'd' => '1445/09/01'];
+        self::assertSame(extension_loaded('intl'), Validator::make($icu, $rules)->passes());
+
+        $this->expectException(UnknownCalendarException::class);
+        CalendarDateRule::calendar('unregistered');
+    }
+
+    public function testGregorianLeapDatesAndStrictTimes(): void
+    {
+        $rules = ['d' => 'boron_date:gregorian,Y-m-d H:i:s'];
+        self::assertTrue(Validator::make(['d' => '2024-02-29 23:59:59'], $rules)->passes());
+        foreach (['2023-02-29 00:00:00', '2024-02-29 22:60:00', '2024-02-29 23:00:60'] as $invalid) {
+            self::assertTrue(Validator::make(['d' => $invalid], $rules)->fails());
+        }
     }
 }
