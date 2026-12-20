@@ -8,7 +8,11 @@ use Boron\CalendarRegistry;
 use Boron\Carbon;
 use Boron\Laravel\Rules\CalendarDateRule;
 use Boron\Laravel\Rules\CalendarRule;
+use Boron\Laravel\Scramble\BoronDateRuleTransformer;
+use Boron\Laravel\Scramble\CalendarRuleTransformer;
 use Composer\InstalledVersions;
+use Dedoc\Scramble\Configuration\GeneratorConfigCollection;
+use Dedoc\Scramble\Support\RuleTransforming\NormalizedRule;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
@@ -42,6 +46,8 @@ class BoronServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadTranslationsFrom(__DIR__.'/../../resources/lang', 'boron');
+
+        $this->registerScramble();
 
         Validator::extend('boron_calendar', static fn ($attribute, $value) => CalendarRule::available()->passes($value));
         Validator::extend('boron_date', static fn ($attribute, $value, $parameters, $validator) => CalendarDateRule::fromParameters($parameters)
@@ -99,5 +105,17 @@ class BoronServiceProvider extends ServiceProvider
                 ],
             ),
         ]);
+    }
+
+    private function registerScramble(): void
+    {
+        if (!$this->app->bound(GeneratorConfigCollection::class) || !method_exists(NormalizedRule::class, 'properties')) {
+            return;
+        }
+
+        // APIs registered later inherit the default configuration.
+        foreach ($this->app->make(GeneratorConfigCollection::class)->all() as $config) {
+            $config->withRuleTransformers([CalendarRuleTransformer::class, BoronDateRuleTransformer::class]);
+        }
     }
 }
