@@ -97,6 +97,16 @@ With `phpstan/extension-installer` it is included automatically; otherwise add
 Do not call calendar methods on `Illuminate\Support\Carbon::parse()` —
 `Date::use()` does not replace that class.
 
+[Validate calendar dates](docs/laravel/validation.md) with fixed or per-field calendars and automatic Scramble documentation.
+
+```php
+$request->validate([
+    'birthday' => 'required|boron_date:jalali,Y/m/d',
+    'calendar' => 'required|boron_calendar',
+    'starts_at' => 'required|boron_date:@calendar,Y-m-d H:i',
+]);
+```
+
 ### Laravel Boost (AI agents)
 
 Boron ships [Laravel Boost](https://laravel.com/docs/boost) assets, so AI

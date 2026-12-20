@@ -14,7 +14,11 @@ CalendarRegistry::get('jalali');
 CalendarRegistry::get('shamsi');          // نام مستعار
 CalendarRegistry::has('hijri-umalqura');
 CalendarRegistry::names();
-CalendarRegistry::resolve('jalali');      // string|CalendarInterface → درایور
+CalendarRegistry::availableNames();
+CalendarRegistry::aliases();
+CalendarRegistry::canonicalName('shamsi');
+CalendarRegistry::get(\Boron\Calendar::Jalali);
+CalendarRegistry::resolve('jalali');      // string|UnitEnum|CalendarInterface → درایور
 CalendarRegistry::gregorian();            // helper تک‌نمونه‌ای GregorianCalendar
 
 CalendarRegistry::register(

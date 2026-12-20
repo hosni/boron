@@ -90,6 +90,16 @@ castهای `datetime` مقدار `Boron\Carbon` و `immutable_datetime` مقدا
 اضافه کنید. متدهای تقویم را روی `Illuminate\Support\Carbon::parse()` صدا نزنید —
 `Date::use()` آن کلاس را جایگزین نمی‌کند.
 
+برای [اعتبارسنجی تاریخ](docs/fa/laravel/validation.md) می‌توانید تقویم را از قبل مشخص کنید یا از فیلد دیگری بخوانید. بورون این قواعد را در Scramble هم مستند می‌کند.
+
+```php
+$request->validate([
+    'birthday' => 'required|boron_date:jalali,Y/m/d',
+    'calendar' => 'required|boron_calendar',
+    'starts_at' => 'required|boron_date:@calendar,Y-m-d H:i',
+]);
+```
+
 ### Laravel Boost (عامل‌های هوش مصنوعی)
 
 بورون دارایی‌های [Laravel Boost](https://laravel.com/docs/boost) را همراه دارد تا

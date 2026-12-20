@@ -34,6 +34,7 @@ export const en: LocaleDefinition = {
     exceptions: 'Exceptions',
     laravel: 'Laravel',
     integration: 'Integration',
+    validation: 'Calendar validation',
     phpstan: 'PHPStan',
     boost: 'Boost (AI agents)',
     api: 'API',

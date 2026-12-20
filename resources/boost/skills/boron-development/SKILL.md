@@ -117,3 +117,10 @@ Post::whereBetween('published_at', [$from, $to])->get();
 - Tabular `hijri` is a civil approximation. For Saudi-official dates (religious events, KSA business rules) use `hijri-umalqura` (requires ext-intl).
 - Serialize/store dates in Gregorian ISO format (Laravel's default); only convert at the UI boundary.
 - Digits: use the `$localizeDigits` argument of `calendarFormat()` (or `Boron\Support\Digits::localize()`) for ۱۴۰۳-style output; never str_replace digits manually.
+
+## Calendar validation
+
+- Validate calendar input with `boron_date:jalali,Y/m/d` or `Boron\Laravel\Rules\CalendarDateRule::jalali()->format('Y/m/d')`.
+- Use `CalendarRule::standard()` to restrict a selector and `CalendarDateRule::calendarField('calendar')` to reference it. `autoDetectCalendarField()` reads the date field's name plus `_calendar`.
+- Generate both fields with `...BoronRules::date('birthday')->standardCalendars()->format('Y/m/d')`. Import the rule classes from `Boron\Laravel\Rules`.
+- Validation preserves the string. Parse it with `Boron\Carbon::createFromCalendarFormat($calendar, 'Y/m/d', $value)`.

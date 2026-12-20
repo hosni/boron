@@ -5,6 +5,8 @@ description: أنشئ نِسخ Carbon من مكوّنات جلالي أو هجر
 
 # الإنشاء والتحليل
 
+[التحقق من التواريخ](../laravel/validation) · `createFromCalendarFormat()`
+
 ## من مكوّنات التقويم
 
 ```php

@@ -5,6 +5,8 @@ description: "Use Boron with Laravel 11–13: auto Date::use, now() and Eloquent
 
 # Laravel integration
 
+[Calendar validation](validation) · `boron_date` · `boron_calendar` · Scramble
+
 ## Supported versions
 
 | Laravel | Carbon | Boron |

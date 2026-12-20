@@ -5,6 +5,8 @@ description: "بورون را با لاراول ۱۱ تا ۱۳ به کار بب�
 
 # یکپارچه‌سازی لاراول
 
+[اعتبارسنجی تاریخ](validation) · `boron_date` · `boron_calendar` · Scramble
+
 ## نسخه‌های پشتیبانی‌شده
 
 | لاراول | Carbon | بورون |

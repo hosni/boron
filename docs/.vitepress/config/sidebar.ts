@@ -32,6 +32,7 @@ export function buildSidebar(prefix: string, labels: SidebarLabels): DefaultThem
       text: labels.laravel,
       items: [
         { text: labels.integration, link: p('/laravel/integration') },
+        { text: labels.validation, link: p('/laravel/validation') },
         { text: labels.phpstan, link: p('/laravel/phpstan') },
         { text: labels.boost, link: p('/laravel/boost') },
       ],
