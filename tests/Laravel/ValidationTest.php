@@ -9,6 +9,7 @@ use Boron\CalendarRegistry;
 use Boron\Carbon;
 use Boron\Exceptions\UnknownCalendarException;
 use Boron\Laravel\BoronServiceProvider;
+use Boron\Laravel\Rules\BoronRules;
 use Boron\Laravel\Rules\CalendarDateRule;
 use Boron\Laravel\Rules\CalendarRule;
 use Illuminate\Support\Facades\Validator;
@@ -98,5 +99,31 @@ final class ValidationTest extends TestCase
             }
         }
         self::assertSame('Oops', Validator::make(['day' => 'bad'], ['day' => 'boron_date'], ['day.boron_date' => 'Oops'])->errors()->first());
+    }
+
+    public function testPairedFields(): void
+    {
+        $rules = [...BoronRules::date('birthday')->calendarsFromEnum(AppCalendar::class)->format('Y/m/d')->required()];
+        self::assertSame(['birthday', 'birthday_calendar'], array_keys($rules));
+        self::assertSame(['birthday', 'birthday_calendar'], Validator::make([], $rules)->errors()->keys());
+        self::assertTrue(Validator::make(['birthday' => '1403/02/31', 'birthday_calendar' => 'jalali'], $rules)->passes());
+        self::assertFalse(Validator::make(['birthday' => '1403/01/01', 'birthday_calendar' => 'hijri'], $rules)->passes());
+        self::assertFalse(Validator::make(['birthday' => '1403-01-01', 'birthday_calendar' => 'jalali'], $rules)->passes());
+    }
+
+    public function testNullablePairsAreRequiredTogetherPerItem(): void
+    {
+        $rules = BoronRules::date('events.*.date')->standardCalendars()->nullable()->rules();
+        $data = ['events' => [
+            [],
+            ['date' => null, 'date_calendar' => null],
+            ['date' => '1403/02/31', 'date_calendar' => 'jalali'],
+            ['date_calendar' => 'gregorian'],
+            ['date' => '2024/03/20'],
+        ]];
+        $errors = Validator::make($data, $rules)->errors();
+        self::assertTrue($errors->has('events.3.date'));
+        self::assertTrue($errors->has('events.4.date_calendar'));
+        self::assertFalse($errors->hasAny(['events.0.*', 'events.1.*', 'events.2.*']));
     }
 }
