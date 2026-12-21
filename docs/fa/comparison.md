@@ -1,6 +1,6 @@
 ---
 title: چرا بورون؟
-description: مقایسهٔ بورون با ورتا و کتابخانه‌های تاریخ در PHP برای اعتبارسنجی در لاراول و محاسبهٔ پایان ماه شمسی و قمری با کربن.
+description: مقایسهٔ بورون با ورتا، Morilog Jalali و کتابخانه‌های تاریخ در PHP برای اعتبارسنجی در لاراول و محاسبهٔ پایان ماه شمسی و قمری با کربن.
 ---
 
 # چرا بورون؟
@@ -46,9 +46,25 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 
 اگر از ورتا به بورون مهاجرت می‌کنید، شرط‌های مربوط به مهلت را جداگانه بررسی کنید. `boron_date` قالب تاریخ و اعتبار آن را در تقویم انتخابی بررسی می‌کند. برای مثال، معتبر بودن یک تاریخ به‌تنهایی به این معنی نیست که مهلت ثبت‌نام هنوز تمام نشده است.
 
+## مقایسهٔ بورون و Morilog Jalali در لاراول
+
+**با هر دو کتابخانه می‌توانید یک ماه شمسی به تاریخ اضافه کنید.**
+در [Morilog Jalali](https://github.com/morilog/jalali) این محاسبه را روی شیء `Jalalian` انجام می‌دهید.
+در بورون می‌توانید همین کار را مستقیماً روی تاریخ‌هایی انجام دهید که از [توابع لاراول و فیلدهای تاریخ Eloquent](./laravel/integration.md) می‌گیرید.
+
+| کار | بورون | [Morilog Jalali ۳.۵.۰](https://github.com/morilog/jalali/blob/v3.5.0/src/Jalalian.php) |
+|---|---|---|
+| خواندن تاریخ شمسی از رشته | `Boron\CarbonImmutable::createFromCalendarFormat('jalali', 'Y/m/d', $value)` | `Jalalian::fromFormat('Y/m/d', $value)` |
+| اعتبارسنجی ورودی | قاعدهٔ `boron_date:jalali,Y/m/d` مقدار فیلد را در لاراول بررسی می‌کند | متد [`CalendarUtils::checkDate($year, $month, $day)`](https://github.com/morilog/jalali/blob/v3.5.0/src/CalendarUtils.php) سال، ماه و روز را جداگانه می‌گیرد و اعتبار تاریخ را بررسی می‌کند |
+| کار با کربن | با `withCalendar('jalali')` تقویم شمسی را روی تاریخ بورون فعال می‌کنید | با `Jalalian::fromCarbon($date)` تاریخ کربن را به `Jalalian` تبدیل می‌کنید و با `toCarbon()` به کربن برمی‌گردانید |
+| افزودن یک ماه شمسی | متد `addCalendarMonth()` وقتی تقویم شمسی فعال است | متد `addMonths(1)` روی شیء `Jalalian` |
+
+اگر برای محاسبهٔ موعد پرداخت ماهانه از `$jalalian->addMonths(1)` استفاده می‌کنید، در بورون `addCalendarMonth()` را به کار ببرید.
+برای اشتراکی که از **۱۵ فروردین ۱۴۰۳** (۳ آوریل ۲۰۲۴) شروع می‌شود، موعد پرداخت بعدی **۱۵ اردیبهشت** (۴ مه) است.
+متد `addMonth()` کربن با تقویم میلادی محاسبه می‌کند و ۳ مه را برمی‌گرداند.
+
 ## سایر کتابخانه‌های تاریخ در PHP
 
-- کتابخانهٔ [Morilog Jalali](https://github.com/morilog/jalali) با متد `fromCarbon()` شیء مستقلی از نوع `Jalalian` می‌سازد. در بورون، متدهای تقویمی روی همان تاریخ‌هایی در دسترس‌اند که از [توابع لاراول و فیلدهای تاریخ Eloquent](./laravel/integration.md) می‌گیرید.
 - کتابخانهٔ [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) تاریخ میلادی و قمری را به یکدیگر تبدیل می‌کند و امکان تنظیم اختلاف روز را می‌دهد. در بورون می‌توانید برای هر تاریخ [روش محاسبهٔ تقویم قمری](./guide/calendars.md) را انتخاب کنید.
 - بستهٔ [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) برای تبدیل تاریخ ام‌القری و نمایش عربی آن یک نمای لاراول دارد. در بورون برای ام‌القری از `hijri-umalqura` و افزونهٔ `intl` استفاده کنید. تقویم قمری مدنی `hijri` بدون این افزونه هم کار می‌کند.
 - کتابخانهٔ [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) از شمارهٔ روز ژولیوسی برای تبدیل تاریخ در تقویم‌هایی مثل عبری و جمهوری فرانسه استفاده می‌کند. در بورون هم تبدیل تقویم بر همین مبناست. با [ثبت تقویم سفارشی](./guide/custom-calendars.md) می‌توانید از آن در کربن و قواعد اعتبارسنجی استفاده کنید.

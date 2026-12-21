@@ -1,6 +1,6 @@
 ---
 title: لماذا تختار بورون؟
-description: مقارنة بورون مع Verta ومكتبات التواريخ في PHP للتحقق من المدخلات في Laravel وحساب نهاية الشهر الجلالي والهجري باستخدام Carbon.
+description: مقارنة بورون مع Verta وMorilog Jalali ومكتبات التواريخ في PHP للتحقق من المدخلات في Laravel وحساب نهاية الشهر الجلالي والهجري باستخدام Carbon.
 ---
 
 # لماذا تختار بورون؟
@@ -46,9 +46,25 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 
 عند الانتقال من Verta إلى بورون، راجع شروط المواعيد النهائية. تتحقق `boron_date` من التنسيق وصلاحية التاريخ في التقويم المختار. أما التأكد من أن التاريخ يسبق موعدًا محددًا فيحتاج إلى مقارنة منفصلة.
 
+## مقارنة بورون مع Morilog Jalali في Laravel
+
+**تتيح لك كلتا المكتبتين إضافة شهر جلالي إلى التاريخ.**
+في [Morilog Jalali](https://github.com/morilog/jalali) تُجري العملية على كائن من نوع `Jalalian`.
+وفي بورون يمكنك إجراؤها مباشرةً على التواريخ التي تعيدها [دوال Laravel وحقول التاريخ في Eloquent](./laravel/integration.md).
+
+| المهمة | بورون | [Morilog Jalali 3.5.0](https://github.com/morilog/jalali/blob/v3.5.0/src/Jalalian.php) |
+|---|---|---|
+| قراءة تاريخ جلالي من نص | `Boron\CarbonImmutable::createFromCalendarFormat('jalali', 'Y/m/d', $value)` | `Jalalian::fromFormat('Y/m/d', $value)` |
+| التحقق من المدخلات | تتحقق قاعدة `boron_date:jalali,Y/m/d` من قيمة الحقل في Laravel | تستقبل [`CalendarUtils::checkDate($year, $month, $day)`](https://github.com/morilog/jalali/blob/v3.5.0/src/CalendarUtils.php) السنة والشهر واليوم كلًّا على حدة وتتحقق من صحة التاريخ |
+| التعامل مع Carbon | يفعّل `withCalendar('jalali')` التقويم الجلالي على تاريخ بورون | يحوّل `Jalalian::fromCarbon($date)` تاريخ Carbon إلى `Jalalian` ويعيده `toCarbon()` إلى Carbon |
+| إضافة شهر جلالي | `addCalendarMonth()` عند تفعيل التقويم الجلالي | `addMonths(1)` على كائن `Jalalian` |
+
+إذا كنت تستخدم `$jalalian->addMonths(1)` لحساب موعد الدفع الشهري، فاستخدم `addCalendarMonth()` عند الانتقال إلى بورون.
+إذا بدأ الاشتراك في **١٥ فروردين ١٤٠٣** (٣ أبريل ٢٠٢٤)، يحين موعد الدفعة التالية في **١٥ أرديبهشت** (٤ مايو).
+تعتمد دالة `addMonth()` في Carbon على التقويم الميلادي، فتُرجع ٣ مايو.
+
 ## مكتبات PHP أخرى للتقويمات
 
-- تتيح [Morilog Jalali](https://github.com/morilog/jalali) إنشاء كائن مستقل من نوع `Jalalian` عبر `fromCarbon()`. يضيف بورون دوال التقويم إلى التواريخ التي تعيدها [دوال Laravel وحقول التاريخ في Eloquent](./laravel/integration.md).
 - توفّر [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) التحويل بين الميلادي والهجري مع إمكانية ضبط الإزاحة بالأيام. يتيح بورون اختيار [طريقة حساب التاريخ الهجري](./guide/calendars.md) لكل تاريخ.
 - توفّر [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) واجهة Laravel للتحويل وفق تقويم أم القرى والتنسيق بالعربية. في بورون اختر `hijri-umalqura` مع إضافة `intl`. يعمل التقويم الهجري المدني `hijri` دون هذه الإضافة.
 - تدعم [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) التحويل عبر رقم اليوم اليولياني لتقويمات تشمل العبري والجمهوري الفرنسي. يستخدم بورون أرقام الأيام اليوليانية داخليًا ويتيح [تسجيل تقويم مخصّص](./guide/custom-calendars.md) لاستخدامه مع Carbon وقواعد التحقق.
