@@ -5,16 +5,57 @@ description: اعتبارسنجی تاریخ شمسی، قمری و میلادی
 
 # اعتبارسنجی تاریخ
 
-بورون دو قاعدهٔ `boron_date` و `boron_calendar` را در لاراول ثبت می‌کند.
-برای نمونه، تاریخ ۳۱ اردیبهشت ۱۴۰۳ در تقویم شمسی معتبر است. پس از اعتبارسنجی، لاراول همان رشتهٔ ورودی را برمی‌گرداند. برای ذخیرهٔ تاریخ، آن را با همان تقویم و قالب بخوانید.
+بورون دو قاعدهٔ `boron_date` و `boron_calendar` را در لاراول ثبت می‌کند. پس از اعتبارسنجی، رشتهٔ ورودی دست‌نخورده می‌ماند. برای دریافت تاریخ از همان درخواست، نیازی به تکرار نام تقویم و قالب ندارید.
+
+```php
+$request->validate([
+    'birthday' => 'required|boron_date:jalali,Y/m/d',
+]);
+
+$birthday = $request->boronDate('birthday');
+$frozen = $request->boronDateImmutable('birthday', timezone: 'Asia/Tehran');
+```
+
+هر دو ورودی `1377/06/30` و `۱۳۷۷/۰۶/۳۰` به ۲۱ سپتامبر ۱۹۹۸ تبدیل می‌شوند و تقویم فعال شمسی می‌ماند. اگر فیلد وجود نداشته باشد یا مقدارش خالی یا `null` باشد، هر دو متد `null` برمی‌گردانند.
+
+## خواندن تاریخ از درخواست
+
+در `Request` و `FormRequest` می‌توانید از `boronDate()` و `boronDateImmutable()` استفاده کنید. خروجی اولی `Boron\Carbon` و خروجی دومی `Boron\CarbonImmutable` است. برای تکمیل خودکار کد در محیط توسعه، این تریت اختیاری را به کلاس درخواست اضافه کنید. پارامترها و خروجی‌ها با ماکروها یکسان‌اند.
+
+```php
+use Boron\Laravel\Concerns\InteractsWithCalendarDates;
+use Boron\Laravel\Rules\CalendarDateRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreUserRequest extends FormRequest
+{
+    use InteractsWithCalendarDates;
+
+    public function rules(): array
+    {
+        return [
+            'birthday' => ['required', CalendarDateRule::jalali()->format('Y/m/d', 'd-m-Y')],
+        ];
+    }
+}
+```
+
+با فراخوانی `$request->boronDate('birthday')`، بورون تنظیمات را از اعتبارسنج موجود می‌خواند و `rules()` را دوباره اجرا نمی‌کند. اگر چند قالب تعیین کرده باشید، اولین قالبی را انتخاب می‌کند که تاریخ با آن معتبر باشد.
+
+بورون پس از اجرای موفق `$request->validate()` یا `validateWithBag()`، قواعد مستقیم را فقط برای همان درخواست نگه می‌دارد. برای اعتبارسنج مستقل، ماکروی سفارشی یا قواعد شرطی داخل `validate()`، تنظیمات را صریح بنویسید.
 
 ```php
 use Boron\Calendar;
-use Boron\Carbon;
 
-$data = $request->validate(['birthday' => 'required|boron_date:jalali,Y/m/d']);
-$birthday = Carbon::createFromCalendarFormat(Calendar::Jalali, 'Y/m/d', $data['birthday']);
+$date = $request->boronDate(
+    key: 'events.0.starts_at',
+    calendar: Calendar::Jalali,
+    format: ['Y/m/d H:i', 'Y-m-d H:i'],
+    timezone: 'Asia/Tehran',
+);
 ```
+
+هر پارامتری که صریح بنویسید بر تنظیم متناظر در قاعده اولویت دارد. اگر قاعده‌ای پیدا نشود، بورون از تقویم پیش‌فرض و قالب انعطاف‌پذیر استفاده می‌کند. برای آرایه‌ها شمارهٔ عضو را مشخص کنید. متدها مقدار فعلی فیلدها را می‌خوانند. اگر ورودی را تغییر دادید، دوباره آن را اعتبارسنجی کنید. تاریخ نامعتبر، قالب نادرست و تقویم ناشناخته باعث [خطا](../guide/exceptions) می‌شوند.
 
 ## انتخاب تقویم
 

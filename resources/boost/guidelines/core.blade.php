@@ -18,4 +18,4 @@ This application uses Boron, a multi-calendar (Jalali/Shamsi, Hijri, Gregorian) 
 - Validate calendar input with `boron_date:jalali,Y/m/d` or `Boron\Laravel\Rules\CalendarDateRule::jalali()->format('Y/m/d')`.
 - Use `CalendarRule::standard()` to restrict a selector and `CalendarDateRule::calendarField('calendar')` to reference it. `autoDetectCalendarField()` reads the date field's name plus `_calendar`.
 - Generate both fields with `...BoronRules::date('birthday')->standardCalendars()->format('Y/m/d')`. Import the rule classes from `Boron\Laravel\Rules`.
-- Validation preserves the string. Parse it with `Boron\Carbon::createFromCalendarFormat($calendar, 'Y/m/d', $value)`.
+- Validation preserves the string. After validating direct Boron rules with `$request->validate()` or a FormRequest, use `$request->boronDate('birthday')` or `boronDateImmutable('birthday')` on that request. Add `Boron\Laravel\Concerns\InteractsWithCalendarDates` for IDE completion. Pass explicit arguments for standalone validators.

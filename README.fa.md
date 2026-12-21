@@ -98,6 +98,9 @@ $request->validate([
     'calendar' => 'required|boron_calendar',
     'starts_at' => 'required|boron_date:@calendar,Y-m-d H:i',
 ]);
+
+$birthday = $request->boronDate('birthday');
+$startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
 ```
 
 ### Laravel Boost (عامل‌های هوش مصنوعی)

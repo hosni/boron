@@ -5,16 +5,57 @@ description: التحقق من التواريخ الهجرية والجلالي�
 
 # التحقق من التواريخ
 
-يسجّل بورون القاعدتين `boron_date` و`boron_calendar` في Laravel.
-يبقى النص الأصلي بعد التحقق. لتحويله إلى تاريخ قبل التخزين، استخدم التقويم والتنسيق نفسيهما.
+يسجّل بورون القاعدتين `boron_date` و`boron_calendar` في Laravel. يبقى النص الأصلي بعد التحقق، ويمكنك قراءة التاريخ من الطلب نفسه دون تكرار التقويم والتنسيق.
+
+```php
+$request->validate([
+    'birthday' => 'required|boron_date:jalali,Y/m/d',
+]);
+
+$birthday = $request->boronDate('birthday');
+$frozen = $request->boronDateImmutable('birthday', timezone: 'Asia/Tehran');
+```
+
+تعطي القيمتان `1377/06/30` و`۱۳۷۷/۰۶/۳۰` تاريخ ٢١ سبتمبر ١٩٩٨ مع بقاء التقويم الجلالي نشطًا. تعيد الدالتان `null` إذا غاب الحقل أو كان فارغًا أو كانت قيمته `null`.
+
+## قراءة التاريخ من الطلب
+
+تعمل `boronDate()` و`boronDateImmutable()` على `Request` و`FormRequest` وتعيدان `Boron\Carbon` و`Boron\CarbonImmutable` على الترتيب. أضف السمة الاختيارية التالية للإكمال التلقائي في المحرر. تتطابق المعاملات وأنواع الإرجاع مع الماكرو.
+
+```php
+use Boron\Laravel\Concerns\InteractsWithCalendarDates;
+use Boron\Laravel\Rules\CalendarDateRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreUserRequest extends FormRequest
+{
+    use InteractsWithCalendarDates;
+
+    public function rules(): array
+    {
+        return [
+            'birthday' => ['required', CalendarDateRule::jalali()->format('Y/m/d', 'd-m-Y')],
+        ];
+    }
+}
+```
+
+تقرأ `$request->boronDate('birthday')` إعدادات التحقق الحالية دون تشغيل `rules()` مجددًا. عند تحديد عدة تنسيقات يختار بورون أول تنسيق يعطي تاريخًا صالحًا.
+
+بعد نجاح `$request->validate()` أو `validateWithBag()` يحتفظ بورون بالقواعد المباشرة للطلب نفسه فقط. عند استخدام مدقق مستقل أو ماكرو مخصص أو قواعد شرطية داخل `validate()`، حدّد المعاملات صراحةً.
 
 ```php
 use Boron\Calendar;
-use Boron\Carbon;
 
-$data = $request->validate(['birthday' => 'required|boron_date:hijri,Y/m/d']);
-$birthday = Carbon::createFromCalendarFormat(Calendar::Hijri, 'Y/m/d', $data['birthday']);
+$date = $request->boronDate(
+    key: 'events.0.starts_at',
+    calendar: Calendar::Jalali,
+    format: ['Y/m/d H:i', 'Y-m-d H:i'],
+    timezone: 'Asia/Tehran',
+);
 ```
+
+لكل معامل صريح أولوية على الإعداد المقابل في القاعدة. عند غياب الإعدادات يستخدم بورون التقويم الافتراضي والتحليل المرن. حدّد فهرس العنصر عند قراءة المصفوفات. تقرأ الدالتان المدخلات الحالية، لذا أعد التحقق بعد تعديل الطلب. تؤدي التواريخ والتنسيقات غير الصالحة والتقويمات المجهولة إلى [استثناءات](../guide/exceptions).
 
 ## اختيار التقويم
 
