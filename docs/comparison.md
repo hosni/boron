@@ -1,34 +1,71 @@
 ---
 title: Why choose Boron?
-description: See where Boron's Carbon-native API has the edge for Jalali and Hijri dates in PHP and Laravel.
+description: Compare Boron with Verta and other PHP date libraries for Laravel validation, Carbon date objects, and Jalali and Hijri month calculations.
 ---
 
 # Why choose Boron?
 
-**Use one Carbon API for dates your users enter, see, and calculate in different calendars.** Boron is the stronger choice when the same application needs Jalali and lunar Hijri dates, or when calendar rules belong in billing, reporting, and other business logic. Both mutable and immutable date classes extend Carbon 3, so you can use them wherever the corresponding Carbon types are accepted. [Carbon compatibility](./mental-model.md)
+A customer enters **Farvardin 1, 1403**. Your database records March 20, 2024.
+When does that customer's billing month end? March 31 is the end of the
+Gregorian month. Farvardin runs through **April 19**.
 
-## One date from form input to month-end reporting
+Boron keeps the calendar you validated active on the [Carbon object](./mental-model.md).
+You can use both month boundaries in the same report, even if your application
+supports several calendars.
 
-Accept a Jalali date, get its Gregorian value for storage, display the same day in lunar Hijri, and calculate the last day of the Jalali month from the same object. The date was created with Jalali as its active calendar, so the month boundary follows Jalali rules.
+## From a Laravel request to a billing period
+
+Suppose a customer submits `starts_on=۱۴۰۳/۰۱/۰۱` and `starts_on_calendar=jalali`.
+The following declaration validates both fields. It also accepts `hijri` and
+`gregorian`, so customers can choose their calendar on the same form.
 
 ```php
-use Boron\CarbonImmutable;
+use Boron\Laravel\Rules\BoronRules;
 
-$date = CarbonImmutable::parseFromCalendar('jalali', '1403/01/01');
+$request->validate([
+    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
+]);
 
-$date->toDateString();                      // 2024-03-20
-$date->toCalendarDateString('hijri');        // 1445-09-10
-$date->endOfCalendarMonth()->toDateString(); // 2024-04-19
+$start = $request->boronDateImmutable('starts_on');
+
+$start->toDateString();                       // 2024-03-20
+$start->toCalendarDateString('hijri');         // 1445-09-10
+$start->endOfMonth()->toDateString();          // 2024-03-31
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
 
-Boron also accepts Persian and Arabic-Indic digits. For Laravel apps, the auto-discovered service provider brings these methods to the Date facade, `now()`, `today()`, and Eloquent date casts. The PHPStan extension makes the calendar API visible to static analysis. [Date input](./guide/creating.md) · [Calendar arithmetic](./guide/arithmetic.md) · [Laravel integration](./laravel/integration.md) · [PHPStan](./laravel/phpstan.md)
+Displaying the date in Hijri leaves the active calendar unchanged. If the
+billing cycle needs to survive a database round trip, store the calendar
+identifier alongside the date and restore it with `withCalendar()`.
+[Calendar arithmetic](./guide/arithmetic.md) · [Active calendar](./guide/active-calendar.md)
 
-## Where Boron has the edge
+For a fixed Jalali field, `'starts_on' => 'required|boron_date:jalali,Y/m/d'`
+is enough. The same `boronDateImmutable()` call reads it. With
+[Scramble](./laravel/validation.md#scramble) installed, the paired example
+also produces an OpenAPI enum for the calendar and a date pattern, example,
+and reference to `starts_on_calendar`.
 
-- **Morilog Jalali.** Boron gives you Jalali and lunar Hijri operations on the Carbon date you already use in application code. Morilog's dedicated `Jalalian` class and conversion helpers suit an application that models Jalali dates separately. [Morilog Jalali](https://github.com/morilog/jalali)
-- **Verta.** Boron is the better fit when dates from Laravel's helpers and Eloquent need the same calendar methods for Jalali and lunar Hijri, including month boundaries. Verta's strengths are its Jalali helpers and Laravel request validation rules. [Verta](https://github.com/hekmatinasser/verta)
-- **GeniusTS Hijri Dates.** Boron gives you the same API for Jalali, civil Hijri, and Umm al-Qura. Select the calendar driver where the business rule calls for it. GeniusTS offers a configurable day offset for applications that need that behavior. [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) · [Boron calendar drivers](./guide/calendars.md)
-- **Alkoumi Laravel Hijri Date.** Boron makes Umm al-Qura available as a driver alongside Jalali and civil Hijri, with the same methods for date creation, formatting, and month arithmetic. Select `hijri-umalqura` with PHP's `intl` extension. Boron's `toHijri()` uses civil Hijri. Alkoumi offers a dedicated Laravel facade for Umm al-Qura conversion and Arabic formatting. [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) · [Boron calendar drivers](./guide/calendars.md)
-- **Fisharebest Calendar.** Boron integrates calendar conversion, localized formatting, and period calculations directly into Carbon date-time objects. Fisharebest is a better fit when you need lower-level Julian Day Number operations or built-in calendars such as Hebrew and French Republican. [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) · [Boron calendar conversion](./guide/converting.md)
+## Boron and Verta in Laravel
 
-[Install Boron](./installation.md) · [Try the quick start](./quick-start.md)
+**Both packages validate Jalali dates.** The practical difference is how
+you select a calendar and work with the date after validation.
+
+| Task | Boron | [Verta 9.3](https://github.com/hekmatinasser/verta/blob/v9.3/src/Laravel/VertaServiceProvider.php) |
+|---|---|---|
+| Validate Jalali input | `boron_date:jalali,Y/m/d` accepts one or more formats | `jdate` and `jdatetime` accept a [format](https://github.com/hekmatinasser/verta/blob/v9.3/src/Laravel/JalaliValidator.php) |
+| Choose the calendar | Fix it in the rule or read it from a validated field | The `jdate` family targets Jalali dates |
+| Work with Carbon | `boronDate()` and `boronDateImmutable()` return Carbon 3 subclasses | The `toJalali()` macro returns a `Verta` object with [`toCarbon()`](https://github.com/hekmatinasser/verta/blob/v9.3/src/Verta.php) |
+| Check a cutoff date | Compare the extracted dates with Carbon's `lt()` or `gt()` | Dedicated rules include `jdate_before` and `jdate_after` |
+
+If you use Verta's cutoff rules, keep those checks in your migration plan.
+`boron_date` checks the format and calendar validity. A deadline is a
+separate condition.
+
+## Other PHP calendar libraries
+
+- **[Morilog Jalali](https://github.com/morilog/jalali)** exposes a separate `Jalalian` type with `fromCarbon()`. Boron adds calendar methods to the dates returned by [Laravel helpers and Eloquent casts](./laravel/integration.md).
+- **[GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates)** converts between Gregorian and Hijri dates and supports a day adjustment. Boron lets you select a [Hijri calculation method](./guide/calendars.md) for each date.
+- **[Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date)** provides a Laravel facade for Umm al-Qura conversion and Arabic formatting. In Boron, select `hijri-umalqura` with `ext-intl`. The `hijri` driver uses the civil calendar and works in pure PHP.
+- **[Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar)** offers Julian Day Number conversions for calendars including Hebrew and French Republican. Boron uses Julian Day Numbers internally and lets you [register a custom calendar](./guide/custom-calendars.md) for the same Carbon and validation APIs.
+
+[Install Boron](./installation.md) · [Validate your first date](./laravel/validation.md) · [Set up PHPStan](./laravel/phpstan.md)
