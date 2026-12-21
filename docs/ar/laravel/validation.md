@@ -122,4 +122,6 @@ return [
 
 ## التوثيق باستخدام Scramble
 
+[Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) حزمة لـ Laravel تولّد توثيق OpenAPI تلقائيًا من مسارات التطبيق ووحدات التحكم وقواعد التحقق.
+
 عند تثبيت `dedoc/scramble` بالإصدار `^0.13.51` يضيف بورون التقويمات والتنسيقات والأمثلة إلى OpenAPI تلقائيًا. تحمل الخصائص `x-boron-calendar` و`x-boron-calendar-from` و`x-boron-formats` تفاصيل الحقل. يصف النمط شكل النص ويتحقق الخادم من صلاحية التاريخ في التقويم المحدد.

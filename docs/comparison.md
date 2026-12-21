@@ -41,7 +41,7 @@ identifier alongside the date and restore it with `withCalendar()`.
 
 For a fixed Jalali field, `'starts_on' => 'required|boron_date:jalali,Y/m/d'`
 is enough. The same `boronDateImmutable()` call reads it. With
-[Scramble](./laravel/validation.md#scramble) installed, the paired example
+[Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) installed, the paired example
 also produces an OpenAPI enum for the calendar and a date pattern, example,
 and reference to `starts_on_calendar`.
 
