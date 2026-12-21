@@ -5,7 +5,7 @@ description: "بورون را با لاراول ۱۱ تا ۱۳ به کار بب�
 
 # یکپارچه‌سازی لاراول
 
-[اعتبارسنجی تاریخ](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral)
+[اعتبارسنجی تاریخ](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon)
 
 ## نسخه‌های پشتیبانی‌شده
 

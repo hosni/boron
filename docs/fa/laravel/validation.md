@@ -122,6 +122,6 @@ return [
 
 ## مستندات Scramble
 
-[Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) بسته‌ای برای لاراول است که از روی مسیرها، کنترلرها و قواعد اعتبارسنجی برنامه، مستندات OpenAPI را تولید می‌کند.
+[Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) بسته‌ای برای لاراول است که از روی مسیرها، کنترلرها و قواعد اعتبارسنجی برنامه، مستندات OpenAPI را تولید می‌کند.
 
 با نصب `dedoc/scramble` نسخهٔ `^0.13.51`، بورون تقویم‌ها، قالب‌ها و نمونه‌های تاریخ را در مستندات OpenAPI نشان می‌دهد. مشخصات تقویم و قالب در `x-boron-calendar`، `x-boron-calendar-from` و `x-boron-formats` قرار می‌گیرند. الگو فقط ساختار ورودی را بررسی می‌کند. سرور اعتبار تاریخ را در تقویم انتخابی می‌سنجد.

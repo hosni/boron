@@ -191,7 +191,7 @@ Call `->rules()` for a plain array.
 
 ## Scramble
 
-[Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) is a Laravel package that generates OpenAPI documentation from your routes, controllers, and validation rules.
+[Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) is a Laravel package that generates OpenAPI documentation from your routes, controllers, and validation rules.
 
 With `dedoc/scramble` `^0.13.51` installed, Boron automatically documents
 string and fluent rules. Dates are strings with a description, examples

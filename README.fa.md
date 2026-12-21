@@ -90,7 +90,7 @@ castهای `datetime` مقدار `Boron\Carbon` و `immutable_datetime` مقدا
 اضافه کنید. متدهای تقویم را روی `Illuminate\Support\Carbon::parse()` صدا نزنید —
 `Date::use()` آن کلاس را جایگزین نمی‌کند.
 
-برای [اعتبارسنجی تاریخ](docs/fa/laravel/validation.md) می‌توانید تقویم را از قبل مشخص کنید یا از فیلد دیگری بخوانید. بورون این قواعد را در [Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) هم مستند می‌کند.
+برای [اعتبارسنجی تاریخ](docs/fa/laravel/validation.md) می‌توانید تقویم را از قبل مشخص کنید یا از فیلد دیگری بخوانید. بورون این قواعد را در [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) هم مستند می‌کند.
 
 ```php
 $request->validate([

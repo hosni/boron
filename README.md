@@ -97,7 +97,7 @@ With `phpstan/extension-installer` it is included automatically; otherwise add
 Do not call calendar methods on `Illuminate\Support\Carbon::parse()` —
 `Date::use()` does not replace that class.
 
-[Validate calendar dates](docs/laravel/validation.md) with fixed or per-field calendars and automatic [Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) documentation.
+[Validate calendar dates](docs/laravel/validation.md) with fixed or per-field calendars and automatic [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) documentation.
 
 ```php
 $request->validate([

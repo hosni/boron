@@ -31,7 +31,7 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 نمایش تاریخ به قمری، تقویم فعال را تغییر نمی‌دهد. اگر قرار است بعداً از روی تاریخ ذخیره‌شده صورت‌حساب صادر کنید، شناسهٔ تقویم را هم کنار تاریخ ذخیره کنید. وقتی تاریخ را از پایگاه داده می‌خوانید، با `withCalendar()` همان تقویم را فعال کنید.
 [محاسبات تقویمی](./guide/arithmetic.md) · [تقویم فعال](./guide/active-calendar.md)
 
-اگر تاریخ شروع همیشه شمسی است، قاعدهٔ `'starts_on' => 'required|boron_date:jalali,Y/m/d'` کافی است. برای خواندن تاریخ همچنان از `boronDateImmutable()` استفاده کنید. در مثال دو فیلدی، اگر [Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral) نصب باشد، بورون فهرست تقویم‌های مجاز، الگوی تاریخ، یک نمونه و نام فیلد تقویم را هم در مستندات OpenAPI می‌آورد.
+اگر تاریخ شروع همیشه شمسی است، قاعدهٔ `'starts_on' => 'required|boron_date:jalali,Y/m/d'` کافی است. برای خواندن تاریخ همچنان از `boronDateImmutable()` استفاده کنید. در مثال دو فیلدی، اگر [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) نصب باشد، بورون فهرست تقویم‌های مجاز، الگوی تاریخ، یک نمونه و نام فیلد تقویم را هم در مستندات OpenAPI می‌آورد.
 
 ## مقایسهٔ بورون و ورتا در لاراول
 

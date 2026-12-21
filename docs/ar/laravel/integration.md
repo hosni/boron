@@ -5,7 +5,7 @@ description: "استخدم بورون مع Laravel ١١–١٣: Date::use تلق
 
 # تكامل Laravel
 
-[التحقق من التواريخ](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=boron&utm_medium=referral)
+[التحقق من التواريخ](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon)
 
 ## الإصدارات المدعومة
 
