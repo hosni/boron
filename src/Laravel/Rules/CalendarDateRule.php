@@ -22,7 +22,7 @@ use UnitEnum;
 
 final class CalendarDateRule implements ValidationRule, DataAwareRule
 {
-    public static function calendar(string|UnitEnum|CalendarInterface|null $calendar = null): self
+    public static function calendar(CalendarInterface|UnitEnum|string|null $calendar = null): self
     {
         if (null === $calendar || $calendar instanceof CalendarInterface) {
             return new self($calendar);

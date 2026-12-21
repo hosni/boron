@@ -52,7 +52,7 @@ final class CalendarDate implements Stringable, JsonSerializable
     /**
      * Re-express this date in another calendar.
      */
-    public function to(string|UnitEnum|CalendarInterface $calendar): self
+    public function to(CalendarInterface|UnitEnum|string $calendar): self
     {
         $calendar = CalendarRegistry::resolve($calendar);
 

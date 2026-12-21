@@ -20,7 +20,7 @@ type-hint کنید.
 ## پیکربندی
 
 ```php
-public static function setDefaultCalendar(string|UnitEnum|CalendarInterface $calendar): void;
+public static function setDefaultCalendar(CalendarInterface|UnitEnum|string $calendar): void;
 public static function getDefaultCalendar(): CalendarInterface;
 public static function setDefaultCalendarLocale(string $locale): void;
 public static function getDefaultCalendarLocale(): string;
@@ -33,13 +33,13 @@ public static function fromCalendar(...): static;
 public static function fromJalali(...): static;
 public static function fromHijri(...): static;
 public static function createFromCalendarFormat(
-    string|UnitEnum|CalendarInterface $calendar,
+    CalendarInterface|UnitEnum|string $calendar,
     string $format,
     string $value,
     DateTimeZone|string|null $timezone = null,
 ): static;
 public static function parseFromCalendar(
-    string|UnitEnum|CalendarInterface $calendar,
+    CalendarInterface|UnitEnum|string $calendar,
     string $value,
     DateTimeZone|string|null $timezone = null,
 ): static;
@@ -48,7 +48,7 @@ public static function parseFromCalendar(
 ## تقویم فعال
 
 ```php
-public function withCalendar(string|UnitEnum|CalendarInterface|null $calendar): static;
+public function withCalendar(CalendarInterface|UnitEnum|string|null $calendar): static;
 public function getCalendar(): CalendarInterface;
 public function getActiveCalendar(): CalendarInterface|string|null;
 ```
@@ -57,7 +57,7 @@ public function getActiveCalendar(): CalendarInterface|string|null;
 
 ```php
 public function julianDayNumber(): int;
-public function toCalendarDate(string|UnitEnum|CalendarInterface|null $calendar = null): CalendarDate;
+public function toCalendarDate(CalendarInterface|UnitEnum|string|null $calendar = null): CalendarDate;
 public function toJalali(): CalendarDate;
 public function toHijri(): CalendarDate;
 public function toGregorianDate(): CalendarDate;

@@ -12,7 +12,7 @@ use UnitEnum;
 /**
  * Generate the date and its companion calendar as ordinary Laravel rules.
  *
- * @implements IteratorAggregate<string, list<string|CalendarRule|CalendarDateRule>>
+ * @implements IteratorAggregate<string, list<CalendarDateRule|CalendarRule|string>>
  */
 final class BoronRules implements IteratorAggregate
 {
@@ -36,7 +36,7 @@ final class BoronRules implements IteratorAggregate
         return $this;
     }
 
-    public function calendars(string|UnitEnum|CalendarInterface ...$calendars): self
+    public function calendars(CalendarInterface|UnitEnum|string ...$calendars): self
     {
         $this->calendarRule = CalendarRule::only(...$calendars);
 
@@ -72,7 +72,7 @@ final class BoronRules implements IteratorAggregate
         return $this;
     }
 
-    /** @return array<string, list<string|CalendarRule|CalendarDateRule>> */
+    /** @return array<string, list<CalendarDateRule|CalendarRule|string>> */
     public function rules(): array
     {
         $date = $this->attribute;

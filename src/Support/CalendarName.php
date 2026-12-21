@@ -10,7 +10,7 @@ use UnitEnum;
 /** @internal */
 final class CalendarName
 {
-    public static function normalize(string|UnitEnum $calendar): string
+    public static function normalize(UnitEnum|string $calendar): string
     {
         $name = match (true) {
             $calendar instanceof BackedEnum => (string) $calendar->value,

@@ -24,7 +24,7 @@ final class CalendarRule implements ValidationRule
         return self::only(Calendar::Jalali, Calendar::Hijri, Calendar::Gregorian);
     }
 
-    public static function only(string|UnitEnum|CalendarInterface ...$calendars): self
+    public static function only(CalendarInterface|UnitEnum|string ...$calendars): self
     {
         if (!$calendars) {
             throw new InvalidArgumentException('Select at least one calendar.');
@@ -40,7 +40,7 @@ final class CalendarRule implements ValidationRule
         return new self(array_values(array_unique($names)));
     }
 
-    public static function except(string|UnitEnum|CalendarInterface ...$calendars): self
+    public static function except(CalendarInterface|UnitEnum|string ...$calendars): self
     {
         return new self(array_values(array_diff(CalendarRegistry::availableNames(), self::only(...$calendars)->names)));
     }

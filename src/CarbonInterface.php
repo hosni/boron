@@ -41,7 +41,7 @@ interface CarbonInterface extends BaseCarbonInterface
     /**
      * Set the process-wide default calendar (shared by every Boron class).
      */
-    public static function setDefaultCalendar(string|UnitEnum|CalendarInterface $calendar): void;
+    public static function setDefaultCalendar(CalendarInterface|UnitEnum|string $calendar): void;
 
     public static function getDefaultCalendar(): CalendarInterface;
 
@@ -57,7 +57,7 @@ interface CarbonInterface extends BaseCarbonInterface
     // /////////////////////////////////////////////////////////////////
 
     public static function fromCalendar(
-        string|UnitEnum|CalendarInterface $calendar,
+        CalendarInterface|UnitEnum|string $calendar,
         int $year,
         int $month = 1,
         int $day = 1,
@@ -88,13 +88,13 @@ interface CarbonInterface extends BaseCarbonInterface
     ): static;
 
     public static function parseFromCalendar(
-        string|UnitEnum|CalendarInterface $calendar,
+        CalendarInterface|UnitEnum|string $calendar,
         string $value,
         DateTimeZone|string|null $timezone = null,
     ): static;
 
     public static function createFromCalendarFormat(
-        string|UnitEnum|CalendarInterface $calendar,
+        CalendarInterface|UnitEnum|string $calendar,
         string $format,
         string $value,
         DateTimeZone|string|null $timezone = null,
@@ -108,7 +108,7 @@ interface CarbonInterface extends BaseCarbonInterface
      * Return an instance whose active calendar is the given one (null to
      * follow the global default again).
      */
-    public function withCalendar(string|UnitEnum|CalendarInterface|null $calendar): static;
+    public function withCalendar(CalendarInterface|UnitEnum|string|null $calendar): static;
 
     public function getCalendar(): CalendarInterface;
 
@@ -126,7 +126,7 @@ interface CarbonInterface extends BaseCarbonInterface
      */
     public function julianDayNumber(): int;
 
-    public function toCalendarDate(string|UnitEnum|CalendarInterface|null $calendar = null): CalendarDate;
+    public function toCalendarDate(CalendarInterface|UnitEnum|string|null $calendar = null): CalendarDate;
 
     public function toJalali(): CalendarDate;
 
@@ -142,7 +142,7 @@ interface CarbonInterface extends BaseCarbonInterface
         int $year,
         int $month,
         int $day,
-        string|UnitEnum|CalendarInterface|null $calendar = null,
+        CalendarInterface|UnitEnum|string|null $calendar = null,
     ): static;
 
     public function addCalendarMonths(int $months = 1): static;
@@ -173,9 +173,9 @@ interface CarbonInterface extends BaseCarbonInterface
     // ///////////////////////// INSPECTION /////////////////////////////
     // /////////////////////////////////////////////////////////////////
 
-    public function isCalendarLeapYear(string|UnitEnum|CalendarInterface|null $calendar = null): bool;
+    public function isCalendarLeapYear(CalendarInterface|UnitEnum|string|null $calendar = null): bool;
 
-    public function calendarDaysInMonth(string|UnitEnum|CalendarInterface|null $calendar = null): int;
+    public function calendarDaysInMonth(CalendarInterface|UnitEnum|string|null $calendar = null): int;
 
     // /////////////////////////////////////////////////////////////////
     // ///////////////////////// FORMATTING /////////////////////////////
@@ -183,14 +183,14 @@ interface CarbonInterface extends BaseCarbonInterface
 
     public function calendarFormat(
         string $format,
-        string|UnitEnum|CalendarInterface|null $calendar = null,
+        CalendarInterface|UnitEnum|string|null $calendar = null,
         ?string $locale = null,
         bool $localizeDigits = false,
     ): string;
 
-    public function toCalendarDateString(string|UnitEnum|CalendarInterface|null $calendar = null): string;
+    public function toCalendarDateString(CalendarInterface|UnitEnum|string|null $calendar = null): string;
 
-    public function toCalendarDateTimeString(string|UnitEnum|CalendarInterface|null $calendar = null): string;
+    public function toCalendarDateTimeString(CalendarInterface|UnitEnum|string|null $calendar = null): string;
 
     // /////////////////////////////////////////////////////////////////
     // ///////////////////////// MUTABILITY /////////////////////////////

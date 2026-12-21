@@ -44,7 +44,7 @@ final class CalendarRegistry
     /**
      * Default calendar used by Boron instances that don't set one explicitly.
      */
-    public static function setDefaultCalendar(string|UnitEnum|CalendarInterface $calendar): void
+    public static function setDefaultCalendar(CalendarInterface|UnitEnum|string $calendar): void
     {
         if (\is_string($calendar) || $calendar instanceof UnitEnum) {
             // Resolve eagerly so invalid names fail fast.
@@ -74,9 +74,9 @@ final class CalendarRegistry
 
     /**
      * @param Closure(): CalendarInterface $factory
-     * @param list<string|UnitEnum>        $aliases
+     * @param list<UnitEnum|string>        $aliases
      */
-    public static function register(string|UnitEnum $name, Closure|CalendarInterface $factory, array $aliases = []): void
+    public static function register(UnitEnum|string $name, CalendarInterface|Closure $factory, array $aliases = []): void
     {
         self::bootstrap();
 
@@ -94,7 +94,7 @@ final class CalendarRegistry
         }
     }
 
-    public static function get(string|UnitEnum $name): CalendarInterface
+    public static function get(UnitEnum|string $name): CalendarInterface
     {
         $key = self::canonicalName($name);
 
@@ -109,12 +109,12 @@ final class CalendarRegistry
         return self::$instances[$key] = (self::$factories[$key])();
     }
 
-    public static function resolve(string|UnitEnum|CalendarInterface $calendar): CalendarInterface
+    public static function resolve(CalendarInterface|UnitEnum|string $calendar): CalendarInterface
     {
         return $calendar instanceof CalendarInterface ? $calendar : self::get($calendar);
     }
 
-    public static function has(string|UnitEnum $name): bool
+    public static function has(UnitEnum|string $name): bool
     {
         $key = self::canonicalName($name);
 
@@ -166,7 +166,7 @@ final class CalendarRegistry
         return self::$aliases;
     }
 
-    public static function canonicalName(string|UnitEnum $name): string
+    public static function canonicalName(UnitEnum|string $name): string
     {
         self::bootstrap();
         $key = CalendarName::normalize($name);

@@ -18,7 +18,7 @@ CalendarRegistry::availableNames();
 CalendarRegistry::aliases();
 CalendarRegistry::canonicalName('shamsi');
 CalendarRegistry::get(\Boron\Calendar::Jalali);
-CalendarRegistry::resolve('jalali');      // string|UnitEnum|CalendarInterface → درایور
+CalendarRegistry::resolve('jalali');      // CalendarInterface|UnitEnum|string → درایور
 CalendarRegistry::gregorian();            // helper تک‌نمونه‌ای GregorianCalendar
 
 CalendarRegistry::register(
