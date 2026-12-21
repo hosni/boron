@@ -1,20 +1,22 @@
 ---
-title: Boron vs Verta and Morilog Jalali
-description: Compare Boron with Verta and Morilog Jalali for calendar calculations in PHP, Carbon integration, and Laravel validation.
+title: What is Boron?
+description: Learn how Boron extends Carbon with Jalali, Hijri, and Gregorian calendar arithmetic in PHP and compare it with five date libraries.
 ---
 
-# Boron vs Verta and Morilog Jalali {#boron-vs-verta-and-morilog-jalali}
-
-Boron is a **framework-independent PHP library** built on [Carbon](./mental-model.md).
-You can use it in a standalone script or any PHP framework. Its
-[Laravel integration](./laravel/integration.md) adds validation rules, request
-helpers, and calendar methods on Eloquent dates.
+# What is Boron? {#what-is-boron}
 
 A customer enters **Farvardin 1, 1403**. Your database records March 20, 2024.
 When does that customer's billing month end? March 31 is the end of the
 Gregorian month. Farvardin runs through **April 19**.
 
-You can calculate both month ends from the same date in plain PHP.
+Boron extends [Carbon](./mental-model.md) so you can parse, display, and
+calculate dates in the **Jalali, Hijri, and Gregorian calendars**. The same
+date can give you the end of March for a financial report and the end of
+Farvardin for the customer's invoice.
+
+Boron works in plain PHP and with any framework. Its optional
+[Laravel integration](./laravel/integration.md) adds validation rules, request
+helpers, and calendar methods on Eloquent dates.
 
 ```php
 use Boron\CarbonImmutable;
@@ -24,37 +26,6 @@ $start = CarbonImmutable::fromJalali(1403, 1, 1);
 $start->endOfMonth()->toDateString();          // 2024-03-31
 $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
-
-## From a Laravel request to a billing period
-
-Suppose a customer submits `starts_on=۱۴۰۳/۰۱/۰۱` and `starts_on_calendar=jalali`.
-The following declaration validates both fields. It also accepts `hijri` and
-`gregorian`, so customers can choose their calendar on the same form.
-
-```php
-use Boron\Laravel\Rules\BoronRules;
-
-$request->validate([
-    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
-]);
-
-$start = $request->boronDateImmutable('starts_on');
-
-$start->toDateString();                       // 2024-03-20
-$start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
-```
-
-Displaying the date in Hijri leaves the active calendar unchanged. If the
-billing cycle needs to survive a database round trip, store the calendar
-identifier alongside the date and restore it with `withCalendar()`.
-[Calendar arithmetic](./guide/arithmetic.md) · [Active calendar](./guide/active-calendar.md)
-
-For a fixed Jalali field, `'starts_on' => 'required|boron_date:jalali,Y/m/d'`
-is enough. The same `boronDateImmutable()` call reads it. With
-[Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) installed, the paired example
-also produces an OpenAPI enum for the calendar and a date pattern, example,
-and reference to `starts_on_calendar`.
 
 ## Boron vs Verta {#boron-vs-verta}
 
@@ -102,10 +73,70 @@ When migrating a monthly billing cycle from `$jalalian->addMonths(1)`, use
 (April 3, 2024), the next payment falls on **Ordibehesht 15** (May 4).
 Carbon's `addMonth()` follows the Gregorian calendar and gives May 3.
 
-## Other PHP calendar libraries
+## Boron vs GeniusTS Hijri Dates {#boron-vs-geniusts-hijri-dates}
 
-- **[GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates)** converts between Gregorian and Hijri dates and supports a day adjustment. Boron lets you select a [Hijri calculation method](./guide/calendars.md) for each date.
-- **[Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date)** provides a Laravel facade for Umm al-Qura conversion and Arabic formatting. In Boron, select `hijri-umalqura` with `ext-intl`. The `hijri` driver uses the civil calendar and works in pure PHP.
-- **[Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar)** offers Julian Day Number conversions for calendars including Hebrew and French Republican. Boron uses Julian Day Numbers internally and lets you [register a custom calendar](./guide/custom-calendars.md) for the same Carbon and validation APIs.
+[GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) converts
+between Gregorian and Hijri dates and lets you adjust the result by a number
+of days. In Boron, you choose the [Hijri calculation method](./guide/calendars.md)
+for each conversion.
+
+For example, **July 7, 2024** falls in different Hijri years depending on the
+method. The civil calendar (`hijri`) gives `1445-12-30`. Umm al-Qura
+(`hijri-umalqura`) gives `1446-01-01` and requires `ext-intl`.
+
+## Boron vs Alkoumi Laravel Hijri Date {#boron-vs-alkoumi-laravel-hijri-date}
+
+[Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date)
+provides a Laravel facade for Umm al-Qura conversion and Arabic formatting.
+Boron lets you choose the calendar, language, and digits independently on
+a Carbon date. This example works in plain PHP with `ext-intl`.
+
+```php
+$date = \Boron\CarbonImmutable::parse('2024-03-20');
+
+$date->calendarFormat('j F Y', 'hijri-umalqura', 'ar', true); // ١٠ رمضان ١٤٤٥
+```
+
+## Boron vs Fisharebest Calendar {#boron-vs-fisharebest-calendar}
+
+[Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar)
+includes conversions for calendars such as Hebrew and French Republican.
+Its conversion methods use Julian Day Numbers.
+
+Boron also uses Julian Day Numbers internally. If you need a calendar beyond
+the [built-in drivers](./guide/calendars.md), you can [register a custom
+calendar](./guide/custom-calendars.md) once and use it for Carbon date
+calculations and Laravel validation.
+
+## From a Laravel request to a billing period
+
+Suppose a customer submits `starts_on=۱۴۰۳/۰۱/۰۱` and `starts_on_calendar=jalali`.
+The following declaration validates both fields. It also accepts `hijri` and
+`gregorian`, so customers can choose their calendar on the same form.
+
+```php
+use Boron\Laravel\Rules\BoronRules;
+
+$request->validate([
+    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
+]);
+
+$start = $request->boronDateImmutable('starts_on');
+
+$start->toDateString();                       // 2024-03-20
+$start->toCalendarDateString('hijri');         // 1445-09-10
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
+```
+
+Displaying the date in Hijri leaves the active calendar unchanged. If the
+billing cycle needs to survive a database round trip, store the calendar
+identifier alongside the date and restore it with `withCalendar()`.
+[Calendar arithmetic](./guide/arithmetic.md) · [Active calendar](./guide/active-calendar.md)
+
+For a fixed Jalali field, `'starts_on' => 'required|boron_date:jalali,Y/m/d'`
+is enough. The same `boronDateImmutable()` call reads it. With
+[Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) installed, the paired example
+also produces an OpenAPI enum for the calendar and a date pattern, example,
+and reference to `starts_on_calendar`.
 
 [Install Boron](./installation.md) · [Validate your first date](./laravel/validation.md) · [Set up PHPStan](./laravel/phpstan.md)

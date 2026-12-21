@@ -1,15 +1,15 @@
 ---
-title: بورون مقابل Verta وMorilog Jalali
-description: مقارنة بورون مع Verta وMorilog Jalali في الحسابات التقويمية باستخدام PHP والتكامل مع Carbon والتحقق من المدخلات في Laravel.
+title: ما هو بورون؟
+description: تعرّف على كيفية استخدام بورون مع Carbon لحساب التواريخ الجلالية والهجرية والميلادية، وقارنه بخمس مكتبات أخرى في PHP.
 ---
 
-# بورون مقابل Verta وMorilog Jalali {#boron-vs-verta-and-morilog-jalali}
-
-بورون مكتبة PHP مبنية على [Carbon](./mental-model.md) و**تعمل دون الحاجة إلى إطار عمل**. يمكنك استخدامها في سكربت مستقل أو مع أي إطار عمل بلغة PHP. ويضيف [التكامل مع Laravel](./laravel/integration.md) قواعد للتحقق من المدخلات ودوال لقراءة التواريخ من الطلب وإجراء العمليات التقويمية على تواريخ Eloquent.
+# ما هو بورون؟ {#what-is-boron}
 
 بدأ اشتراك أحد العملاء في **الأول من فروردين ١٤٠٣**. سجّلت قاعدة البيانات تاريخ البداية في ٢٠ مارس ٢٠٢٤. في أي يوم تصدر فاتورة نهاية الشهر؟ ينتهي الشهر الميلادي في ٣١ مارس، بينما ينتهي شهر فروردين في **١٩ أبريل**.
 
-يمكنك حساب نهاية الشهرين من تاريخ بدء الاشتراك نفسه باستخدام PHP وحدها.
+يضيف بورون إلى [Carbon](./mental-model.md) إمكانية قراءة التواريخ وعرضها وإجراء الحسابات عليها وفق **التقاويم الجلالي والهجري والميلادي**. فمن تاريخ بدء الاشتراك نفسه، يمكنك حساب نهاية مارس للتقرير المالي ونهاية فروردين لفاتورة العميل.
+
+يعمل بورون مع PHP مباشرةً أو مع أي إطار عمل. ويتيح لك [التكامل مع Laravel](./laravel/integration.md) التحقق من التواريخ وقراءتها من الطلب وإجراء الحسابات التقويمية على تواريخ Eloquent.
 
 ```php
 use Boron\CarbonImmutable;
@@ -19,29 +19,6 @@ $start = CarbonImmutable::fromJalali(1403, 1, 1);
 $start->endOfMonth()->toDateString();          // 2024-03-31
 $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
-
-## من طلب Laravel إلى فاتورة نهاية الشهر
-
-لنفترض أن العميل أدخل `۱۴۰۳/۰۱/۰۱` في حقل `starts_on` واختار `jalali` في حقل `starts_on_calendar`. يتحقق الكود التالي من الحقلين معًا. ويستطيع العميل اختيار التقويم الهجري أو الميلادي في النموذج نفسه.
-
-```php
-use Boron\Laravel\Rules\BoronRules;
-
-$request->validate([
-    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
-]);
-
-$start = $request->boronDateImmutable('starts_on');
-
-$start->toDateString();                       // 2024-03-20
-$start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
-```
-
-يبقى التقويم الجلالي نشطًا بعد عرض التاريخ بالهجري. إذا كنت ستصدر الفاتورة لاحقًا، فاحفظ معرّف التقويم مع التاريخ في قاعدة البيانات، ثم أعد تفعيله عند قراءة التاريخ باستخدام `withCalendar()`.
-[الحسابات التقويمية](./guide/arithmetic.md) · [التقويم النشط](./guide/active-calendar.md)
-
-إذا كان تاريخ البداية جلاليًا دائمًا، تكفي القاعدة `'starts_on' => 'required|boron_date:jalali,Y/m/d'`. ويمكنك قراءة التاريخ بالدالة نفسها `boronDateImmutable()`. عند تثبيت [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) يضيف بورون إلى توثيق OpenAPI في المثال ذي الحقلين قائمة التقويمات المسموح بها ونمط التاريخ ومثالًا عليه ومرجعًا إلى `starts_on_calendar`.
 
 ## بورون مقابل Verta {#boron-vs-verta}
 
@@ -82,10 +59,49 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 إذا بدأ الاشتراك في **١٥ فروردين ١٤٠٣** (٣ أبريل ٢٠٢٤)، يحين موعد الدفعة التالية في **١٥ أرديبهشت** (٤ مايو).
 تعتمد دالة `addMonth()` في Carbon على التقويم الميلادي، فتُرجع ٣ مايو.
 
-## مكتبات PHP أخرى للتقويمات
+## بورون مقابل GeniusTS Hijri Dates {#boron-vs-geniusts-hijri-dates}
 
-- توفّر [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) التحويل بين الميلادي والهجري مع إمكانية ضبط الإزاحة بالأيام. يتيح بورون اختيار [طريقة حساب التاريخ الهجري](./guide/calendars.md) لكل تاريخ.
-- توفّر [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) واجهة Laravel للتحويل وفق تقويم أم القرى والتنسيق بالعربية. في بورون اختر `hijri-umalqura` مع إضافة `intl`. يعمل التقويم الهجري المدني `hijri` دون هذه الإضافة.
-- تدعم [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) التحويل عبر رقم اليوم اليولياني لتقويمات تشمل العبري والجمهوري الفرنسي. يستخدم بورون أرقام الأيام اليوليانية داخليًا ويتيح [تسجيل تقويم مخصّص](./guide/custom-calendars.md) لاستخدامه مع Carbon وقواعد التحقق.
+تتيح لك مكتبة [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) التحويل بين التاريخين الميلادي والهجري وتعديل النتيجة بتقديمها أو تأخيرها بعدد من الأيام. في بورون يمكنك اختيار [طريقة حساب التاريخ الهجري](./guide/calendars.md) لكل عملية تحويل.
+
+مثلًا، يوافق **٧ يوليو ٢٠٢٤** آخر يوم من عام ١٤٤٥ (`1445-12-30`) في التقويم الهجري المدني (`hijri`). ويوافق اليوم نفسه أول يوم من عام ١٤٤٦ (`1446-01-01`) في تقويم أم القرى (`hijri-umalqura`) الذي يتطلب إضافة `intl`.
+
+## بورون مقابل Alkoumi Laravel Hijri Date {#boron-vs-alkoumi-laravel-hijri-date}
+
+توفّر مكتبة [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) واجهة Laravel للتحويل إلى تقويم أم القرى وعرض التاريخ بالعربية. في بورون يمكنك اختيار التقويم واللغة وشكل الأرقام كلًّا على حدة عند تنسيق تاريخ Carbon. يعمل المثال التالي في PHP مباشرةً مع إضافة `intl`.
+
+```php
+$date = \Boron\CarbonImmutable::parse('2024-03-20');
+
+$date->calendarFormat('j F Y', 'hijri-umalqura', 'ar', true); // ١٠ رمضان ١٤٤٥
+```
+
+## بورون مقابل Fisharebest Calendar {#boron-vs-fisharebest-calendar}
+
+تستخدم مكتبة [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) أرقام الأيام اليوليانية لتحويل التواريخ في تقاويم منها التقويم العبري والتقويم الجمهوري الفرنسي.
+
+يستخدم بورون أيضًا أرقام الأيام اليوليانية داخليًا. إذا احتجت إلى تقويم خارج [قائمة التقاويم المدمجة](./guide/calendars.md)، يمكنك [تسجيل تقويم مخصّص](./guide/custom-calendars.md) مرة واحدة واستخدامه في حسابات Carbon والتحقق من المدخلات في Laravel.
+
+## من طلب Laravel إلى فاتورة نهاية الشهر
+
+لنفترض أن العميل أدخل `۱۴۰۳/۰۱/۰۱` في حقل `starts_on` واختار `jalali` في حقل `starts_on_calendar`. يتحقق الكود التالي من الحقلين معًا. ويستطيع العميل اختيار التقويم الهجري أو الميلادي في النموذج نفسه.
+
+```php
+use Boron\Laravel\Rules\BoronRules;
+
+$request->validate([
+    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
+]);
+
+$start = $request->boronDateImmutable('starts_on');
+
+$start->toDateString();                       // 2024-03-20
+$start->toCalendarDateString('hijri');         // 1445-09-10
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
+```
+
+يبقى التقويم الجلالي نشطًا بعد عرض التاريخ بالهجري. إذا كنت ستصدر الفاتورة لاحقًا، فاحفظ معرّف التقويم مع التاريخ في قاعدة البيانات، ثم أعد تفعيله عند قراءة التاريخ باستخدام `withCalendar()`.
+[الحسابات التقويمية](./guide/arithmetic.md) · [التقويم النشط](./guide/active-calendar.md)
+
+إذا كان تاريخ البداية جلاليًا دائمًا، تكفي القاعدة `'starts_on' => 'required|boron_date:jalali,Y/m/d'`. ويمكنك قراءة التاريخ بالدالة نفسها `boronDateImmutable()`. عند تثبيت [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) يضيف بورون إلى توثيق OpenAPI في المثال ذي الحقلين قائمة التقويمات المسموح بها ونمط التاريخ ومثالًا عليه ومرجعًا إلى `starts_on_calendar`.
 
 [تثبيت بورون](./installation.md) · [التحقق من التواريخ](./laravel/validation.md) · [إعداد PHPStan](./laravel/phpstan.md)

@@ -1,15 +1,15 @@
 ---
-title: بورون در برابر ورتا و Morilog Jalali
-description: مقایسهٔ بورون با ورتا و Morilog Jalali برای محاسبات تقویمی در PHP، کار با کربن و اعتبارسنجی در لاراول.
+title: بورون چیست؟
+description: با قابلیت‌های بورون برای کار با تاریخ‌های شمسی، قمری و میلادی در کربن آشنا شوید و آن را با پنج کتابخانهٔ دیگر PHP مقایسه کنید.
 ---
 
-# بورون در برابر ورتا و Morilog Jalali {#boron-vs-verta-and-morilog-jalali}
-
-بورون کتابخانه‌ای برای PHP است که بر پایهٔ [کربن](./mental-model.md) ساخته شده و **به هیچ فریم‌ورکی وابسته نیست**. می‌توانید آن را در یک اسکریپت ساده یا در هر فریم‌ورک PHP به کار ببرید. [در لاراول](./laravel/integration.md) به قواعد اعتبارسنجی، متدهای خواندن تاریخ از درخواست و متدهای تقویمی روی فیلدهای تاریخ Eloquent هم دسترسی دارید.
+# بورون چیست؟ {#what-is-boron}
 
 اشتراک یک کاربر از **۱ فروردین ۱۴۰۳** شروع می‌شود. در پایگاه داده، تاریخ شروع را ۲۰ مارس ۲۰۲۴ ذخیره کرده‌اید. برای صدور صورت‌حساب پایان ماه، کدام روز را در نظر می‌گیرید؟ ماه میلادی ۳۱ مارس تمام می‌شود، اما آخرین روز فروردین **۱۹ آوریل** است.
 
-برای محاسبهٔ پایان هر دو ماه در PHP، همان تاریخ شروع اشتراک کافی است.
+بورون قابلیت‌های [کربن](./mental-model.md) را گسترش می‌دهد تا بتوانید تاریخ‌ها را در **تقویم‌های شمسی، قمری و میلادی** بخوانید و نمایش دهید و محاسبات را با تقویم دلخواه انجام دهید. مثلاً از روی همان تاریخ شروع اشتراک، می‌توانید پایان فروردین را برای صورت‌حساب کاربر و پایان مارس را برای گزارش مالی حساب کنید.
+
+بورون به هیچ فریم‌ورکی وابسته نیست. اگر از [لاراول](./laravel/integration.md) استفاده می‌کنید، می‌توانید تاریخ‌ها را در فرم اعتبارسنجی کنید، از درخواست بخوانید و روی فیلدهای تاریخ Eloquent محاسبات تقویمی انجام دهید.
 
 ```php
 use Boron\CarbonImmutable;
@@ -19,29 +19,6 @@ $start = CarbonImmutable::fromJalali(1403, 1, 1);
 $start->endOfMonth()->toDateString();          // 2024-03-31
 $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
-
-## از فرم لاراول تا صورت‌حساب
-
-فرض کنید کاربر برای `starts_on` تاریخ `۱۴۰۳/۰۱/۰۱` را وارد کرده و برای `starts_on_calendar` گزینهٔ `jalali` را انتخاب کرده است. کد زیر هر دو فیلد را اعتبارسنجی می‌کند. کاربر می‌تواند در همین فرم تقویم قمری یا میلادی را هم انتخاب کند.
-
-```php
-use Boron\Laravel\Rules\BoronRules;
-
-$request->validate([
-    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
-]);
-
-$start = $request->boronDateImmutable('starts_on');
-
-$start->toDateString();                       // 2024-03-20
-$start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
-```
-
-نمایش تاریخ به قمری، تقویم فعال را تغییر نمی‌دهد. اگر قرار است بعداً از روی تاریخ ذخیره‌شده صورت‌حساب صادر کنید، شناسهٔ تقویم را هم کنار تاریخ ذخیره کنید. وقتی تاریخ را از پایگاه داده می‌خوانید، با `withCalendar()` همان تقویم را فعال کنید.
-[محاسبات تقویمی](./guide/arithmetic.md) · [تقویم فعال](./guide/active-calendar.md)
-
-اگر تاریخ شروع همیشه شمسی است، قاعدهٔ `'starts_on' => 'required|boron_date:jalali,Y/m/d'` کافی است. برای خواندن تاریخ همچنان از `boronDateImmutable()` استفاده کنید. در مثال دو فیلدی، اگر [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) نصب باشد، بورون فهرست تقویم‌های مجاز، الگوی تاریخ، یک نمونه و نام فیلد تقویم را هم در مستندات OpenAPI می‌آورد.
 
 ## بورون در برابر ورتا {#boron-vs-verta}
 
@@ -82,10 +59,49 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 برای اشتراکی که از **۱۵ فروردین ۱۴۰۳** (۳ آوریل ۲۰۲۴) شروع می‌شود، موعد پرداخت بعدی **۱۵ اردیبهشت** (۴ مه) است.
 متد `addMonth()` کربن با تقویم میلادی محاسبه می‌کند و ۳ مه را برمی‌گرداند.
 
-## سایر کتابخانه‌های تاریخ در PHP
+## بورون در برابر GeniusTS Hijri Dates {#boron-vs-geniusts-hijri-dates}
 
-- کتابخانهٔ [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) تاریخ میلادی و قمری را به یکدیگر تبدیل می‌کند و امکان تنظیم اختلاف روز را می‌دهد. در بورون می‌توانید برای هر تاریخ [روش محاسبهٔ تقویم قمری](./guide/calendars.md) را انتخاب کنید.
-- بستهٔ [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) برای تبدیل تاریخ ام‌القری و نمایش عربی آن یک نمای لاراول دارد. در بورون برای ام‌القری از `hijri-umalqura` و افزونهٔ `intl` استفاده کنید. تقویم قمری مدنی `hijri` بدون این افزونه هم کار می‌کند.
-- کتابخانهٔ [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) از شمارهٔ روز ژولیوسی برای تبدیل تاریخ در تقویم‌هایی مثل عبری و جمهوری فرانسه استفاده می‌کند. در بورون هم تبدیل تقویم بر همین مبناست. با [ثبت تقویم سفارشی](./guide/custom-calendars.md) می‌توانید از آن در کربن و قواعد اعتبارسنجی استفاده کنید.
+با [GeniusTS Hijri Dates](https://github.com/GeniusTS/hijri-dates) می‌توانید تاریخ میلادی و قمری را به یکدیگر تبدیل کنید و نتیجه را چند روز جلو یا عقب ببرید. در بورون برای هر تبدیل، [روش محاسبهٔ تاریخ قمری](./guide/calendars.md) را انتخاب می‌کنید.
+
+برای مثال، **۷ ژوئیهٔ ۲۰۲۴** در تقویم قمری مدنی (`hijri`) آخرین روز سال ۱۴۴۵ است (`1445-12-30`). در تقویم ام‌القری (`hijri-umalqura`) همین تاریخ اولین روز سال ۱۴۴۶ است (`1446-01-01`). برای استفاده از ام‌القری به افزونهٔ `intl` نیاز دارید.
+
+## بورون در برابر Alkoumi Laravel Hijri Date {#boron-vs-alkoumi-laravel-hijri-date}
+
+کتابخانهٔ [Alkoumi Laravel Hijri Date](https://github.com/alkoumi/laravel-hijri-date) برای تبدیل تاریخ به تقویم ام‌القری و نمایش آن به عربی، یک Facade در لاراول دارد. در بورون می‌توانید تقویم، زبان و شکل ارقام را جداگانه روی تاریخ کربن انتخاب کنید. برای اجرای مثال زیر در PHP کافی است افزونهٔ `intl` فعال باشد.
+
+```php
+$date = \Boron\CarbonImmutable::parse('2024-03-20');
+
+$date->calendarFormat('j F Y', 'hijri-umalqura', 'ar', true); // ١٠ رمضان ١٤٤٥
+```
+
+## بورون در برابر Fisharebest Calendar {#boron-vs-fisharebest-calendar}
+
+کتابخانهٔ [Fisharebest Calendar](https://packagist.org/packages/fisharebest/calendar) از شمارهٔ روز ژولیوسی برای تبدیل تاریخ در تقویم‌هایی مثل عبری و جمهوری فرانسه استفاده می‌کند.
+
+بورون هم در محاسبات داخلی از شمارهٔ روز ژولیوسی استفاده می‌کند. اگر تقویم موردنیازتان در [فهرست تقویم‌های بورون](./guide/calendars.md) نیست، کافی است یک بار [تقویم سفارشی خود را ثبت کنید](./guide/custom-calendars.md) تا بتوانید آن را در محاسبات کربن و اعتبارسنجی لاراول به کار ببرید.
+
+## از فرم لاراول تا صورت‌حساب
+
+فرض کنید کاربر برای `starts_on` تاریخ `۱۴۰۳/۰۱/۰۱` را وارد کرده و برای `starts_on_calendar` گزینهٔ `jalali` را انتخاب کرده است. کد زیر هر دو فیلد را اعتبارسنجی می‌کند. کاربر می‌تواند در همین فرم تقویم قمری یا میلادی را هم انتخاب کند.
+
+```php
+use Boron\Laravel\Rules\BoronRules;
+
+$request->validate([
+    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
+]);
+
+$start = $request->boronDateImmutable('starts_on');
+
+$start->toDateString();                       // 2024-03-20
+$start->toCalendarDateString('hijri');         // 1445-09-10
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
+```
+
+نمایش تاریخ به قمری، تقویم فعال را تغییر نمی‌دهد. اگر قرار است بعداً از روی تاریخ ذخیره‌شده صورت‌حساب صادر کنید، شناسهٔ تقویم را هم کنار تاریخ ذخیره کنید. وقتی تاریخ را از پایگاه داده می‌خوانید، با `withCalendar()` همان تقویم را فعال کنید.
+[محاسبات تقویمی](./guide/arithmetic.md) · [تقویم فعال](./guide/active-calendar.md)
+
+اگر تاریخ شروع همیشه شمسی است، قاعدهٔ `'starts_on' => 'required|boron_date:jalali,Y/m/d'` کافی است. برای خواندن تاریخ همچنان از `boronDateImmutable()` استفاده کنید. در مثال دو فیلدی، اگر [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) نصب باشد، بورون فهرست تقویم‌های مجاز، الگوی تاریخ، یک نمونه و نام فیلد تقویم را هم در مستندات OpenAPI می‌آورد.
 
 [نصب بورون](./installation.md) · [اعتبارسنجی تاریخ](./laravel/validation.md) · [راه‌اندازی PHPStan](./laravel/phpstan.md)
