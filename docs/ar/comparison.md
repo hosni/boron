@@ -1,13 +1,24 @@
 ---
-title: لماذا تختار بورون؟
-description: مقارنة بورون مع Verta وMorilog Jalali ومكتبات التواريخ في PHP للتحقق من المدخلات في Laravel وحساب نهاية الشهر الجلالي والهجري باستخدام Carbon.
+title: بورون مقابل Verta وMorilog Jalali
+description: مقارنة بورون مع Verta وMorilog Jalali في الحسابات التقويمية باستخدام PHP والتكامل مع Carbon والتحقق من المدخلات في Laravel.
 ---
 
-# لماذا تختار بورون؟
+# بورون مقابل Verta وMorilog Jalali {#boron-vs-verta-and-morilog-jalali}
+
+بورون مكتبة PHP مبنية على [Carbon](./mental-model.md) و**تعمل دون الحاجة إلى إطار عمل**. يمكنك استخدامها في سكربت مستقل أو مع أي إطار عمل بلغة PHP. ويضيف [التكامل مع Laravel](./laravel/integration.md) قواعد للتحقق من المدخلات ودوال لقراءة التواريخ من الطلب وإجراء العمليات التقويمية على تواريخ Eloquent.
 
 بدأ اشتراك أحد العملاء في **الأول من فروردين ١٤٠٣**. سجّلت قاعدة البيانات تاريخ البداية في ٢٠ مارس ٢٠٢٤. في أي يوم تصدر فاتورة نهاية الشهر؟ ينتهي الشهر الميلادي في ٣١ مارس، بينما ينتهي شهر فروردين في **١٩ أبريل**.
 
-يحتفظ [كائن Carbon](./mental-model.md) في بورون بالتقويم الذي استخدمته للتحقق من التاريخ. يمكنك حساب نهاية الشهر الميلادي للتقرير المالي ونهاية الشهر الجلالي لفاتورة العميل انطلاقًا من التاريخ نفسه.
+يمكنك حساب نهاية الشهرين من تاريخ بدء الاشتراك نفسه باستخدام PHP وحدها.
+
+```php
+use Boron\CarbonImmutable;
+
+$start = CarbonImmutable::fromJalali(1403, 1, 1);
+
+$start->endOfMonth()->toDateString();          // 2024-03-31
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
+```
 
 ## من طلب Laravel إلى فاتورة نهاية الشهر
 
@@ -24,7 +35,6 @@ $start = $request->boronDateImmutable('starts_on');
 
 $start->toDateString();                       // 2024-03-20
 $start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfMonth()->toDateString();          // 2024-03-31
 $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
 
@@ -33,7 +43,7 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 
 إذا كان تاريخ البداية جلاليًا دائمًا، تكفي القاعدة `'starts_on' => 'required|boron_date:jalali,Y/m/d'`. ويمكنك قراءة التاريخ بالدالة نفسها `boronDateImmutable()`. عند تثبيت [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) يضيف بورون إلى توثيق OpenAPI في المثال ذي الحقلين قائمة التقويمات المسموح بها ونمط التاريخ ومثالًا عليه ومرجعًا إلى `starts_on_calendar`.
 
-## مقارنة بورون مع Verta في Laravel
+## بورون مقابل Verta {#boron-vs-verta}
 
 **تدعم المكتبتان التحقق من التواريخ الجلالية.** يظهر الفرق عند اختيار التقويم واستخدام التاريخ بعد التحقق منه.
 
@@ -46,7 +56,7 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 
 عند الانتقال من Verta إلى بورون، راجع شروط المواعيد النهائية. تتحقق `boron_date` من التنسيق وصلاحية التاريخ في التقويم المختار. أما التأكد من أن التاريخ يسبق موعدًا محددًا فيحتاج إلى مقارنة منفصلة.
 
-## مقارنة بورون مع Morilog Jalali في Laravel
+## بورون مقابل Morilog Jalali {#boron-vs-morilog-jalali}
 
 **تتيح لك كلتا المكتبتين إضافة شهر جلالي إلى التاريخ.**
 في [Morilog Jalali](https://github.com/morilog/jalali) تُجري العملية على كائن من نوع `Jalalian`.

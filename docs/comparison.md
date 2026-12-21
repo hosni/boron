@@ -1,17 +1,29 @@
 ---
-title: Why choose Boron?
-description: Compare Boron with Verta, Morilog Jalali, and other PHP date libraries for Laravel validation, Carbon date objects, and Jalali and Hijri month calculations.
+title: Boron vs Verta and Morilog Jalali
+description: Compare Boron with Verta and Morilog Jalali for calendar calculations in PHP, Carbon integration, and Laravel validation.
 ---
 
-# Why choose Boron?
+# Boron vs Verta and Morilog Jalali {#boron-vs-verta-and-morilog-jalali}
+
+Boron is a **framework-independent PHP library** built on [Carbon](./mental-model.md).
+You can use it in a standalone script or any PHP framework. Its
+[Laravel integration](./laravel/integration.md) adds validation rules, request
+helpers, and calendar methods on Eloquent dates.
 
 A customer enters **Farvardin 1, 1403**. Your database records March 20, 2024.
 When does that customer's billing month end? March 31 is the end of the
 Gregorian month. Farvardin runs through **April 19**.
 
-Boron keeps the calendar you validated active on the [Carbon object](./mental-model.md).
-You can use both month boundaries in the same report, even if your application
-supports several calendars.
+You can calculate both month ends from the same date in plain PHP.
+
+```php
+use Boron\CarbonImmutable;
+
+$start = CarbonImmutable::fromJalali(1403, 1, 1);
+
+$start->endOfMonth()->toDateString();          // 2024-03-31
+$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
+```
 
 ## From a Laravel request to a billing period
 
@@ -30,7 +42,6 @@ $start = $request->boronDateImmutable('starts_on');
 
 $start->toDateString();                       // 2024-03-20
 $start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfMonth()->toDateString();          // 2024-03-31
 $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 ```
 
@@ -45,7 +56,7 @@ is enough. The same `boronDateImmutable()` call reads it. With
 also produces an OpenAPI enum for the calendar and a date pattern, example,
 and reference to `starts_on_calendar`.
 
-## Boron and Verta in Laravel
+## Boron vs Verta {#boron-vs-verta}
 
 **Both packages validate Jalali dates.** The practical difference is how
 you select a calendar and work with the date after validation.
@@ -61,7 +72,7 @@ If you use Verta's cutoff rules, keep those checks in your migration plan.
 `boron_date` checks the format and calendar validity. A deadline is a
 separate condition.
 
-## Boron and Morilog Jalali in Laravel
+## Boron vs Morilog Jalali {#boron-vs-morilog-jalali}
 
 **Both packages can add a Jalali month.** [Morilog Jalali](https://github.com/morilog/jalali)
 uses a dedicated `Jalalian` object for that calculation. Boron lets you do it
