@@ -13,7 +13,7 @@ description: درایورهای داخلی جلالی، هجری، میلادی 
 | نام | نام مستعار | درایور | یادداشت |
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابی | میلادی پیش‌نگر |
-| `jalali` | `persian`, `shamsi` | حسابی | چرخهٔ ۳۳ ساله، هم‌تراز ICU |
+| `jalali` | `shamsi` | حسابی | چرخهٔ ۳۳ ساله، هم‌تراز ICU |
 | `jalali-astronomical` | `persian-astronomical` | حسابی | جدول نجومی date-object |
 | `hijri` | `islamic`, `arabic` | حسابی | اسلامی جدولی (مدنی) |
 | `jalali-intl` | — | ICU | نیاز به `ext-intl` |

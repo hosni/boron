@@ -7,7 +7,7 @@ description: Work with dates in multiple calendars (Jalali/Shamsi, Hijri, Gregor
 
 ## When to use this skill
 
-Use this skill whenever the task involves Jalali (Shamsi/Persian), Hijri (Islamic), or multi-calendar dates in an application using `boron/carbon`: displaying dates to users, parsing user-entered dates, storing them, date arithmetic in a non-Gregorian calendar, or localized date formatting.
+Use this skill whenever the task involves Jalali (Shamsi), Hijri (Islamic), or multi-calendar dates in an application using `boron/carbon`: displaying dates to users, parsing user-entered dates, storing them, date arithmetic in a non-Gregorian calendar, or localized date formatting.
 
 ## Core model - read this first
 
@@ -21,7 +21,7 @@ Use this skill whenever the task involves Jalali (Shamsi/Persian), Hijri (Islami
 | Name | Aliases | Notes |
 |---|---|---|
 | `gregorian` | `miladi` | proleptic Gregorian |
-| `jalali` | `persian`, `shamsi` | default Jalali driver; matches ICU/reality day-for-day |
+| `jalali` | `shamsi` | default Jalali driver; matches ICU/reality day-for-day |
 | `jalali-astronomical` | `persian-astronomical` | date-object's astronomical approximation |
 | `hijri` | `islamic`, `arabic` | tabular Islamic; can differ ±1 day from sighting-based calendars |
 | `jalali-intl`, `hijri-intl`, `hijri-umalqura` | - | ICU drivers, require ext-intl; use `hijri-umalqura` for the Saudi official calendar |

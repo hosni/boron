@@ -10,7 +10,7 @@ This application uses Boron, a multi-calendar (Jalali/Shamsi, Hijri, Gregorian) 
   - `$date->calendarFormat('j F Y', 'jalali', 'fa', true)` - calendar-aware formatting with PHP date() tokens.
 - Calendar-aware month/year arithmetic and boundaries: `addCalendarMonths()`, `startOfCalendarMonth()`, `endOfCalendarYear()`, etc. Plain `addMonth()` is Gregorian.
 - Set an app-wide calendar with `\Boron\Carbon::setDefaultCalendar('jalali')` and locale with `setDefaultCalendarLocale('fa')`.
-- Calendar names: `gregorian`, `jalali` (aliases: `persian`, `shamsi`), `hijri` (tabular; aliases: `islamic`, `arabic`), plus ICU drivers `jalali-intl`, `hijri-intl`, `hijri-umalqura` (require ext-intl). Tabular `hijri` can differ ±1 day from Umm al-Qura; use `hijri-umalqura` for the Saudi official calendar.
+- Calendar names: `gregorian`, `jalali` (alias: `shamsi`), `hijri` (tabular; aliases: `islamic`, `arabic`), plus ICU drivers `jalali-intl`, `hijri-intl`, `hijri-umalqura` (require ext-intl). Tabular `hijri` can differ ±1 day from Umm al-Qura; use `hijri-umalqura` for the Saudi official calendar.
 - PHPStan: include `vendor/boron/carbon/extension.neon` (automatic with `phpstan/extension-installer`) so `Date::*`, `now()`/`today()`, and Eloquent datetime attributes expose the calendar API. Do not call calendar methods on `Illuminate\Support\Carbon::parse()` — `Date::use()` does not replace that class. Use `Date::parse()`, `now()`, Eloquent casts, or `Boron\Carbon::parse()`.
 
 ## Calendar validation

@@ -125,7 +125,7 @@ agents in Boost-enabled projects automatically know how to use it:
 | Name | Aliases | Driver | Notes |
 |---|---|---|---|
 | `gregorian` | `miladi` | arithmetic | proleptic Gregorian |
-| `jalali` | `persian`, `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
+| `jalali` | `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
 | `jalali-astronomical` | `persian-astronomical` | arithmetic | date-object astronomical table |
 | `hijri` | `islamic`, `arabic` | arithmetic | tabular (civil) Islamic |
 | `jalali-intl` | - | ICU | requires `ext-intl` |
