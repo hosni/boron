@@ -19,6 +19,8 @@ assertType('Boron\Carbon', Date::fromHijri(1445, 9, 10));
 assertType('Boron\Carbon', Date::fromCalendar('jalali', 1403, 1, 1));
 assertType('Boron\Carbon', Date::parseFromCalendar('jalali', '1403/01/01'));
 
+assertType('Boron\Carbon', Date::createFromCalendarFormat(\Boron\Calendar::Jalali, 'd/m/Y', '01/01/1403'));
+
 assertType('Boron\Carbon|null', Date::make('2024-03-20'));
 assertType('Boron\Carbon|null', Date::getTestNow());
 assertType('Boron\Carbon|false|null', Date::createFromFormat('Y-m-d', '2024-03-20'));
@@ -38,4 +40,11 @@ function (SupportCarbon $createdAt): void {
 function (CarbonImmutable $publishedAt): void {
     assertType('Boron\CalendarDate', $publishedAt->toJalali());
     assertType('int', $publishedAt->calendarYear);
+};
+
+function (\Illuminate\Http\Request $request, \Illuminate\Foundation\Http\FormRequest $form): void {
+    assertType('Boron\Carbon|null', $request->boronDate('dob', \Boron\Calendar::Jalali));
+    assertType('Boron\CarbonImmutable|null', $request->boronDateImmutable('dob', format: ['d/m/Y', 'Y-m-d']));
+    assertType('Boron\Carbon|null', $form->boronDate('dob', timezone: 'UTC'));
+    assertType('Boron\CarbonImmutable|null', $form->boronDateImmutable('dob'));
 };

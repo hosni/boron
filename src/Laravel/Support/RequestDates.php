@@ -26,6 +26,7 @@ use WeakMap;
 /** @internal */
 final class RequestDates
 {
+    /** @param array<array-key, mixed> $rules */
     private static function find(array $rules): CalendarDateRule|string|null
     {
         foreach ($rules as $rule) {
@@ -42,6 +43,7 @@ final class RequestDates
 
         return null;
     }
+
     /** @var WeakMap<Request, array<array-key, CalendarDateRule|string>> */
     private WeakMap $inline;
 
@@ -53,6 +55,9 @@ final class RequestDates
     /**
      * Keep only date declarations. In particular, a DataAwareRule can hold
      * the entire input, so detach it before keeping it for later reads.
+     *
+     * @param array<array-key, mixed> $rules
+     * @param array<array-key, mixed> $validated
      */
     public function remember(Request $request, array $rules, array $validated): void
     {

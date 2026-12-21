@@ -30,6 +30,7 @@ final class LaravelCarbonTargets
         'fromJalali',
         'fromHijri',
         'parseFromCalendar',
+        'createFromCalendarFormat',
         'setDefaultCalendar',
         'getDefaultCalendar',
         'setDefaultCalendarLocale',
@@ -67,6 +68,7 @@ final class LaravelCarbonTargets
         'fromJalali',
         'fromHijri',
         'parseFromCalendar',
+        'createFromCalendarFormat',
     ];
 
     /**
