@@ -62,25 +62,26 @@ final class RequestDates
     public function remember(Request $request, array $rules, array $validated): void
     {
         $dates = $this->inline[$request] ?? [];
-        $flat = null;
+        $declarations = [];
+        $hasDates = (bool) $dates;
         foreach ($rules as $attribute => $declaration) {
             $rule = self::find(is_string($declaration) ? explode('|', $declaration) : Arr::wrap($declaration));
-            if (!$rule && !$dates) {
-                continue;
-            }
+            $declarations[$attribute] = Arr::wrap($rule);
+            $hasDates = $hasDates || null !== $rule;
+        }
 
-            $keys = [$attribute];
-            if (str_contains((string) $attribute, '*')) {
-                $pattern = '~^'.str_replace('\*', '[^.]+', preg_quote($attribute, '~')).'$~D';
-                $flat ??= array_keys(Arr::dot($validated));
-                $keys = preg_grep($pattern, $flat);
-            }
+        if (!$hasDates) {
+            return;
+        }
 
-            foreach ($keys as $key) {
-                unset($dates[$key]);
-                if ($rule && Arr::has($validated, $key)) {
-                    $dates[$key] = $rule;
-                }
+        // Let Laravel merge overlapping wildcards and concrete keys. Keep empty
+        // declarations for precedence, without compiling application rules twice.
+        $expanded = (new ValidationRuleParser($validated))->explode($declarations);
+        foreach ($expanded->rules as $key => $rulesForKey) {
+            unset($dates[$key]);
+            $rule = self::find($rulesForKey);
+            if (null !== $rule && Arr::has($validated, $key)) {
+                $dates[$key] = $rule;
             }
         }
 

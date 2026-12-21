@@ -126,6 +126,41 @@ final class RequestDatesTest extends TestCase
         self::assertSame('gregorian', $one->boronDate('date')->calendarName);
     }
 
+    public function testOverlappingWildcardsKeepTheEffectiveDateRule(): void
+    {
+        foreach (['boron_date:jalali,d/m/Y', CalendarDateRule::jalali()->format('d/m/Y')] as $rule) {
+            $request = Request::create('/', 'POST', ['events' => [['day' => '01/01/1403']]]);
+            $calls = 0;
+            $request->validate([
+                'events.*.day' => [$rule],
+                'events.0.*' => ['required', function () use (&$calls) {
+                    ++$calls;
+                }],
+            ]);
+
+            self::assertSame('2024-03-20', $request->boronDate('events.0.day')->toDateString());
+            self::assertSame('jalali', $request->boronDateImmutable('events.0.day')->calendarName);
+            self::assertSame(1, $calls);
+        }
+    }
+
+    public function testConcreteRulesAndRevalidationFollowLaravelWildcardPrecedence(): void
+    {
+        $request = Request::create('/', 'POST', ['events' => [
+            ['day' => '1403/01/01'],
+            ['day' => '1403/01/02'],
+        ]]);
+        $request->validate([
+            'events.*.day' => 'boron_date:jalali',
+            'events.0.day' => 'required',
+        ]);
+        self::assertSame('gregorian', $request->boronDate('events.0.day')->calendarName);
+        self::assertSame('jalali', $request->boronDate('events.1.day')->calendarName);
+
+        $request->validate(['events.*.day' => 'string']);
+        self::assertSame('gregorian', $request->boronDate('events.1.day')->calendarName);
+    }
+
     public function testExplicitArgumentsAndMissingInput(): void
     {
         $request = Request::create('/', 'POST', ['blank' => '  ', 'nil' => null, 'd' => '31/02/1403', 't' => '1403/01/01 24:01']);
