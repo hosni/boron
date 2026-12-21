@@ -34,7 +34,10 @@ class StoreUserRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'birthday' => ['required', CalendarDateRule::jalali()->format('Y/m/d', 'd-m-Y')],
+            'birthday' => [
+                'required',
+                CalendarDateRule::jalali()->format('Y/m/d', 'd-m-Y')
+            ],
         ];
     }
 }
@@ -66,11 +69,20 @@ use Boron\Laravel\Rules\CalendarDateRule;
 use Boron\Laravel\Rules\CalendarRule;
 
 return [
-    'calendar' => ['required', CalendarRule::standard()],
-    'start' => ['required', CalendarDateRule::calendarField('calendar')->format('Y-m-d')],
+    'calendar' => [
+        'required',
+        CalendarRule::standard()
+    ],
+    'start' => [
+        'required',
+        CalendarDateRule::calendarField('calendar')->format('Y-m-d')
+    ],
     'end' => 'nullable|boron_date:@calendar,Y-m-d',
     'birthday_calendar' => 'required|boron_calendar',
-    'birthday' => ['required', CalendarDateRule::autoDetectCalendarField()],
+    'birthday' => [
+        'required',
+        CalendarDateRule::autoDetectCalendarField()
+    ],
 ];
 ```
 
@@ -99,7 +111,9 @@ use Boron\Laravel\Rules\BoronRules;
 
 return [
     ...BoronRules::date('birthday')->calendars(Calendar::Jalali, Calendar::Hijri)->format('Y/m/d'),
-    'events' => ['array'],
+    'events' => [
+        'array'
+    ],
     ...BoronRules::date('events.*.starts_at')->standardCalendars()->nullable(),
 ];
 ```
