@@ -9,6 +9,8 @@ use Boron\Carbon;
 use Boron\CarbonImmutable;
 use Boron\Exceptions\InvalidFormatException;
 use Boron\Support\CalendarDateFormat;
+use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class CalendarDateParserTest extends TestCase
@@ -35,9 +37,35 @@ final class CalendarDateParserTest extends TestCase
         Carbon::createFromCalendarFormat('gregorian', 'Y/m/d H:i', '2001/12/12 24:01');
     }
 
+    public static function ambiguousFormats(): iterable
+    {
+        yield ['Ynj'];
+        yield ['jnY'];
+        yield ['nYj'];
+        yield ['Yn1j'];
+    }
+
+    #[DataProvider('ambiguousFormats')]
+    public function testUnpaddedFieldsRequireASeparator(string $format): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('separator');
+        new CalendarDateFormat($format);
+    }
+
+    public function testUnambiguousNumericFormatsRoundTrip(): void
+    {
+        $date = CarbonImmutable::fromJalali(1403, 1, 11);
+        foreach (['Ymd', 'Ynd', 'Ymj', 'Yn-j', 'j/n/Y', 'Yn\Tj'] as $format) {
+            $value = $date->calendarFormat($format);
+            $parsed = CarbonImmutable::createFromCalendarFormat('jalali', $format, $value);
+            self::assertSame('1403-01-11', $parsed->toCalendarDateString());
+        }
+    }
+
     public function testUnsupportedTokensAreConfigurationErrors(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         new CalendarDateFormat('Y/F/d');
     }
 }

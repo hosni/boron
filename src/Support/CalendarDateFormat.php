@@ -29,6 +29,7 @@ final class CalendarDateFormat
     {
         $seen = [];
         $escaped = false;
+        $hasUnpaddedToken = false;
         foreach (str_split($format) as $char) {
             if (!$escaped && '\\' === $char) {
                 $escaped = true;
@@ -39,6 +40,15 @@ final class CalendarDateFormat
                 [$field, $regex] = self::TOKENS[$char];
                 if (isset($seen[$field])) {
                     throw new InvalidArgumentException("Duplicate $field in calendar format '$format'.");
+                }
+
+                // A run of digits can have only one variable-width component.
+                // Even a fixed-width year between n and j leaves nYj ambiguous.
+                if ('n' === $char || 'j' === $char) {
+                    if ($hasUnpaddedToken) {
+                        throw new InvalidArgumentException("Use a non-numeric separator between n and j in calendar format '$format'.");
+                    }
+                    $hasUnpaddedToken = true;
                 }
 
                 $seen[$field] = true;
@@ -56,6 +66,9 @@ final class CalendarDateFormat
             }
 
             $escaped = false;
+            if (!str_contains('0123456789', $char)) {
+                $hasUnpaddedToken = false;
+            }
             $this->pattern .= preg_quote($char, '~');
             $this->schemaPattern .= str_contains('\\^$.|?*+()[]{}', $char) ? '\\'.$char : $char;
         }
