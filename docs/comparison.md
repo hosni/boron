@@ -108,35 +108,4 @@ the [built-in drivers](./guide/calendars.md), you can [register a custom
 calendar](./guide/custom-calendars.md) once and use it for Carbon date
 calculations and Laravel validation.
 
-## From a Laravel request to a billing period
-
-Suppose a customer submits `starts_on=۱۴۰۳/۰۱/۰۱` and `starts_on_calendar=jalali`.
-The following declaration validates both fields. It also accepts `hijri` and
-`gregorian`, so customers can choose their calendar on the same form.
-
-```php
-use Boron\Laravel\Rules\BoronRules;
-
-$request->validate([
-    ...BoronRules::date('starts_on')->standardCalendars()->format('Y/m/d'),
-]);
-
-$start = $request->boronDateImmutable('starts_on');
-
-$start->toDateString();                       // 2024-03-20
-$start->toCalendarDateString('hijri');         // 1445-09-10
-$start->endOfCalendarMonth()->toDateString();  // 2024-04-19
-```
-
-Displaying the date in Hijri leaves the active calendar unchanged. If the
-billing cycle needs to survive a database round trip, store the calendar
-identifier alongside the date and restore it with `withCalendar()`.
-[Calendar arithmetic](./guide/arithmetic.md) · [Active calendar](./guide/active-calendar.md)
-
-For a fixed Jalali field, `'starts_on' => 'required|boron_date:jalali,Y/m/d'`
-is enough. The same `boronDateImmutable()` call reads it. With
-[Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) installed, the paired example
-also produces an OpenAPI enum for the calendar and a date pattern, example,
-and reference to `starts_on_calendar`.
-
 [Install Boron](./installation.md) · [Validate your first date](./laravel/validation.md) · [Set up PHPStan](./laravel/phpstan.md)
