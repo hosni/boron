@@ -22,7 +22,7 @@ Use this skill whenever the task involves Jalali (Shamsi), Hijri (Islamic), or m
 |---|---|---|
 | `gregorian` | `miladi` | proleptic Gregorian |
 | `jalali` | `shamsi` | default Jalali driver; matches ICU/reality day-for-day |
-| `jalali-astronomical` | `persian-astronomical` | date-object's astronomical approximation |
+| `jalali-astronomical` | — | date-object's astronomical approximation |
 | `hijri` | `islamic`, `arabic` | tabular Islamic; can differ ±1 day from sighting-based calendars |
 | `jalali-intl`, `hijri-intl`, `hijri-umalqura` | - | ICU drivers, require ext-intl; use `hijri-umalqura` for the Saudi official calendar |
 

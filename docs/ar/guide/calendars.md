@@ -14,7 +14,7 @@ description: محركات الجلالي والهجري والميلادي وICU
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابي | ميلادي استباقي |
 | `jalali` | `shamsi` | حسابي | دورة ٣٣ سنة متوافقة مع ICU |
-| `jalali-astronomical` | `persian-astronomical` | حسابي | جدول date-object الفلكي |
+| `jalali-astronomical` | — | حسابي | جدول date-object الفلكي |
 | `hijri` | `islamic`, `arabic` | حسابي | إسلامي جدولي (مدني) |
 | `jalali-intl` | — | ICU | يحتاج `ext-intl` |
 | `hijri-intl` | — | ICU | إسلامي مدني ICU |

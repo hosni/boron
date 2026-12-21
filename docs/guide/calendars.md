@@ -14,7 +14,7 @@ ones through [`CalendarRegistry`](../api/calendar-registry).
 |---|---|---|---|
 | `gregorian` | `miladi` | arithmetic | Proleptic Gregorian |
 | `jalali` | `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
-| `jalali-astronomical` | `persian-astronomical` | arithmetic | date-object astronomical table |
+| `jalali-astronomical` | — | arithmetic | date-object astronomical table |
 | `hijri` | `islamic`, `arabic` | arithmetic | Tabular (civil) Islamic |
 | `jalali-intl` | — | ICU | Requires `ext-intl` |
 | `hijri-intl` | — | ICU | ICU Islamic civil |

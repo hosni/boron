@@ -14,7 +14,7 @@ description: درایورهای داخلی جلالی، هجری، میلادی 
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابی | میلادی پیش‌نگر |
 | `jalali` | `shamsi` | حسابی | چرخهٔ ۳۳ ساله، هم‌تراز ICU |
-| `jalali-astronomical` | `persian-astronomical` | حسابی | جدول نجومی date-object |
+| `jalali-astronomical` | — | حسابی | جدول نجومی date-object |
 | `hijri` | `islamic`, `arabic` | حسابی | اسلامی جدولی (مدنی) |
 | `jalali-intl` | — | ICU | نیاز به `ext-intl` |
 | `hijri-intl` | — | ICU | اسلامی مدنی ICU |

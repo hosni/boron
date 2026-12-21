@@ -119,7 +119,7 @@ $startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابی | میلادی پروپتیک |
 | `jalali` | `shamsi` | حسابی | چرخهٔ ۳۳ ساله، هم‌راستا با ICU |
-| `jalali-astronomical` | `persian-astronomical` | حسابی | جدول نجومی date-object |
+| `jalali-astronomical` | — | حسابی | جدول نجومی date-object |
 | `hijri` | `islamic`، `arabic` | حسابی | هجری جدولی (مدنی) |
 | `jalali-intl` | - | ICU | نیاز به `ext-intl` |
 | `hijri-intl` | - | ICU | هجری مدنی (ICU) |
