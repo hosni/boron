@@ -126,6 +126,8 @@ return [
 Without a format, validation accepts the year-first syntax of
 [parseFromCalendar](../guide/creating), including `1403-1-1`, `1403/01/01`
 and `1403.01.01 14:30:00`. Invalid times such as `24:30` fail.
+Use the same separator throughout the date. Separate the time with whitespace
+or a single `T`, as in `1403-01-01T14:30`.
 Latin, Persian and Arabic-Indic digits work in both modes.
 
 With a format, separators, padding and the entire input must match.
@@ -133,6 +135,10 @@ Use `Y` for four digits, `m` and `d` for padded month and day, `n` and `j`
 for unpadded values. Include all three date components. Optionally add
 `H:i` or `H:i:s` and escape literal letters with a backslash, as in `Y-m-d\TH:i:s`.
 Unsupported tokens and invalid format definitions raise configuration errors.
+
+If you use both `n` and `j`, put a non-numeric separator between them.
+Use `Y/n/j` for unpadded dates or `Ymd` for compact dates. Boron rejects
+`Ynj` because `1403111` could mean Farvardin 11 or Bahman 1 in the Jalali calendar.
 
 ```php
 'day' => 'required|boron_date:jalali,Y/m/d,d-m-Y',
