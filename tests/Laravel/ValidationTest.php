@@ -38,8 +38,9 @@ final class ValidationTest extends TestCase
     {
         $selection = CalendarRule::fromEnum(AppCalendar::class);
         self::assertSame(['jalali', 'gregorian'], $selection->names());
-        self::assertTrue($selection->withAliases()->passes('persian'));
-        self::assertFalse($selection->passes('persian'));
+        self::assertTrue($selection->withAliases()->passes('shamsi'));
+        self::assertFalse($selection->passes('shamsi'));
+        self::assertFalse($selection->withAliases()->passes('persian'));
         self::assertFalse(CalendarRule::except(Calendar::Gregorian)->passes('gregorian'));
         self::assertTrue(CalendarRule::standard()->passes('hijri'));
         self::assertTrue(Validator::make(['c' => 'jalali'], ['c' => 'boron_calendar'])->passes());

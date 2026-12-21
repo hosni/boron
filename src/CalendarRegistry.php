@@ -187,7 +187,7 @@ final class CalendarRegistry
         self::register(
             Calendar::Jalali,
             static fn () => new JalaliCalendar(),
-            ['persian', 'shamsi', 'solar-hijri', 'jalaali'],
+            ['shamsi', 'solar-hijri', 'jalaali'],
         );
 
         self::register(
