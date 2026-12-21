@@ -81,6 +81,29 @@ final class RequestDatesTest extends TestCase
         $this->checkDates($request);
     }
 
+    public function testLiteralDottedKeysCannotOverrideNestedCalendarFields(): void
+    {
+        $data = self::payload();
+        $data['events'][0]['day'] = '1403/01/01';
+        $data['events.0.day_calendar'] = 'gregorian';
+        $data['events.0.day'] = '2020/01/01';
+
+        foreach ([Request::class, TypedDateForm::class] as $class) {
+            $request = $class::create('/', 'POST', [], [], [], ['CONTENT_TYPE' => 'application/json'], json_encode($data, JSON_THROW_ON_ERROR));
+            if ($request instanceof FormRequest) {
+                $request->setContainer($this->app);
+                $request->validateResolved();
+                $validated = $request->validated();
+            } else {
+                $validated = $request->validate(DateForm::declarations());
+            }
+
+            self::assertSame('jalali', $validated['events'][0]['day_calendar']);
+            self::assertSame('jalali', $request->boronDate('events.0.day')->calendarName);
+            self::assertSame('2024-03-20', $request->boronDateImmutable('events.0.day')->toDateString());
+        }
+    }
+
     public function testIsolationAndRevalidation(): void
     {
         $one = Request::create('/', 'POST', ['date' => '1403/01/01', 'other' => 'x']);

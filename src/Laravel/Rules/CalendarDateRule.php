@@ -17,7 +17,6 @@ use Boron\Support\CalendarDateParser;
 use Closure;
 use Illuminate\Contracts\Validation\DataAwareRule;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use UnitEnum;
 
@@ -185,7 +184,13 @@ final class CalendarDateRule implements ValidationRule, DataAwareRule
             return null === $this->calendar ? CalendarRegistry::getDefaultCalendar() : CalendarRegistry::resolve($this->calendar);
         }
 
-        $value = Arr::get($data, $field);
+        // Laravel escapes literal dots during validation. Walk the same nested
+        // path on raw request data so a top-level dotted key cannot shadow it.
+        $value = $data;
+        foreach (explode('.', $field) as $segment) {
+            $value = is_array($value) ? ($value[$segment] ?? null) : null;
+        }
+
         if (!is_string($value)) {
             throw new UnknownCalendarException("Missing or invalid calendar field \"$field\".");
         }
