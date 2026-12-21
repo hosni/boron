@@ -54,6 +54,15 @@ $start->endOfCalendarMonth()->toDateString();  // 2024-04-19
 | التعامل مع Carbon | تعيد `boronDate()` و`boronDateImmutable()` كائنات ترث من أصناف Carbon 3 | يعيد ماكرو `toJalali()` كائن `Verta` يمكنك تحويله باستخدام [`toCarbon()`](https://github.com/hekmatinasser/verta/blob/v9.3/src/Verta.php) |
 | التحقق من موعد نهائي | قارن التاريخين بعد قراءتهما باستخدام `lt()` أو `gt()` في Carbon | توجد قواعد مخصّصة مثل `jdate_before` و`jdate_after` |
 
+::: warning استخدام بورون وVerta معًا
+نوصي بتفعيل تكامل مكتبة واحدة فقط مع Laravel. عند تفعيل المكتبتين معًا، يعتمد نوع القيمة التي تعيدها `toJalali()` على صنف كائن التاريخ.
+
+- يستدعي `now()->toJalali()` دالة بورون ويعيد كائنًا من نوع `Boron\CalendarDate`.
+- يستدعي `Illuminate\Support\Carbon::now()->toJalali()` ماكرو Verta ويعيد كائنًا من نوع `Hekmatinasser\Verta\Verta`.
+
+تعطي PHP الأولوية للدالة التي يعرّفها بورون على الماكرو مهما كان ترتيب تسجيل مزوّدي الخدمة. قبل الانتقال إلى بورون، راجع المواضع التي تمرّر فيها منطقة زمنية إلى `toJalali()` أو تستدعي دوال Verta على الكائن الذي تعيده.
+:::
+
 عند الانتقال من Verta إلى بورون، راجع شروط المواعيد النهائية. تتحقق `boron_date` من التنسيق وصلاحية التاريخ في التقويم المختار. أما التأكد من أن التاريخ يسبق موعدًا محددًا فيحتاج إلى مقارنة منفصلة.
 
 ## بورون مقابل Morilog Jalali {#boron-vs-morilog-jalali}

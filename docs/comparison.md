@@ -68,6 +68,18 @@ you select a calendar and work with the date after validation.
 | Work with Carbon | `boronDate()` and `boronDateImmutable()` return Carbon 3 subclasses | The `toJalali()` macro returns a `Verta` object with [`toCarbon()`](https://github.com/hekmatinasser/verta/blob/v9.3/src/Verta.php) |
 | Check a cutoff date | Compare the extracted dates with Carbon's `lt()` or `gt()` | Dedicated rules include `jdate_before` and `jdate_after` |
 
+::: warning Using Boron and Verta together
+We recommend enabling only one Laravel integration at a time. With both
+enabled, the return type of `toJalali()` depends on the date object's class.
+
+- `now()->toJalali()` calls Boron's method and returns `Boron\CalendarDate`.
+- `Illuminate\Support\Carbon::now()->toJalali()` calls Verta's macro and returns `Hekmatinasser\Verta\Verta`.
+
+PHP gives Boron's declared method precedence over the macro regardless of
+provider order. Before switching, review calls that pass a timezone to
+`toJalali()` or use Verta methods on its result.
+:::
+
 If you use Verta's cutoff rules, keep those checks in your migration plan.
 `boron_date` checks the format and calendar validity. A deadline is a
 separate condition.
