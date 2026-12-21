@@ -10,6 +10,8 @@ use Boron\Laravel\Rules\CalendarDateRule;
 use Boron\Laravel\Rules\CalendarRule;
 use Boron\Laravel\Scramble\BoronDateRuleTransformer;
 use Boron\Laravel\Scramble\CalendarRuleTransformer;
+use Boron\Laravel\Support\RequestDates;
+use Boron\Laravel\Support\RequestMacros;
 use Composer\InstalledVersions;
 use Dedoc\Scramble\Configuration\GeneratorConfigCollection;
 use Dedoc\Scramble\Support\RuleTransforming\RuleProperties;
@@ -47,6 +49,7 @@ class BoronServiceProvider extends ServiceProvider
     {
         $this->loadTranslationsFrom(__DIR__.'/../../resources/lang', 'boron');
 
+        RequestMacros::register();
         $this->registerScramble();
 
         Validator::extend('boron_calendar', static fn ($attribute, $value) => CalendarRule::available()->passes($value));
@@ -71,6 +74,7 @@ class BoronServiceProvider extends ServiceProvider
     public function register(): void
     {
         Date::use(Carbon::class);
+        $this->app->scoped(RequestDates::class);
 
         $this->registerAbout();
     }

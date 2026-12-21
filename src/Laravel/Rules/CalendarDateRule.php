@@ -9,6 +9,7 @@ use Boron\CalendarRegistry;
 use Boron\Calendars\CalendarInterface;
 use Boron\Exceptions\IntlExtensionNotLoadedException;
 use Boron\Exceptions\InvalidCalendarDateException;
+use Boron\Exceptions\InvalidFormatException;
 use Boron\Exceptions\UnknownCalendarException;
 use Boron\Exceptions\UnsupportedCalendarRangeException;
 use Boron\Support\CalendarDateFormat;
@@ -139,26 +140,24 @@ final class CalendarDateRule implements ValidationRule, DataAwareRule
 
     public function passes(string $attribute, mixed $value): bool
     {
-        if (!is_string($value) || null === ($driver = $this->driver($attribute))) {
+        if (!is_string($value)) {
             return false;
         }
 
-        foreach ($this->formats ?: [null] as $format) {
-            $parts = CalendarDateParser::parts($value, $format);
-            if (null === $parts || $parts[3] > 23 || $parts[4] > 59 || $parts[5] > 59) {
-                continue;
+        try {
+            $driver = $this->resolveCalendar($attribute, $this->data);
+            CalendarDateParser::validParts($driver, $value, $this->formats);
+
+            return true;
+        } catch (InvalidFormatException|InvalidCalendarDateException|UnsupportedCalendarRangeException $exception) {
+            return false;
+        } catch (UnknownCalendarException|IntlExtensionNotLoadedException $exception) {
+            if (null === $this->fieldFor($attribute)) {
+                throw $exception;
             }
 
-            try {
-                if ($driver->isValidDate($parts[0], $parts[1], $parts[2])) {
-                    return true;
-                }
-            } catch (InvalidCalendarDateException|UnsupportedCalendarRangeException) {
-                continue;
-            }
+            return false;
         }
-
-        return false;
     }
 
     public function message(string $attribute): string
@@ -178,22 +177,19 @@ final class CalendarDateRule implements ValidationRule, DataAwareRule
         }
     }
 
-    private function driver(string $attribute): ?CalendarInterface
+    /** @internal Resolve the same selector for validation and extraction. */
+    public function resolveCalendar(string $attribute, array $data): CalendarInterface
     {
         $field = $this->fieldFor($attribute);
         if (null === $field) {
             return null === $this->calendar ? CalendarRegistry::getDefaultCalendar() : CalendarRegistry::resolve($this->calendar);
         }
 
-        $value = Arr::get($this->data, $field);
+        $value = Arr::get($data, $field);
         if (!is_string($value)) {
-            return null;
+            throw new UnknownCalendarException("Missing or invalid calendar field \"$field\".");
         }
 
-        try {
-            return CalendarRegistry::get($value);
-        } catch (UnknownCalendarException|IntlExtensionNotLoadedException) {
-            return null;
-        }
+        return CalendarRegistry::get($value);
     }
 }
