@@ -27,6 +27,7 @@ final class CalendarRegistryTest extends TestCase
     public function testAliases(): void
     {
         self::assertFalse(CalendarRegistry::has('persian'));
+        self::assertArrayNotHasKey('persian-astronomical', CalendarRegistry::aliases());
         self::assertSame(CalendarRegistry::get('jalali'), CalendarRegistry::get('shamsi'));
         self::assertSame(CalendarRegistry::get('jalali'), CalendarRegistry::get('Jalali'));
         self::assertSame(CalendarRegistry::get('hijri'), CalendarRegistry::get('islamic'));

@@ -193,7 +193,6 @@ final class CalendarRegistry
         self::register(
             Calendar::JalaliAstronomical,
             static fn () => new PersianAstronomicalCalendar(),
-            ['persian-astronomical'],
         );
 
         self::register(
