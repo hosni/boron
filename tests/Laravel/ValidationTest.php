@@ -53,12 +53,15 @@ final class ValidationTest extends TestCase
     public function testFlexibleAndStrictValidation(): void
     {
         Carbon::setDefaultCalendar(Calendar::Jalali);
-        foreach (['1403/02/31', '۱۴۰۳/۱۲/۳۰', '1403.1.1 23:59:59'] as $input) {
+        foreach (['1403/02/31', '۱۴۰۳/۱۲/۳۰', '1403.1.1 23:59:59', '1403-1-1T12:31'] as $input) {
             $validator = Validator::make(['d' => $input], ['d' => 'required|boron_date']);
             self::assertSame($input, $validator->validated()['d']);
         }
 
-        foreach (['1404/12/30', '1403/13/01', '1403/01/01 24:15', '1403-01-01T15:60', '1403/01/01 ३:१२', [], 5] as $input) {
+        foreach ([
+            '1404/12/30', '1403/13/01', '1403-01/01', '1403-01-01TTT12:31',
+            '1403/01/01 24:15', '1403-01-01T15:60', '1403/01/01 ३:१२', [], 5,
+        ] as $input) {
             self::assertTrue(Validator::make(['d' => $input], ['d' => ['boron_date:jalali']])->fails());
         }
 

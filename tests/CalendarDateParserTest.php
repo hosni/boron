@@ -15,6 +15,32 @@ use PHPUnit\Framework\TestCase;
 
 final class CalendarDateParserTest extends TestCase
 {
+    public static function malformedDates(): iterable
+    {
+        yield ['1403-01/01'];
+        yield ['۱۴۰۳/۰۱.۰۱'];
+        yield ['1403-01-01TTT12:31'];
+        yield ['1403/01/01T T12:31'];
+        yield ['1403/01/01 24:00'];
+        yield ['1403.01.01 12:60'];
+        yield ['1403-1-1T12:30:60'];
+    }
+
+    #[DataProvider('malformedDates')]
+    public function testFlexibleParsingRejectsMalformedDates(string $value): void
+    {
+        $this->expectException(InvalidFormatException::class);
+        Carbon::parseFromCalendar('jalali', $value);
+    }
+
+    public function testFlexibleParsingPreservesSupportedDateAndTimeSeparators(): void
+    {
+        foreach (['۱۴۰۳/۱/۱T۲۳:۵۹:۵۹', '1403 - 01 - 01 23:59:59', '1403.1.1 23:59:59'] as $value) {
+            $date = CarbonImmutable::parseFromCalendar('jalali', $value, 'UTC');
+            self::assertSame('2024-03-20 23:59:59', $date->toDateTimeString());
+        }
+    }
+
     public function testParsingStrictDatesAndLocalizedTimes(): void
     {
         foreach ([Carbon::class, CarbonImmutable::class] as $class) {

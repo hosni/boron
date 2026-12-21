@@ -12,8 +12,8 @@ use Boron\Exceptions\UnsupportedCalendarRangeException;
 /** @internal */
 final class CalendarDateParser
 {
-    private const FLEXIBLE = '~\A\s*(?<year>[0-9]{1,5})\s*[-/.]\s*(?<month>[0-9]{1,2})\s*[-/.]\s*(?<day>[0-9]{1,2})'
-        .'(?:[T\s]+(?<hour>[0-9]{1,2})\s*:\s*(?<minute>[0-9]{1,2})(?:\s*:\s*(?<second>[0-9]{1,2}))?)?\s*\z~u';
+    private const FLEXIBLE = '~\A\s*(?<year>[0-9]{1,5})\s*(?<separator>[-/.])\s*(?<month>[0-9]{1,2})\s*\k<separator>\s*(?<day>[0-9]{1,2})'
+        .'(?:(?:T|\s+)(?<hour>[0-9]{1,2})\s*:\s*(?<minute>[0-9]{1,2})(?:\s*:\s*(?<second>[0-9]{1,2}))?)?\s*\z~u';
 
     /**
      * Try formats in declaration order. A structural match may still be
@@ -28,7 +28,7 @@ final class CalendarDateParser
         $invalid = null;
         foreach ($formats ?: [null] as $format) {
             $parts = self::parts($value, $format);
-            if (null === $parts || $parts[3] > 23 || $parts[4] > 59 || $parts[5] > 59) {
+            if (null === $parts) {
                 continue;
             }
 
@@ -60,9 +60,16 @@ final class CalendarDateParser
             return null;
         }
 
+        $hour = (int) ($matches['hour'] ?? 0);
+        $minute = (int) ($matches['minute'] ?? 0);
+        $second = (int) ($matches['second'] ?? 0);
+        if ($hour > 23 || $minute > 59 || $second > 59) {
+            return null;
+        }
+
         return [
             (int) $matches['year'], (int) $matches['month'], (int) $matches['day'],
-            (int) ($matches['hour'] ?? 0), (int) ($matches['minute'] ?? 0), (int) ($matches['second'] ?? 0),
+            $hour, $minute, $second,
         ];
     }
 }
