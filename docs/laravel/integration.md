@@ -5,6 +5,8 @@ description: "Use Boron with Laravel 11–13: auto Date::use, now() and Eloquent
 
 # Laravel integration
 
+[Calendar validation](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon)
+
 ## Supported versions
 
 | Laravel | Carbon | Boron |
@@ -37,7 +39,6 @@ Opt out of discovery:
 ## Typical usage
 
 ```php
-use Boron\Carbon;
 use Illuminate\Support\Facades\Date;
 
 Date::now()->toJalali();
@@ -45,7 +46,8 @@ now()->toCalendarDateString('jalali');
 $user->created_at->calendarFormat('Y/m/d', 'jalali', 'fa', true);
 
 // Form input → model
-$post->published_at = Carbon::parseFromCalendar('jalali', $request->input('published_at'));
+$request->validate(['published_at' => 'required|boron_date:jalali']);
+$post->published_at = $request->boronDate('published_at');
 ```
 
 ## App-wide Jalali default

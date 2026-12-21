@@ -19,6 +19,7 @@ export interface SidebarLabels {
   exceptions: string
   laravel: string
   integration: string
+  validation: string
   phpstan: string
   boost: string
   api: string

@@ -7,7 +7,7 @@ description: Work with dates in multiple calendars (Jalali/Shamsi, Hijri, Gregor
 
 ## When to use this skill
 
-Use this skill whenever the task involves Jalali (Shamsi/Persian), Hijri (Islamic), or multi-calendar dates in an application using `boron/carbon`: displaying dates to users, parsing user-entered dates, storing them, date arithmetic in a non-Gregorian calendar, or localized date formatting.
+Use this skill whenever the task involves Jalali (Shamsi), Hijri (Islamic), or multi-calendar dates in an application using `boron/carbon`: displaying dates to users, parsing user-entered dates, storing them, date arithmetic in a non-Gregorian calendar, or localized date formatting.
 
 ## Core model - read this first
 
@@ -21,8 +21,8 @@ Use this skill whenever the task involves Jalali (Shamsi/Persian), Hijri (Islami
 | Name | Aliases | Notes |
 |---|---|---|
 | `gregorian` | `miladi` | proleptic Gregorian |
-| `jalali` | `persian`, `shamsi` | default Jalali driver; matches ICU/reality day-for-day |
-| `jalali-astronomical` | `persian-astronomical` | date-object's astronomical approximation |
+| `jalali` | `shamsi` | default Jalali driver; matches ICU/reality day-for-day |
+| `jalali-astronomical` | — | date-object's astronomical approximation |
 | `hijri` | `islamic`, `arabic` | tabular Islamic; can differ ±1 day from sighting-based calendars |
 | `jalali-intl`, `hijri-intl`, `hijri-umalqura` | - | ICU drivers, require ext-intl; use `hijri-umalqura` for the Saudi official calendar |
 
@@ -100,7 +100,8 @@ Day/hour/minute arithmetic is calendar-independent - keep using Carbon's `addDay
 {{ $post->published_at->calendarFormat('j F Y', 'jalali', 'fa', true) }}
 
 // Form request: validate then parse Jalali input into a model attribute:
-$post->published_at = \Boron\Carbon::parseFromCalendar('jalali', $request->input('published_at'));
+$request->validate(['published_at' => 'required|boron_date:jalali']);
+$post->published_at = $request->boronDate('published_at');
 
 // Query by Jalali month boundaries:
 $from = \Boron\Carbon::fromJalali(1403, 6, 1)->startOfDay();
@@ -117,3 +118,10 @@ Post::whereBetween('published_at', [$from, $to])->get();
 - Tabular `hijri` is a civil approximation. For Saudi-official dates (religious events, KSA business rules) use `hijri-umalqura` (requires ext-intl).
 - Serialize/store dates in Gregorian ISO format (Laravel's default); only convert at the UI boundary.
 - Digits: use the `$localizeDigits` argument of `calendarFormat()` (or `Boron\Support\Digits::localize()`) for ۱۴۰۳-style output; never str_replace digits manually.
+
+## Calendar validation
+
+- Validate calendar input with `boron_date:jalali,Y/m/d` or `Boron\Laravel\Rules\CalendarDateRule::jalali()->format('Y/m/d')`.
+- Use `CalendarRule::standard()` to restrict a selector and `CalendarDateRule::calendarField('calendar')` to reference it. `autoDetectCalendarField()` reads the date field's name plus `_calendar`.
+- Generate both fields with `...BoronRules::date('birthday')->standardCalendars()->format('Y/m/d')`. Import the rule classes from `Boron\Laravel\Rules`.
+- Validation preserves the string. After validating direct Boron rules with `$request->validate()` or a FormRequest, use `$request->boronDate('birthday')` or `boronDateImmutable('birthday')` on that request. Add `Boron\Laravel\Concerns\InteractsWithCalendarDates` for IDE completion. Pass explicit arguments for standalone validators.

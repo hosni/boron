@@ -5,6 +5,8 @@ description: Create Carbon instances from Jalali or Hijri components and parse u
 
 # Creating & parsing
 
+[Calendar validation](../laravel/validation) · `createFromCalendarFormat()`
+
 ## From calendar components
 
 ```php

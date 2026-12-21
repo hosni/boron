@@ -33,6 +33,7 @@ export const ar: LocaleDefinition = {
     exceptions: 'الاستثناءات',
     laravel: 'لارافيل',
     integration: 'التكامل',
+    validation: 'التحقق',
     phpstan: 'PHPStan',
     boost: 'بوست (وكلاء الذكاء الاصطناعي)',
     api: 'مرجع API',

@@ -97,6 +97,19 @@ With `phpstan/extension-installer` it is included automatically; otherwise add
 Do not call calendar methods on `Illuminate\Support\Carbon::parse()` —
 `Date::use()` does not replace that class.
 
+[Validate calendar dates](docs/laravel/validation.md) with fixed or per-field calendars and automatic [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) documentation.
+
+```php
+$request->validate([
+    'birthday' => 'required|boron_date:jalali,Y/m/d',
+    'calendar' => 'required|boron_calendar',
+    'starts_at' => 'required|boron_date:@calendar,Y-m-d H:i',
+]);
+
+$birthday = $request->boronDate('birthday');
+$startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
+```
+
 ### Laravel Boost (AI agents)
 
 Boron ships [Laravel Boost](https://laravel.com/docs/boost) assets, so AI
@@ -112,8 +125,8 @@ agents in Boost-enabled projects automatically know how to use it:
 | Name | Aliases | Driver | Notes |
 |---|---|---|---|
 | `gregorian` | `miladi` | arithmetic | proleptic Gregorian |
-| `jalali` | `persian`, `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
-| `jalali-astronomical` | `persian-astronomical` | arithmetic | date-object astronomical table |
+| `jalali` | `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
+| `jalali-astronomical` | — | arithmetic | date-object astronomical table |
 | `hijri` | `islamic`, `arabic` | arithmetic | tabular (civil) Islamic |
 | `jalali-intl` | - | ICU | requires `ext-intl` |
 | `hijri-intl` | - | ICU | Islamic civil (ICU) |

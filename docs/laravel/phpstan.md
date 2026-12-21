@@ -18,8 +18,13 @@ Boron ships a PHPStan extension that:
    datetime casts.
 3. Adds calendar factories on the Date facade: `Date::fromJalali()`,
    `Date::fromHijri()`, `Date::fromCalendar()`, `Date::parseFromCalendar()`,
+   `Date::createFromCalendarFormat()`,
    plus `Date::setDefaultCalendar()` / `getDefaultCalendar()` /
    `setDefaultCalendarLocale()` / `getDefaultCalendarLocale()`.
+
+4. Recognizes `boronDate()` and `boronDateImmutable()` on Laravel requests,
+   including subclasses. Both [request methods](validation#read-dates-from-a-request)
+   have nullable return types.
 
 ## Install
 

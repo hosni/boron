@@ -28,6 +28,7 @@ Carbon::fromJalali(1403, 1, 1);
 Carbon::fromHijri(1445, 9, 10);
 Carbon::fromCalendar('jalali', 1403, 1, 1, timezone: 'Asia/Tehran');
 Carbon::parseFromCalendar('jalali', '1403/01/01');
+Carbon::createFromCalendarFormat(\Boron\Calendar::Jalali, 'd/m/Y', '01/01/1403');
 
 $date = Carbon::now()->withCalendar('jalali');
 $date->toJalali();

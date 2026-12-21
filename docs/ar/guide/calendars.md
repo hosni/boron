@@ -13,8 +13,8 @@ description: محركات الجلالي والهجري والميلادي وICU
 | الاسم | الأسماء المستعارة | المحرك | ملاحظات |
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابي | ميلادي استباقي |
-| `jalali` | `persian`, `shamsi` | حسابي | دورة ٣٣ سنة متوافقة مع ICU |
-| `jalali-astronomical` | `persian-astronomical` | حسابي | جدول date-object الفلكي |
+| `jalali` | `shamsi` | حسابي | دورة ٣٣ سنة متوافقة مع ICU |
+| `jalali-astronomical` | — | حسابي | جدول date-object الفلكي |
 | `hijri` | `islamic`, `arabic` | حسابي | إسلامي جدولي (مدني) |
 | `jalali-intl` | — | ICU | يحتاج `ext-intl` |
 | `hijri-intl` | — | ICU | إسلامي مدني ICU |

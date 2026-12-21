@@ -5,6 +5,8 @@ description: "بورون را با لاراول ۱۱ تا ۱۳ به کار بب�
 
 # یکپارچه‌سازی لاراول
 
+[اعتبارسنجی تاریخ](validation) · `boron_date` · `boron_calendar` · [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon)
+
 ## نسخه‌های پشتیبانی‌شده
 
 | لاراول | Carbon | بورون |
@@ -35,14 +37,14 @@ description: "بورون را با لاراول ۱۱ تا ۱۳ به کار بب�
 ## استفادهٔ رایج
 
 ```php
-use Boron\Carbon;
 use Illuminate\Support\Facades\Date;
 
 Date::now()->toJalali();
 now()->toCalendarDateString('jalali');
 $user->created_at->calendarFormat('Y/m/d', 'jalali', 'fa', true);
 
-$post->published_at = Carbon::parseFromCalendar('jalali', $request->input('published_at'));
+$request->validate(['published_at' => 'required|boron_date:jalali']);
+$post->published_at = $request->boronDate('published_at');
 ```
 
 ## پیش‌فرض جلالی در کل اپ

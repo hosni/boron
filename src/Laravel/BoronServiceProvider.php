@@ -6,9 +6,18 @@ namespace Boron\Laravel;
 
 use Boron\CalendarRegistry;
 use Boron\Carbon;
+use Boron\Laravel\Rules\CalendarDateRule;
+use Boron\Laravel\Rules\CalendarRule;
+use Boron\Laravel\Scramble\BoronDateRuleTransformer;
+use Boron\Laravel\Scramble\CalendarRuleTransformer;
+use Boron\Laravel\Support\RequestDates;
+use Boron\Laravel\Support\RequestMacros;
 use Composer\InstalledVersions;
+use Dedoc\Scramble\Configuration\GeneratorConfigCollection;
+use Dedoc\Scramble\Support\RuleTransforming\RuleProperties;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -33,12 +42,39 @@ class BoronServiceProvider extends ServiceProvider
         // Running from the package itself (tests, path repository, ...).
         $root = InstalledVersions::getRootPackage();
 
-        return 'boron/carbon' === $root['name'] ? ($root['pretty_version'] ?? 'dev') : 'unknown';
+        return 'boron/carbon' === $root['name'] ? $root['pretty_version'] : 'unknown';
+    }
+
+    public function boot(): void
+    {
+        $this->loadTranslationsFrom(__DIR__.'/../../resources/lang', 'boron');
+
+        RequestMacros::register();
+        $this->registerScramble();
+
+        Validator::extend('boron_calendar', static fn ($attribute, $value) => CalendarRule::available()->passes($value));
+        Validator::extend('boron_date', static fn ($attribute, $value, $parameters, $validator) => CalendarDateRule::fromParameters($parameters)
+            ->setData($validator->getData())->passes($attribute, $value));
+
+        foreach (['boron_calendar', 'boron_date'] as $name) {
+            Validator::replacer($name, static function ($message, $attribute, $rule, $parameters, $validator) use ($name) {
+                if ("validation.$name" !== $message) {
+                    return $message;
+                }
+
+                $text = 'boron_calendar' === $name
+                    ? trans('boron::validation.calendar')
+                    : CalendarDateRule::fromParameters($parameters)->message($attribute);
+
+                return str_replace(':attribute', $validator->getDisplayableAttribute($attribute), $text);
+            });
+        }
     }
 
     public function register(): void
     {
         Date::use(Carbon::class);
+        $this->app->scoped(RequestDates::class);
 
         $this->registerAbout();
     }
@@ -73,5 +109,17 @@ class BoronServiceProvider extends ServiceProvider
                 ],
             ),
         ]);
+    }
+
+    private function registerScramble(): void
+    {
+        if (!$this->app->bound(GeneratorConfigCollection::class) || !class_exists(RuleProperties::class)) {
+            return;
+        }
+
+        // APIs registered later inherit the default configuration.
+        foreach ($this->app->make(GeneratorConfigCollection::class)->all() as $config) {
+            $config->withRuleTransformers([CalendarRuleTransformer::class, BoronDateRuleTransformer::class]);
+        }
     }
 }

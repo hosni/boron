@@ -10,11 +10,14 @@ use Boron\Calendars\CalendarInterface;
 use Boron\Carbon;
 use Boron\CarbonImmutable;
 use Boron\Exceptions\InvalidFormatException;
+use Boron\Support\CalendarDateFormat;
+use Boron\Support\CalendarDateParser;
 use Boron\Support\Digits;
 use Carbon\Unit;
 use DateTimeImmutable;
 use DateTimeZone;
 use Override;
+use UnitEnum;
 
 /**
  * The multi-calendar layer shared by every Boron class.
@@ -37,7 +40,7 @@ trait MultiCalendar
      * Set the process-wide default calendar (shared by Carbon and
      * CarbonImmutable).
      */
-    public static function setDefaultCalendar(string|CalendarInterface $calendar): void
+    public static function setDefaultCalendar(CalendarInterface|UnitEnum|string $calendar): void
     {
         CalendarRegistry::setDefaultCalendar($calendar);
     }
@@ -68,7 +71,7 @@ trait MultiCalendar
      * Create an instance from a date expressed in any calendar.
      */
     public static function fromCalendar(
-        string|CalendarInterface $calendar,
+        CalendarInterface|UnitEnum|string $calendar,
         int $year,
         int $month = 1,
         int $day = 1,
@@ -117,30 +120,32 @@ trait MultiCalendar
      * Arabic-Indic digits are accepted.
      */
     public static function parseFromCalendar(
-        string|CalendarInterface $calendar,
+        CalendarInterface|UnitEnum|string $calendar,
         string $value,
         DateTimeZone|string|null $timezone = null,
     ): static {
-        $normalized = Digits::toLatin($value);
-
-        $pattern = '/^\s*(\d{1,5})\s*[-\/.]\s*(\d{1,2})\s*[-\/.]\s*(\d{1,2})'
-            .'(?:[T\s]+(\d{1,2})\s*:\s*(\d{1,2})(?:\s*:\s*(\d{1,2}))?)?\s*$/u';
-
-        if (!preg_match($pattern, $normalized, $matches)) {
+        $parts = CalendarDateParser::parts($value);
+        if (null === $parts) {
             throw InvalidFormatException::forValue($value, CalendarRegistry::resolve($calendar)->getName());
         }
 
-        return static::fromCalendar(
-            $calendar,
-            (int) $matches[1],
-            (int) $matches[2],
-            (int) $matches[3],
-            (int) ($matches[4] ?? 0),
-            (int) ($matches[5] ?? 0),
-            (int) ($matches[6] ?? 0),
-            $timezone,
-        );
+        return static::fromCalendar($calendar, ...$parts, timezone: $timezone);
     }
+
+    public static function createFromCalendarFormat(
+        CalendarInterface|UnitEnum|string $calendar,
+        string $format,
+        string $value,
+        DateTimeZone|string|null $timezone = null,
+    ): static {
+        $parts = CalendarDateParser::parts($value, new CalendarDateFormat($format));
+        if (null === $parts) {
+            throw InvalidFormatException::forValue($value, CalendarRegistry::resolve($calendar)->getName());
+        }
+
+        return static::fromCalendar($calendar, ...$parts, timezone: $timezone);
+    }
+
     /**
      * Active calendar of this instance; null means the global default.
      */
@@ -158,9 +163,9 @@ trait MultiCalendar
      * Note: this is intentionally NOT called calendar() because Carbon
      * already defines a calendar() method (moment.js-style human display).
      */
-    public function withCalendar(string|CalendarInterface|null $calendar): static
+    public function withCalendar(CalendarInterface|UnitEnum|string|null $calendar): static
     {
-        if (\is_string($calendar)) {
+        if (\is_string($calendar) || $calendar instanceof UnitEnum) {
             // Resolve eagerly to validate the name and normalize aliases.
             $calendar = CalendarRegistry::get($calendar);
         }
@@ -205,7 +210,7 @@ trait MultiCalendar
      * Express the current date in the given calendar (or in the active
      * calendar when none is given).
      */
-    public function toCalendarDate(string|CalendarInterface|null $calendar = null): CalendarDate
+    public function toCalendarDate(CalendarInterface|UnitEnum|string|null $calendar = null): CalendarDate
     {
         $calendar = null === $calendar ? $this->getCalendar() : CalendarRegistry::resolve($calendar);
 
@@ -239,7 +244,7 @@ trait MultiCalendar
         int $year,
         int $month,
         int $day,
-        string|CalendarInterface|null $calendar = null,
+        CalendarInterface|UnitEnum|string|null $calendar = null,
     ): static {
         $calendar = null === $calendar ? $this->getCalendar() : CalendarRegistry::resolve($calendar);
 
@@ -348,12 +353,12 @@ trait MultiCalendar
     // ///////////////////////// INSPECTION /////////////////////////////
     // /////////////////////////////////////////////////////////////////
 
-    public function isCalendarLeapYear(string|CalendarInterface|null $calendar = null): bool
+    public function isCalendarLeapYear(CalendarInterface|UnitEnum|string|null $calendar = null): bool
     {
         return $this->toCalendarDate($calendar)->isLeapYear();
     }
 
-    public function calendarDaysInMonth(string|CalendarInterface|null $calendar = null): int
+    public function calendarDaysInMonth(CalendarInterface|UnitEnum|string|null $calendar = null): int
     {
         return $this->toCalendarDate($calendar)->daysInMonth();
     }
@@ -369,7 +374,7 @@ trait MultiCalendar
      */
     public function calendarFormat(
         string $format,
-        string|CalendarInterface|null $calendar = null,
+        CalendarInterface|UnitEnum|string|null $calendar = null,
         ?string $locale = null,
         bool $localizeDigits = false,
     ): string {
@@ -400,12 +405,12 @@ trait MultiCalendar
         return $localizeDigits ? Digits::localize($output, $locale) : $output;
     }
 
-    public function toCalendarDateString(string|CalendarInterface|null $calendar = null): string
+    public function toCalendarDateString(CalendarInterface|UnitEnum|string|null $calendar = null): string
     {
         return $this->calendarFormat('Y-m-d', $calendar);
     }
 
-    public function toCalendarDateTimeString(string|CalendarInterface|null $calendar = null): string
+    public function toCalendarDateTimeString(CalendarInterface|UnitEnum|string|null $calendar = null): string
     {
         return $this->calendarFormat('Y-m-d H:i:s', $calendar);
     }

@@ -5,6 +5,8 @@ description: نمونهٔ Carbon را از اجزای جلالی یا هجری �
 
 # ساخت و پارس
 
+[اعتبارسنجی تاریخ](../laravel/validation) · `createFromCalendarFormat()`
+
 ## از اجزای تقویم
 
 ```php

@@ -34,6 +34,7 @@ export const fa: LocaleDefinition = {
     exceptions: 'استثناها',
     laravel: 'لاراول',
     integration: 'یکپارچه‌سازی',
+    validation: 'اعتبارسنجی',
     phpstan: 'PHPStan',
     boost: 'بوست (عامل‌های هوش مصنوعی)',
     api: 'مرجع API',

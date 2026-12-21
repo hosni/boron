@@ -25,3 +25,7 @@ services:
         class: Boron\PHPStan\LaravelCarbonPropertiesExtension
         tags:
             - phpstan.broker.propertiesClassReflectionExtension
+    -
+        class: Boron\PHPStan\RequestMethodsExtension
+        tags:
+            - phpstan.broker.methodsClassReflectionExtension

@@ -27,7 +27,7 @@ $date->calendarFormat('l j F Y', locale: 'fa', localizeDigits: true);
 ```php
 public function calendarFormat(
     string $format,
-    string|CalendarInterface|null $calendar = null,
+    CalendarInterface|UnitEnum|string|null $calendar = null,
     ?string $locale = null,
     bool $localizeDigits = false,
 ): string;
