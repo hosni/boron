@@ -1,4 +1,6 @@
-<img src="docs/public/boron-logo-signed.png" alt="Boron by Hossein Hosni" width="440">
+<p align="center">
+  <img src="docs/public/boron-logo-signed.png" alt="Boron by Hossein Hosni" width="440">
+</p>
 
 # Boron
 

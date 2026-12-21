@@ -1,4 +1,6 @@
-<img src="docs/public/boron-logo-signed.png" alt="بورون، اثر حسین حسنی" width="440">
+<p align="center">
+  <img src="docs/public/boron-logo-signed.png" alt="بورون، اثر حسین حسنی" width="440">
+</p>
 
 # بورون
 
