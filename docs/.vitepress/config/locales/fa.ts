@@ -42,7 +42,7 @@ export const fa: LocaleDefinition = {
     overview: 'مرور کلی',
     drivers: 'درایورهای تقویم',
     project: 'پروژه',
-    publishing: 'انتشار مستندات',
+    publishing: 'مستندات',
     author: 'نویسنده',
     whyName: 'چرا این نام؟',
     changelog: 'تغییرات',

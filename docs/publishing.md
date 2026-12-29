@@ -1,9 +1,9 @@
 ---
-title: Publishing docs
-description: Publish the Boron documentation to GitHub Pages, preview it locally, and generate machine-readable indexes.
+title: Docs
+description: Preview and publish the Boron documentation, and add runnable or occasion examples.
 ---
 
-# Publishing docs
+# Docs
 
 The public documentation is [GitHub Pages](https://hosni.github.io/boron/).
 One VitePress tree is the single source for all three languages.
@@ -18,7 +18,7 @@ Canonical SEO links point at GitHub Pages.
 
 ## Local preview
 
-Use Node.js 24, PHP 8.2+ and Composer 2. The dev and build commands package the current Boron sources with the locked playground dependencies. Restart the dev command after editing PHP. Mark self-contained examples with `php run` on the opening fence and use `echo` to display results. After building, run `npm run docs:test` with Chrome installed.
+Use Node.js 24, PHP 8.2+ and Composer 2. The dev and build commands package the current Boron sources with the locked playground dependencies. Restart the dev command after editing PHP. After building, run `npm run docs:test` with Chrome installed.
 
 ```bash
 npm install
@@ -28,6 +28,87 @@ npm run docs:dev
 - English: `http://127.0.0.1:5173/boron/`
 - فارسی: `http://127.0.0.1:5173/boron/fa/`
 - العربية: `http://127.0.0.1:5173/boron/ar/`
+
+## Adding examples
+
+There are two kinds of runnable examples.
+
+### Fixed PHP example
+
+Mark the opening fence with `php run` and print results with `echo`. The page shows an editor with Run, Stop, Reset and Copy. PHP and Boron download on the first run.
+
+````md
+```php run
+use Boron\Carbon;
+
+echo Carbon::now()->toDateTimeString(), PHP_EOL;
+```
+````
+
+Use this for a self-contained snippet that should stay the same on every visit.
+
+### Occasion example
+
+Mark the opening fence with `php run occasion`. The playground then shows the occasion picker and replaces the editor with the generated example for the selected event. Keep a working PHP snippet inside the fence. Raw Markdown readers and the first paint use that fallback.
+
+````md
+```php run occasion
+use Boron\Calendar;
+use Boron\Carbon;
+
+$date = Carbon::fromJalali(1403, 1, 1, timezone: 'UTC');
+echo $date->toDateString(), PHP_EOL;
+```
+````
+
+The same fence works on any docs page, in English, Persian or Arabic.
+
+### Add an occasion
+
+Occasion examples come from the catalog, not from the Markdown fallback.
+
+1. Add an object to a JSON file in `docs/.vitepress/playground/occasions/`, or add a new `*.json` file with an array of objects.
+2. Give it a stable `id`, an `emoji`, a source `calendar`, and a localized `name` and `description`.
+3. Choose one date rule, such as `month` + `day`, `dayOfYear`, `lastWeekday`, `nthWeekday`, a historical `year`, or `monthly` for the last day of each Hijri month.
+4. Add a matching generator in `docs/.vitepress/playground/examples.ts`. The PHP should calculate the date with Boron or Carbon, not paste a precomputed result.
+5. Rebuild the schedule and run the docs tests.
+
+```json
+{
+  "id": "nowruz",
+  "calendar": "jalali",
+  "month": 1,
+  "day": 1,
+  "emoji": "🌱",
+  "name": { "en": "Nowruz", "fa": "نوروز", "ar": "النوروز" },
+  "description": {
+    "en": "A new year begins with spring in the Persian calendar.",
+    "fa": "سال نو با بهار در تقویم ایرانی آغاز می‌شود.",
+    "ar": "تبدأ سنة جديدة مع الربيع في التقويم الفارسي."
+  }
+}
+```
+
+```ts
+nowruz: (_event, year) => `$date = Carbon::fromJalali(
+    year: ${year},
+    month: 1,
+    day: 1,
+    timezone: 'UTC',
+);
+
+echo $date->toDateString(), PHP_EOL;`,
+```
+
+```bash
+php docs/.vitepress/playground/build-occasions.php
+npm run docs:build
+npm run docs:test
+```
+
+`year` hides the year picker and pins the example to the original date. Leap days appear only in years that contain them. `quiet: true` keeps a recurring example out of nearby suggestions when another occasion is already close. Memorials should keep a commemorative tone and hide the year picker.
+
+The catalog README in `docs/.vitepress/playground/occasions/README.md` lists every date rule.
 
 ## GitHub Pages
 
