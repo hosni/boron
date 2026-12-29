@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/public/boron-logo-signed.png" alt="Boron by Hossein Hosni" width="440">
+  <img src="https://raw.githubusercontent.com/hosni/boron/master/docs/public/boron-logo-signed.png" alt="Boron by Hossein Hosni" width="440">
 </p>
 
 # Boron
