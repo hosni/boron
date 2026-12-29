@@ -5,6 +5,7 @@ export interface SidebarLabels {
   gettingStarted: string
   installation: string
   quickStart: string
+  playground: string
   mentalModel: string
   comparison: string
   guide: string

@@ -22,12 +22,12 @@ ones through [`CalendarRegistry`](../api/calendar-registry).
 | `hijri-astronomical` | — | ICU | ICU `islamic` |
 | `gregorian-intl` | — | ICU | ICU Gregorian (forced proleptic) |
 
-```php
+```php run
 use Boron\CalendarRegistry;
 
-CalendarRegistry::names();          // list of registered names
-CalendarRegistry::has('jalali');    // true
-CalendarRegistry::get('shamsi');    // same driver as jalali
+echo implode(', ', CalendarRegistry::names()), PHP_EOL;  // list of registered names
+echo var_export(CalendarRegistry::has('jalali'), true), PHP_EOL;  // true
+echo CalendarRegistry::get('shamsi')->getName(), PHP_EOL;  // same driver as jalali
 ```
 
 ## Choosing a driver

@@ -11,6 +11,9 @@ hero:
   tagline: جلالي/شمسي، هجري وميلادي كبديل drop-in لـ Carbon — ثبّت مرة واحتفظ بواجهة Carbon.
   actions:
     - theme: brand
+      text: جرّب بورون الآن
+      link: ./playground
+    - theme: alt
       text: ابدأ
       link: ./quick-start
     - theme: alt

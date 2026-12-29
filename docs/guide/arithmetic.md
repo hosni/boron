@@ -12,15 +12,15 @@ the active calendar, use the calendar-aware methods.
 
 Days are **clamped** to the last valid day of the target month:
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::fromJalali(1403, 6, 31); // Shahrivar 31
 
-$date->addCalendarMonths(1);  // 1403-07-30  (Mehr has 30 days)
-$date->addCalendarMonths(7);  // crosses into 1404
+echo $date->addCalendarMonths(1)->toCalendarDateString(), PHP_EOL;  // 1403-07-30  (Mehr has 30 days)
+echo $date->addCalendarMonths(7)->toCalendarDateString(), PHP_EOL;  // crosses into 1404
 
-Carbon::fromJalali(1403, 12, 30)->addCalendarYears(1);
+echo Carbon::fromJalali(1403, 12, 30)->addCalendarYears(1)->toCalendarDateString(), PHP_EOL;
 // 1404-12-29  (Esfand 30 in leap 1403 → Esfand 29 in 1404)
 ```
 

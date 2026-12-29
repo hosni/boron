@@ -5,28 +5,37 @@
 # Boron
 
 [![Tests](https://github.com/hosni/boron/actions/workflows/tests.yml/badge.svg)](https://github.com/hosni/boron/actions/workflows/tests.yml)
-[![Docs](https://readthedocs.org/projects/boron/badge/?version=latest)](https://boron.readthedocs.io/en/latest/?badge=latest)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://hosni.github.io/boron/)
 [![Latest Version](https://img.shields.io/packagist/v/boron/carbon.svg?label=packagist)](https://packagist.org/packages/boron/carbon)
 [![PHP Version](https://img.shields.io/packagist/php-v/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
 [![Total Downloads](https://img.shields.io/packagist/dt/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
 [![License](https://img.shields.io/packagist/l/boron/carbon.svg)](https://github.com/hosni/boron/blob/master/LICENSE)
 
-**Multi-calendar dates for PHP and Laravel — a drop-in Carbon replacement for
+**Multi-calendar dates for PHP and Laravel: a drop-in Carbon replacement for
 Jalali/Shamsi, Hijri, and Gregorian.**
 
-Install once, keep the Carbon API, convert and format at the UI boundary.
-(The periodic-table nod next to Carbon is only the name — see the docs intro.)
+Install once, keep the Carbon API, and convert or format at the UI boundary.
+The periodic-table nod next to Carbon is only the name; see
+[Why the name?](https://hosni.github.io/boron/why-the-name.html).
 
-**Docs (GitHub Pages):** [English](https://hosni.github.io/boron/) · [فارسی](https://hosni.github.io/boron/fa/) · [العربية](https://hosni.github.io/boron/ar/)  
-**Docs (Read the Docs):** [en](https://boron.readthedocs.io/en/latest/) · [fa](https://boron.readthedocs.io/fa/latest/) · [ar](https://boron.readthedocs.io/ar/latest/) · [README فارسی](README.fa.md)
+<p align="center">
+  <a href="https://hosni.github.io/boron/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-English-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/fa/"><img alt="مستندات فارسی" src="https://img.shields.io/badge/Docs-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/ar/"><img alt="التوثيق بالعربية" src="https://img.shields.io/badge/Docs-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/playground.html"><img alt="Playground" src="https://img.shields.io/badge/Playground-Try%20online-115e59?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="README.fa.md">README فارسی</a>
+</p>
 
 Boron adds a **multi-calendar system** on top of Carbon: Jalali (Shamsi /
 Solar Hijri), Hijri (Islamic / Lunar) and Gregorian, freely convertible to
-each other. You still get the entire Carbon feature set - diffing,
-localization, `setTestNow()`, `CarbonInterface`, everything.
+each other. You still get the entire Carbon feature set: diffing,
+localization, `setTestNow()`, `CarbonInterface`, and the rest of the API.
 
 The calendar engine is a PHP port of the Julian-Day-Number design of
-[shahabyazdi/date-object](https://github.com/shahabyazdi/date-object), and every
+[shahabyazdi/date-object](https://github.com/shahabyazdi/date-object). Every
 calendar is also available through a second driver backed by PHP's `intl`
 extension (ICU).
 
@@ -41,13 +50,58 @@ Carbon::now()->calendarFormat('l j F Y', 'jalali', 'fa', true);
 // چهارشنبه ۱ فروردین ۱۴۰۳
 ```
 
+## Contents
+
+- [Documentation](#documentation)
+- [Playground](#playground)
+- [The class family](#the-class-family)
+- [Installation](#installation)
+- [Laravel](#laravel)
+- [Calendars](#calendars)
+- [Usage](#usage)
+- [Testing](#testing)
+- [Credits](#credits)
+- [License](#license)
+
+## Documentation
+
+The public docs live on GitHub Pages:
+
+| Language | Docs | Playground |
+|---|---|---|
+| English | [hosni.github.io/boron](https://hosni.github.io/boron/) | [Try online](https://hosni.github.io/boron/playground.html) |
+| فارسی | [hosni.github.io/boron/fa](https://hosni.github.io/boron/fa/) | [آزمایشگاه](https://hosni.github.io/boron/fa/playground.html) |
+| العربية | [hosni.github.io/boron/ar](https://hosni.github.io/boron/ar/) | [المختبر](https://hosni.github.io/boron/ar/playground.html) |
+
+Start with [Quick start](https://hosni.github.io/boron/quick-start.html) or
+[Installation](https://hosni.github.io/boron/installation.html).
+
+## Playground
+
+The docs can run PHP in the browser. Open the
+[Playground](https://hosni.github.io/boron/playground.html), edit an example,
+and click **Run code**. The first run downloads PHP and Boron; later runs reuse
+that runtime.
+
+Any docs page can mark a self-contained example with `php run`:
+
+````markdown
+```php run
+use Boron\Carbon;
+
+echo Carbon::parse('2024-03-20')->toJalali(), PHP_EOL;
+```
+````
+
+The playground uses UTC and runs without Laravel or `intl`.
+
 ## The class family
 
 Boron does **not** reinvent Carbon. It extends it:
 
 | Class | Extends | Use it when... |
 |---|---|---|
-| `Boron\Carbon` | `Carbon\Carbon` | mutable dates - Laravel's `Date::use()`, Eloquent casts, anything type-hinted against `Carbon\Carbon` |
+| `Boron\Carbon` | `Carbon\Carbon` | mutable dates: Laravel's `Date::use()`, Eloquent casts, anything type-hinted against `Carbon\Carbon` |
 | `Boron\CarbonImmutable` | `Carbon\CarbonImmutable` | immutable dates |
 
 Both implement `Boron\CarbonInterface`, which **extends
@@ -63,18 +117,18 @@ composer require boron/carbon
 ```
 
 Requirements: PHP 8.1+, `nesbot/carbon` ^3.0. The `intl` extension is
-optional - it unlocks the ICU drivers (`*-intl`, `hijri-umalqura`).
+optional. It unlocks the ICU drivers (`*-intl`, `hijri-umalqura`).
 
 ## Laravel
 
-**Supported: Laravel 11, 12 and 13** - Boron requires Carbon 3, which Laravel
+**Supported: Laravel 11, 12 and 13.** Boron requires Carbon 3, which Laravel
 supports since `v11.0.0` (`nesbot/carbon: ^2.72.2|^3.0`; Laravel 12+ requires
 Carbon 3 exclusively). Laravel 10 and below pin Carbon 2 and cannot be used
 with Boron.
 
 The service provider is auto-discovered and calls
 `Date::use(\Boron\Carbon::class)`, so `now()`, `today()`, Eloquent date
-casts, etc. all become calendar-aware:
+casts, and related helpers all become calendar-aware:
 
 ```php
 use Illuminate\Support\Facades\Date;
@@ -92,14 +146,15 @@ Testbench integration test suite (`tests/Laravel`).
 Boron also registers itself with `php artisan about` (version, active
 calendar drivers, ICU availability).
 
-A [PHPStan extension](docs/laravel/phpstan.md) types `Date::*`, `now()` /
-`today()`, and Eloquent datetime attributes so `toJalali()` etc. type-check.
-With `phpstan/extension-installer` it is included automatically; otherwise add
-`vendor/boron/carbon/extension.neon` to `phpstan.neon` `includes`.
-Do not call calendar methods on `Illuminate\Support\Carbon::parse()` —
+A [PHPStan extension](https://hosni.github.io/boron/laravel/phpstan.html) types `Date::*`, `now()` /
+`today()`, and Eloquent datetime attributes so `toJalali()` and related
+methods type-check. With `phpstan/extension-installer` it is included
+automatically; otherwise add `vendor/boron/carbon/extension.neon` to
+`phpstan.neon` `includes`.
+Do not call calendar methods on `Illuminate\Support\Carbon::parse()`:
 `Date::use()` does not replace that class.
 
-[Validate calendar dates](docs/laravel/validation.md) with fixed or per-field calendars and automatic [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) documentation.
+[Validate calendar dates](https://hosni.github.io/boron/laravel/validation.html) with fixed or per-field calendars and automatic [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) documentation.
 
 ```php
 $request->validate([
@@ -117,9 +172,9 @@ $startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
 Boron ships [Laravel Boost](https://laravel.com/docs/boost) assets, so AI
 agents in Boost-enabled projects automatically know how to use it:
 
-- **Guidelines** (`resources/boost/guidelines/core.blade.php`) - always-on
+- **Guidelines** (`resources/boost/guidelines/core.blade.php`): always-on
   context loaded into `CLAUDE.md`/`AGENTS.md` by `php artisan boost:install`.
-- **Skill** (`resources/boost/skills/boron-development/SKILL.md`) - the
+- **Skill** (`resources/boost/skills/boron-development/SKILL.md`): the
   `boron-development` agent skill with in-depth usage patterns and pitfalls.
 
 ## Calendars
@@ -128,13 +183,13 @@ agents in Boost-enabled projects automatically know how to use it:
 |---|---|---|---|
 | `gregorian` | `miladi` | arithmetic | proleptic Gregorian |
 | `jalali` | `shamsi` | arithmetic | 33-year cycle, aligned with ICU |
-| `jalali-astronomical` | — | arithmetic | date-object astronomical table |
+| `jalali-astronomical` | none | arithmetic | date-object astronomical table |
 | `hijri` | `islamic`, `arabic` | arithmetic | tabular (civil) Islamic |
-| `jalali-intl` | - | ICU | requires `ext-intl` |
-| `hijri-intl` | - | ICU | Islamic civil (ICU) |
-| `hijri-umalqura` | - | ICU | Saudi Umm al-Qura |
-| `hijri-astronomical` | - | ICU | ICU `islamic` |
-| `gregorian-intl` | - | ICU | ICU Gregorian (forced proleptic) |
+| `jalali-intl` | none | ICU | requires `ext-intl` |
+| `hijri-intl` | none | ICU | Islamic civil (ICU) |
+| `hijri-umalqura` | none | ICU | Saudi Umm al-Qura |
+| `hijri-astronomical` | none | ICU | ICU `islamic` |
+| `gregorian-intl` | none | ICU | ICU Gregorian (forced proleptic) |
 
 Caveats:
 
@@ -199,8 +254,8 @@ $date->calendarDayOfYear;    // 1
 $date->toCalendarDateString();      // 1403-01-01
 $date->toCalendarDateTimeString();  // 1403-01-01 00:00:00
 
-$date->year;                 // 2024 - Carbon getters untouched
-$date->format('Y-m-d');      // 2024-03-20 - Carbon format untouched
+$date->year;                 // 2024: Carbon getters untouched
+$date->format('Y-m-d');      // 2024-03-20: Carbon format untouched
 ```
 
 Or set it globally (shared by `Carbon` and `CarbonImmutable`):
@@ -216,7 +271,7 @@ Carbon::now()->toCalendarDateString();  // 1405-05-19
 
 `calendarFormat()` accepts PHP `date()` tokens. Date tokens
 (`Y y m n d j t L z S F M l D N w`) are rendered in the calendar; everything
-else (time, timezone, ...) is delegated to Carbon:
+else (time, timezone, and so on) is delegated to Carbon:
 
 ```php
 $date = Carbon::parse('2024-03-20 14:05')->withCalendar('jalali');
@@ -230,8 +285,8 @@ $date->calendarFormat('l j F Y', locale: 'fa', localizeDigits: true);
 
 ### Calendar-aware arithmetic
 
-Carbon's `addMonth()` etc. keep operating on the Gregorian calendar. For
-month/year math in the active calendar:
+Carbon's `addMonth()` and similar methods keep operating on the Gregorian
+calendar. For month/year math in the active calendar:
 
 ```php
 $date = Carbon::fromJalali(1403, 6, 31);       // Shahrivar 31
@@ -248,8 +303,8 @@ $date->setCalendarDate(1404, 1, 1);           // keeps time & timezone
 $date->isCalendarLeapYear();                  // per active calendar
 ```
 
-Day/hour/... arithmetic is calendar-independent - just use Carbon's own
-`addDays()`, `addHours()`, `diffInDays()`, ...
+Day/hour arithmetic is calendar-independent. Use Carbon's own
+`addDays()`, `addHours()`, `diffInDays()`, and related methods.
 
 ### Immutability
 
@@ -293,12 +348,12 @@ suite running on [Orchestra Testbench](https://github.com/orchestral/testbench)
 
 ## Credits
 
-- [Hossein Hosni](https://github.com/hosni) - author of Boron.
-- [Shahab Yazdi](https://github.com/shahabyazdi) - the calendar engine design
+- [Hossein Hosni](https://github.com/hosni): author of Boron.
+- [Shahab Yazdi](https://github.com/shahabyazdi): the calendar engine design
   and the Persian astronomical leap-year table come from his
   [date-object](https://github.com/shahabyazdi/date-object) library.
-- [Brian Nesbitt](https://github.com/briannesbitt), [kylekatarnls](https://github.com/kylekatarnls) & [Carbon contributors](https://github.com/CarbonPHP/carbon/graphs/contributors) for the Carbon foundation Boron builds on.
-- [ICU](https://icu.unicode.org/) - the reference implementation behind the
+- [Brian Nesbitt](https://github.com/briannesbitt), [kylekatarnls](https://github.com/kylekatarnls) and [Carbon contributors](https://github.com/CarbonPHP/carbon/graphs/contributors) for the Carbon foundation Boron builds on.
+- [ICU](https://icu.unicode.org/): the reference implementation behind the
   `intl` drivers.
 
 ## License

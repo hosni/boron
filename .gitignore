@@ -15,3 +15,5 @@ __pycache__/
 /docs/.vitepress/cache/
 /docs/.vitepress/dist/
 
+/docs/.vitepress/playground/vendor/
+/docs/.vitepress/playground/generated/

@@ -7,18 +7,18 @@ description: حوّل الميلادي إلى جلالي أو هجري، حلّ�
 
 ## التحويل والإنشاء والتنسيق
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20 15:30', 'Asia/Tehran');
-$date->toJalali();   // CalendarDate 1403-01-01
-$date->toHijri();    // CalendarDate 1445-09-10
+echo $date->toJalali(), PHP_EOL;  // CalendarDate 1403-01-01
+echo $date->toHijri(), PHP_EOL;  // CalendarDate 1445-09-10
 
-Carbon::fromJalali(1403, 1, 1);
-Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');
+echo Carbon::fromJalali(1403, 1, 1)->toDateTimeString(), PHP_EOL;
+echo Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱')->toDateTimeString(), PHP_EOL;
 
-$date->calendarFormat('j F Y', 'jalali', 'fa', true);
-Carbon::fromJalali(1403, 6, 31)->addCalendarMonths(1);
+echo $date->calendarFormat('j F Y', 'jalali', 'fa', true), PHP_EOL;
+echo Carbon::fromJalali(1403, 6, 31)->addCalendarMonths(1)->toCalendarDateString(), PHP_EOL;
 ```
 
 ## في Laravel

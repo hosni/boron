@@ -5,9 +5,22 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "predocs:dev": "node docs/.vitepress/playground/prepare.mjs",
+    "predocs:build": "node docs/.vitepress/playground/prepare.mjs",
+    "docs:test": "node docs/.vitepress/playground/test.mjs"
   },
   "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-php": "6.0.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@lezer/highlight": "1.2.5",
+    "@php-wasm/universal": "3.1.73",
+    "@php-wasm/web-8-4": "3.1.73",
+    "fzstd": "0.1.1",
+    "playwright-core": "1.66.1",
     "vitepress": "^1.6.3"
   }
 }

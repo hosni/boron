@@ -26,10 +26,12 @@ Instances created this way keep that calendar **active**, so follow-up
 `parseFromCalendar()` accepts `Y/m/d`, `Y-m-d`, `Y.m.d`, optional `H:i[:s]`,
 and Persian (۰-۹) or Arabic-Indic digits:
 
-```php
-Carbon::parseFromCalendar('jalali', '1403/01/01');
-Carbon::parseFromCalendar('jalali', '1403-1-1 14:30');
-Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');
+```php run
+use Boron\Carbon;
+
+echo Carbon::parseFromCalendar('jalali', '1403/01/01')->toDateTimeString(), PHP_EOL;
+echo Carbon::parseFromCalendar('jalali', '1403-1-1 14:30')->toDateTimeString(), PHP_EOL;
+echo Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱')->toDateTimeString(), PHP_EOL;
 ```
 
 Bad input throws [`InvalidFormatException`](exceptions) — catch it in form

@@ -10,28 +10,28 @@ does **not** change Carbon getters or formatters.
 
 ## Per instance
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20')->withCalendar('jalali');
 
-$date->getCalendar()->getName(); // jalali
-$date->calendarYear;             // 1403
-$date->calendarMonth;            // 1
-$date->calendarDay;              // 1
-$date->calendarMonthName;        // Farvardin
-$date->calendarDaysInMonth;      // 31
-$date->calendarDayOfYear;        // 1
-$date->calendarName;             // jalali
-$date->julianDay;                // 2460390
-$date->calendarDate;             // CalendarDate instance
+echo $date->getCalendar()->getName(), PHP_EOL;  // jalali
+echo $date->calendarYear, PHP_EOL;  // 1403
+echo $date->calendarMonth, PHP_EOL;  // 1
+echo $date->calendarDay, PHP_EOL;  // 1
+echo $date->calendarMonthName, PHP_EOL;  // Farvardin
+echo $date->calendarDaysInMonth, PHP_EOL;  // 31
+echo $date->calendarDayOfYear, PHP_EOL;  // 1
+echo $date->calendarName, PHP_EOL;  // jalali
+echo $date->julianDay, PHP_EOL;  // 2460390
+echo (string) $date->calendarDate, PHP_EOL;  // CalendarDate instance
 
-$date->toCalendarDateString();      // 1403-01-01
-$date->toCalendarDateTimeString();  // 1403-01-01 00:00:00
+echo $date->toCalendarDateString(), PHP_EOL;  // 1403-01-01
+echo $date->toCalendarDateTimeString(), PHP_EOL;  // 1403-01-01 00:00:00
 
 // Carbon getters stay Gregorian
-$date->year;                 // 2024
-$date->format('Y-m-d');      // 2024-03-20
+echo $date->year, PHP_EOL;  // 2024
+echo $date->format('Y-m-d'), PHP_EOL;  // 2024-03-20
 ```
 
 `withCalendar(null)` clears the override so the instance follows the global

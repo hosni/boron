@@ -10,15 +10,15 @@ description: Format Jalali and Hijri dates with calendarFormat using PHP date to
 `calendarFormat()` accepts PHP `date()` tokens. **Date** tokens are rendered in
 the chosen calendar; **time / timezone** tokens are delegated to Carbon:
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20 14:05')->withCalendar('jalali');
 
-$date->calendarFormat('Y/m/d');            // 1403/01/01
-$date->calendarFormat('j F Y H:i');        // 1 Farvardin 1403 14:05
-$date->calendarFormat('j F Y', 'hijri');   // 10 Ramadan 1445
-$date->calendarFormat('l j F Y', locale: 'fa', localizeDigits: true);
+echo $date->calendarFormat('Y/m/d'), PHP_EOL;  // 1403/01/01
+echo $date->calendarFormat('j F Y H:i'), PHP_EOL;  // 1 Farvardin 1403 14:05
+echo $date->calendarFormat('j F Y', 'hijri'), PHP_EOL;  // 10 Ramadan 1445
+echo $date->calendarFormat('l j F Y', locale: 'fa', localizeDigits: true), PHP_EOL;
 // چهارشنبه ۱ فروردین ۱۴۰۳
 ```
 

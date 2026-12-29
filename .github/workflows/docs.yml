@@ -9,12 +9,14 @@ on:
     branches: [master, docs-rewrite]
     paths:
       - "docs/**"
+      - "src/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/docs.yml"
   pull_request:
     paths:
       - "docs/**"
+      - "src/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/docs.yml"
@@ -41,16 +43,19 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm ci
 
       - name: Build docs
         run: npm run docs:build
         env:
           DOCS_BASE: /boron/
+
+      - name: Run interactive examples in Chrome
+        run: npm run docs:test
 
       - name: Configure Pages
         if: github.event_name != 'pull_request'

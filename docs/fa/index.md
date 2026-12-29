@@ -11,6 +11,9 @@ hero:
   tagline: جلالی/شمسی، هجری و میلادی به‌عنوان جایگزین drop-in برای Carbon — یک‌بار نصب کنید و API کربن را نگه دارید.
   actions:
     - theme: brand
+      text: امتحان آنلاین بورون
+      link: ./playground
+    - theme: alt
       text: شروع کنید
       link: ./quick-start
     - theme: alt

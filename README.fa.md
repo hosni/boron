@@ -5,7 +5,7 @@
 # بورون
 
 [![Tests](https://github.com/hosni/boron/actions/workflows/tests.yml/badge.svg)](https://github.com/hosni/boron/actions/workflows/tests.yml)
-[![Docs](https://readthedocs.org/projects/boron/badge/?version=latest)](https://boron.readthedocs.io/fa/latest/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0f766e)](https://hosni.github.io/boron/fa/)
 [![Latest Version](https://img.shields.io/packagist/v/boron/carbon.svg?label=packagist)](https://packagist.org/packages/boron/carbon)
 [![PHP Version](https://img.shields.io/packagist/php-v/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
 [![Total Downloads](https://img.shields.io/packagist/dt/boron/carbon.svg)](https://packagist.org/packages/boron/carbon)
@@ -14,17 +14,26 @@
 **جایگزین چندتقویمی و drop-in برای [Carbon](https://carbon.nesbot.com/).**
 
 > بورون (B) عنصر **۵** جدول تناوبی است. کربن (C) عنصر **۶**.
-> بورون درست کنار کربن نشسته — کمی سبک‌تر، و تقویم‌های بیشتری می‌شناسد. :)
+> بورون درست کنار کربن نشسته؛ کمی سبک‌تر است و تقویم‌های بیشتری می‌شناسد.
 
-**مستندات:** [فارسی](https://boron.readthedocs.io/fa/latest/) · [English](https://boron.readthedocs.io/en/latest/) · [العربية](https://boron.readthedocs.io/ar/latest/) · [README انگلیسی](README.md)
+<p align="center">
+  <a href="https://hosni.github.io/boron/fa/"><img alt="مستندات فارسی" src="https://img.shields.io/badge/Docs-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-English-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/ar/"><img alt="التوثيق بالعربية" src="https://img.shields.io/badge/Docs-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f766e?style=for-the-badge"></a>
+  <a href="https://hosni.github.io/boron/fa/playground.html"><img alt="آزمایشگاه" src="https://img.shields.io/badge/Playground-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86-115e59?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">README انگلیسی</a>
+</p>
 
 بورون یک **سامانهٔ چندتقویمی** روی Carbon اضافه می‌کند: جلالی (شمسی / هجری شمسی)،
-هجری قمری و میلادی، با تبدیل آزادانه بین آن‌ها. کل قابلیت‌های کربن را دارید —
-اختلاف زمانی، localization، `setTestNow()`، `CarbonInterface` و همه چیز.
+هجری قمری و میلادی، با تبدیل آزادانه بین آن‌ها. کل قابلیت‌های کربن سر جایشان
+می‌مانند: اختلاف زمانی، localization، `setTestNow()`، `CarbonInterface` و بقیهٔ API.
 
 موتور تقویم پورت PHP از طراحی Julian Day Number در
-[shahabyazdi/date-object](https://github.com/shahabyazdi/date-object) است و هر
-تقویم از طریق درایور دوم مبتنی بر افزونهٔ `intl` (ICU) هم در دسترس است.
+[shahabyazdi/date-object](https://github.com/shahabyazdi/date-object) است. هر
+تقویم از طریق درایور دوم مبتنی بر افزونهٔ `intl` مربوط به ICU هم در دسترس است.
 
 ```php
 use Boron\Carbon;
@@ -37,20 +46,65 @@ Carbon::now()->calendarFormat('l j F Y', 'jalali', 'fa', true);
 // چهارشنبه ۱ فروردین ۱۴۰۳
 ```
 
+## فهرست
+
+- [مستندات](#مستندات)
+- [آزمایشگاه](#آزمایشگاه)
+- [خانوادهٔ کلاس‌ها](#خانوادهٔ-کلاسها)
+- [نصب](#نصب)
+- [لاراول](#لاراول)
+- [تقویم‌ها](#تقویمها)
+- [استفاده](#استفاده)
+- [تست](#تست)
+- [سپاس](#سپاس)
+- [مجوز](#مجوز)
+
+## مستندات
+
+مستندات عمومی روی GitHub Pages منتشر می‌شود:
+
+| زبان | مستندات | آزمایشگاه |
+|---|---|---|
+| فارسی | [hosni.github.io/boron/fa](https://hosni.github.io/boron/fa/) | [آزمایشگاه](https://hosni.github.io/boron/fa/playground.html) |
+| English | [hosni.github.io/boron](https://hosni.github.io/boron/) | [Playground](https://hosni.github.io/boron/playground.html) |
+| العربية | [hosni.github.io/boron/ar](https://hosni.github.io/boron/ar/) | [المختبر](https://hosni.github.io/boron/ar/playground.html) |
+
+برای شروع، [شروع سریع](https://hosni.github.io/boron/fa/quick-start.html) یا
+[نصب](https://hosni.github.io/boron/fa/installation.html) را ببینید.
+
+## آزمایشگاه
+
+مستندات می‌تواند PHP را داخل مرورگر اجرا کند. صفحهٔ
+[آزمایشگاه](https://hosni.github.io/boron/fa/playground.html) را باز کنید، مثال را
+تغییر دهید و روی **اجرای کد** بزنید. اجرای اول PHP و بورون را دانلود می‌کند؛
+اجراهای بعدی همان محیط را دوباره به کار می‌گیرند.
+
+در هر صفحهٔ مستندات می‌توانید یک مثال مستقل را با `php run` قابل‌اجرا کنید:
+
+````markdown
+```php run
+use Boron\Carbon;
+
+echo Carbon::parse('2024-03-20')->toJalali(), PHP_EOL;
+```
+````
+
+منطقهٔ زمانی آزمایشگاه UTC است. لاراول و افزونهٔ `intl` در این محیط در دسترس نیستند.
+
 ## خانوادهٔ کلاس‌ها
 
 بورون Carbon را **بازنویسی نمی‌کند**. آن را گسترش می‌دهد:
 
 | کلاس | ارث‌بری از | چه زمانی استفاده کنید |
 |---|---|---|
-| `Boron\Carbon` | `Carbon\Carbon` | تاریخ mutable — `Date::use()` لاراول، Eloquent casts، هر type-hint روی `Carbon\Carbon` |
+| `Boron\Carbon` | `Carbon\Carbon` | تاریخ mutable برای `Date::use()` لاراول، Eloquent casts و هر type-hint روی `Carbon\Carbon` |
 | `Boron\CarbonImmutable` | `Carbon\CarbonImmutable` | تاریخ immutable |
 
 هر دو `Boron\CarbonInterface` را پیاده می‌کنند که **`Carbon\CarbonInterface` را
 گسترش می‌دهد** و API تقویم را اضافه می‌کند.
 
-`toImmutable()` / `toMutable()` داخل خانوادهٔ بورون می‌مانند و هرگز نمونهٔ
-Carbon ساده نشت نمی‌دهند؛ تقویم فعال همراه می‌آید.
+متدهای `toImmutable()` و `toMutable()` داخل خانوادهٔ بورون می‌مانند و هرگز نمونهٔ
+کربن ساده برنمی‌گردانند. تقویم فعال همراه نمونه می‌آید.
 
 ## نصب
 
@@ -58,17 +112,17 @@ Carbon ساده نشت نمی‌دهند؛ تقویم فعال همراه می�
 composer require boron/carbon
 ```
 
-پیش‌نیاز: PHP 8.1+، `nesbot/carbon` ^3.0. افزونهٔ `intl` اختیاری است —
-درایورهای ICU (`*-intl`، `hijri-umalqura`) را باز می‌کند.
+پیش‌نیاز کار PHP 8.1 به بالا و `nesbot/carbon` ^3.0 است. افزونهٔ `intl` اختیاری است و
+درایورهای ICU مثل `*-intl` و `hijri-umalqura` را باز می‌کند.
 
 ## لاراول
 
-**پشتیبانی‌شده: لاراول ۱۱، ۱۲ و ۱۳** — بورون به Carbon 3 نیاز دارد که لاراول از
-`v11.0.0` پشتیبانی می‌کند (`nesbot/carbon: ^2.72.2|^3.0`؛ لاراول ۱۲+ فقط Carbon 3).
+**نسخه‌های پشتیبانی‌شده لاراول ۱۱، ۱۲ و ۱۳ هستند.** بورون به Carbon 3 نیاز دارد که لاراول از
+نسخهٔ `v11.0.0` پشتیبانی می‌کند (`nesbot/carbon: ^2.72.2|^3.0`؛ لاراول ۱۲ به بعد فقط Carbon 3).
 لاراول ۱۰ و پایین‌تر به Carbon 2 قفل‌اند و با بورون سازگار نیستند.
 
 سرویس‌پرووایدر خودکشف می‌شود و `Date::use(\Boron\Carbon::class)` را صدا می‌زند؛
-پس `now()`، `today()`، castهای تاریخ Eloquent و … همگی آگاه از تقویم می‌شوند:
+پس `now()`، `today()`، castهای تاریخ Eloquent و بقیهٔ helperها آگاه از تقویم می‌شوند:
 
 ```php
 use Illuminate\Support\Facades\Date;
@@ -78,21 +132,15 @@ now()->toCalendarDateString('jalali');      // helperها Boron\Carbon برمی�
 User::first()->created_at->calendarFormat('Y/m/d', 'jalali');
 ```
 
-castهای `datetime` مقدار `Boron\Carbon` و `immutable_datetime` مقدار
-`Boron\CarbonImmutable` می‌دهند؛ سریال‌سازی JSON مدل‌ها قالب استاندارد ISO
-لاراول را نگه می‌دارد. همهٔ این‌ها با سوئیت یکپارچه‌سازی Testbench
-(`tests/Laravel`) پوشش داده شده‌اند.
+برای cast نوع `datetime` مقدار `Boron\Carbon` برمی‌گردد و برای cast نوع `immutable_datetime` مقدار `Boron\CarbonImmutable` برمی‌گردد. سریال‌سازی JSON مدل‌ها قالب استاندارد ISO لاراول را نگه می‌دارد. همهٔ این‌ها با سوئیت یکپارچه‌سازی Testbench در مسیر `tests/Laravel` پوشش داده شده‌اند.
 
-بورون خودش را در `php artisan about` هم ثبت می‌کند (نسخه، درایورهای فعال، وضعیت ICU).
+بورون خودش را در `php artisan about` هم ثبت می‌کند و نسخه، درایورهای فعال و وضعیت ICU را نشان می‌دهد.
 
-یک [افزونهٔ PHPStan](docs/laravel/phpstan.md) متدهای `Date::*`، `now()` /
-`today()` و attributeهای datetime الکوئنت را تایپ می‌کند تا `toJalali()` و
-بقیه type-check شوند. با `phpstan/extension-installer` خودکار include می‌شود؛
+افزونهٔ [PHPStan](https://hosni.github.io/boron/fa/laravel/phpstan.html) متدهای `Date::*`، `now()`، `today()` و attributeهای datetime الکوئنت را تایپ می‌کند تا `toJalali()` و بقیه type-check شوند. با `phpstan/extension-installer` خودکار include می‌شود؛
 وگرنه `vendor/boron/carbon/extension.neon` را به `includes` در `phpstan.neon`
-اضافه کنید. متدهای تقویم را روی `Illuminate\Support\Carbon::parse()` صدا نزنید —
-`Date::use()` آن کلاس را جایگزین نمی‌کند.
+اضافه کنید. متدهای تقویم را روی `Illuminate\Support\Carbon::parse()` صدا نزنید؛ فراخوانی `Date::use()` آن کلاس را جایگزین نمی‌کند.
 
-برای [اعتبارسنجی تاریخ](docs/fa/laravel/validation.md) می‌توانید تقویم را از قبل مشخص کنید یا از فیلد دیگری بخوانید. بورون این قواعد را در [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) هم مستند می‌کند.
+برای [اعتبارسنجی تاریخ](https://hosni.github.io/boron/fa/laravel/validation.html) می‌توانید تقویم را از قبل مشخص کنید یا از فیلد دیگری بخوانید. بورون این قواعد را در [Scramble](https://scramble.dedoc.co/?utm_source=github.com/hosni/boron&utm_medium=referral&utm_campaign=boron/carbon) هم مستند می‌کند.
 
 ```php
 $request->validate([
@@ -105,15 +153,14 @@ $birthday = $request->boronDate('birthday');
 $startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
 ```
 
-### Laravel Boost (عامل‌های هوش مصنوعی)
+### ابزار Laravel Boost برای عامل‌های هوش مصنوعی
 
 بورون دارایی‌های [Laravel Boost](https://laravel.com/docs/boost) را همراه دارد تا
 عامل‌های AI در پروژه‌های مجهز به Boost خودکار بلد باشند چطور از آن استفاده کنند:
 
-- **Guidelines** (`resources/boost/guidelines/core.blade.php`) — زمینهٔ همیشه روشن
-  که با `php artisan boost:install` در `CLAUDE.md`/`AGENTS.md` بارگذاری می‌شود.
-- **Skill** (`resources/boost/skills/boron-development/SKILL.md`) — مهارت عامل
-  `boron-development` با الگوهای استفاده و دام‌ها.
+- راهنمای **Guidelines** در `resources/boost/guidelines/core.blade.php`: زمینهٔ همیشه روشن
+  که با `php artisan boost:install` در `CLAUDE.md` و `AGENTS.md` بارگذاری می‌شود.
+- مهارت **Skill** در `resources/boost/skills/boron-development/SKILL.md`: مهارت عامل `boron-development` با الگوهای استفاده و دام‌ها.
 
 ## تقویم‌ها
 
@@ -121,22 +168,22 @@ $startsAt = $request->boronDateImmutable('starts_at', timezone: 'Asia/Tehran');
 |---|---|---|---|
 | `gregorian` | `miladi` | حسابی | میلادی پروپتیک |
 | `jalali` | `shamsi` | حسابی | چرخهٔ ۳۳ ساله، هم‌راستا با ICU |
-| `jalali-astronomical` | — | حسابی | جدول نجومی date-object |
-| `hijri` | `islamic`، `arabic` | حسابی | هجری جدولی (مدنی) |
-| `jalali-intl` | - | ICU | نیاز به `ext-intl` |
-| `hijri-intl` | - | ICU | هجری مدنی (ICU) |
-| `hijri-umalqura` | - | ICU | ام‌القرای عربستان |
-| `hijri-astronomical` | - | ICU | ICU `islamic` |
-| `gregorian-intl` | - | ICU | میلادی ICU (پروپتیک اجباری) |
+| `jalali-astronomical` | ندارد | حسابی | جدول نجومی date-object |
+| `hijri` | `islamic`، `arabic` | حسابی | هجری جدولی مدنی |
+| `jalali-intl` | ندارد | ICU | نیاز به `ext-intl` |
+| `hijri-intl` | ندارد | ICU | هجری مدنی ICU |
+| `hijri-umalqura` | ندارد | ICU | ام‌القرای عربستان |
+| `hijri-astronomical` | ندارد | ICU | مقدار `islamic` در ICU |
+| `gregorian-intl` | ندارد | ICU | میلادی ICU با پروپتیک اجباری |
 
 نکات:
 
-- `jalali` حسابی در بازهٔ مدرن روزبه‌روز با ICU یکی است؛ درایور نجومی ممکن است
+- تقویم حسابی `jalali` در بازهٔ مدرن روزبه‌روز با ICU یکی است. درایور نجومی ممکن است
   حول چند سال کبیسهٔ تاریخی یک روز اختلاف داشته باشد (۱۳۰۸/۱۳۰۹، ۱۳۴۱/۱۳۴۲، ۱۴۷۳/۱۴۷۴).
-- تاریخ‌های جدولی `hijri` تقریب *مدنی* هستند و ممکن است ±۱ روز با تقویم‌های
-  مبتنی بر رؤیت فرق کنند؛ برای تقویم سعودی از `hijri-umalqura` استفاده کنید.
-- بازهٔ پشتیبانی: از سال ۱ هر تقویم به بعد (تاریخ‌های میلادی قبل از ۶۲۲ م. در
-  جلالی/هجری قابل بیان نیستند و استثنای بازه پرتاب می‌شود).
+- تاریخ‌های جدولی `hijri` تقریب مدنی هستند و ممکن است یک روز با تقویم‌های
+  مبتنی بر رؤیت فرق کنند. برای تقویم سعودی از `hijri-umalqura` استفاده کنید.
+- بازهٔ پشتیبانی از سال ۱ هر تقویم به بعد است. تاریخ‌های میلادی قبل از ۶۲۲ میلادی در
+  جلالی و هجری قابل بیان نیستند و استثنای بازه پرتاب می‌شود.
 
 ## استفاده
 
@@ -171,7 +218,7 @@ Carbon::fromJalali(1403, 1, 1);                     // 2024-03-20 00:00
 Carbon::fromHijri(1445, 9, 10, 20, 30);             // با زمان
 Carbon::fromCalendar('hijri-umalqura', 1445, 9, 1); // هر تقویم
 Carbon::parseFromCalendar('jalali', '1403/01/01 14:30');
-Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');  // ارقام فارسی OK
+Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');  // ارقام فارسی هم پذیرفته می‌شود
 ```
 
 ### تقویم فعال
@@ -191,11 +238,11 @@ $date->calendarDayOfYear;    // 1
 $date->toCalendarDateString();      // 1403-01-01
 $date->toCalendarDateTimeString();  // 1403-01-01 00:00:00
 
-$date->year;                 // 2024 - getterهای کربن دست‌نخورده
-$date->format('Y-m-d');      // 2024-03-20 - format کربن دست‌نخورده
+$date->year;                 // 2024 و getterهای کربن دست‌نخورده
+$date->format('Y-m-d');      // 2024-03-20 و format کربن دست‌نخورده
 ```
 
-یا سراسری تنظیم کنید (مشترک بین `Carbon` و `CarbonImmutable`):
+یا آن را سراسری تنظیم کنید. این مقدار بین `Carbon` و `CarbonImmutable` مشترک است:
 
 ```php
 Carbon::setDefaultCalendar('jalali');
@@ -206,9 +253,7 @@ Carbon::now()->toCalendarDateString();  // 1405-05-19
 
 ### قالب‌بندی
 
-`calendarFormat()` توکن‌های PHP `date()` را می‌پذیرد. توکن‌های تاریخ
-(`Y y m n d j t L z S F M l D N w`) در تقویم رندر می‌شوند؛ بقیه (زمان،
-timezone، …) به کربن سپرده می‌شود:
+متد `calendarFormat()` توکن‌های PHP `date()` را می‌پذیرد. توکن‌های تاریخ `Y y m n d j t L z S F M l D N w` در تقویم رندر می‌شوند. بقیه، مثل زمان و timezone، به کربن سپرده می‌شود:
 
 ```php
 $date = Carbon::parse('2024-03-20 14:05')->withCalendar('jalali');
@@ -222,7 +267,7 @@ $date->calendarFormat('l j F Y', locale: 'fa', localizeDigits: true);
 
 ### محاسبات آگاه از تقویم
 
-`addMonth()` و مشابه کربن همچنان روی تقویم میلادی کار می‌کنند. برای حساب ماه/سال
+متد `addMonth()` و متدهای مشابه کربن همچنان روی تقویم میلادی کار می‌کنند. برای حساب ماه و سال
 در تقویم فعال:
 
 ```php
@@ -240,8 +285,7 @@ $date->setCalendarDate(1404, 1, 1);           // زمان و timezone را نگ�
 $date->isCalendarLeapYear();                  // بر اساس تقویم فعال
 ```
 
-حساب روز/ساعت/… مستقل از تقویم است — همان `addDays()`، `addHours()`،
-`diffInDays()` کربن را استفاده کنید.
+حساب روز و ساعت مستقل از تقویم است. همان متدهای `addDays()`، `addHours()` و `diffInDays()` کربن را استفاده کنید.
 
 ### تغییرناپذیری
 
@@ -258,8 +302,8 @@ CarbonImmutable::now()->toMutable();     // Boron\Carbon، هرگز Carbon سا�
 
 ### تقویم‌های سفارشی
 
-`Boron\Calendars\CalendarInterface` را پیاده کنید (یا درایور ICU را برای هر کلید
-تقویم ICU دوباره استفاده کنید) و ثبت کنید:
+رابط `Boron\Calendars\CalendarInterface` را پیاده کنید، یا درایور ICU را برای هر کلید
+تقویم ICU دوباره به کار بگیرید، و آن را ثبت کنید:
 
 ```php
 use Boron\CalendarRegistry;
@@ -278,19 +322,17 @@ composer test
 ```
 
 سوئیت شامل تست parity درایور جلالی حسابی در برابر تقویم فارسی ICU برای هر روز
-بین ۱۹۰۰ تا ۲۱۰۰، تست‌های round-trip همهٔ درایورها در ۱۸۰۰–۲۲۰۰، و سوئیت
-یکپارچه‌سازی لاراول روی
-[Orchestra Testbench](https://github.com/orchestral/testbench)
-(facade تاریخ، helperها، Eloquent casts، سریال‌سازی) است.
+بین ۱۹۰۰ تا ۲۱۰۰، تست‌های round-trip همهٔ درایورها در ۱۸۰۰ تا ۲۲۰۰، و سوئیت
+یکپارچه‌سازی لاراول روی [Orchestra Testbench](https://github.com/orchestral/testbench) است. این سوئیت facade تاریخ، helperها، Eloquent casts و سریال‌سازی را پوشش می‌دهد.
 
 ## سپاس
 
-- [حسین حسنی](https://github.com/hosni) — نویسندهٔ بورون.
-- [شهاب یزدی](https://github.com/shahabyazdi) — طراحی موتور تقویم و جدول کبیسهٔ
+- [حسین حسنی](https://github.com/hosni)، نویسندهٔ بورون.
+- [شهاب یزدی](https://github.com/shahabyazdi)، طراحی موتور تقویم و جدول کبیسهٔ
   نجومی فارسی از کتابخانهٔ
   [date-object](https://github.com/shahabyazdi/date-object) او آمده است.
-- [Brian Nesbitt](https://github.com/briannesbitt)، [kylekatarnls](https://github.com/kylekatarnls) و [مشارکت‌کنندگان Carbon](https://github.com/CarbonPHP/carbon/graphs/contributors) برای پایهٔ کربنی که بورون روی آن ساخته شده.
-- [ICU](https://icu.unicode.org/) — پیاده‌سازی مرجع پشت درایورهای `intl`.
+- نام‌های [Brian Nesbitt](https://github.com/briannesbitt)، [kylekatarnls](https://github.com/kylekatarnls) و [مشارکت‌کنندگان Carbon](https://github.com/CarbonPHP/carbon/graphs/contributors) برای پایهٔ کربنی که بورون روی آن ساخته شده.
+- پروژهٔ [ICU](https://icu.unicode.org/)، پیاده‌سازی مرجع پشت درایورهای `intl`.
 
 ## مجوز
 

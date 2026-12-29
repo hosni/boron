@@ -19,6 +19,7 @@ export const en: LocaleDefinition = {
   sidebar: {
     gettingStarted: 'Getting started',
     installation: 'Installation',
+    playground: 'Playground',
     quickStart: 'Quick start',
     mentalModel: 'Mental model',
     comparison: 'Comparison',

@@ -5,14 +5,16 @@ description: Use Boron\CarbonImmutable for calendar-aware immutable dates. toMut
 
 # Immutability
 
-```php
+```php run
 use Boron\Carbon;
 use Boron\CarbonImmutable;
 
 $date = CarbonImmutable::now()->withCalendar('jalali');
 $next = $date->addDay(); // new instance; $date unchanged
 
-$next->getCalendar()->getName(); // jalali — calendar survives modifications
+echo $date->toCalendarDateString(), PHP_EOL;
+echo $next->toCalendarDateString(), PHP_EOL;
+echo $next->getCalendar()->getName(), PHP_EOL;  // jalali — calendar survives modifications
 ```
 
 ## Conversions never leak plain Carbon

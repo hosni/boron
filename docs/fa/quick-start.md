@@ -7,24 +7,24 @@ description: تبدیل میلادی به جلالی یا هجری، پارس ر
 
 ## تبدیل، ساخت، قالب
 
-```php
+```php run
 use Boron\Carbon;
 
 // میلادی ← جلالی / هجری
 $date = Carbon::parse('2024-03-20 15:30', 'Asia/Tehran');
-$date->toJalali();   // CalendarDate 1403-01-01
-$date->toHijri();    // CalendarDate 1445-09-10
+echo $date->toJalali(), PHP_EOL;  // CalendarDate 1403-01-01
+echo $date->toHijri(), PHP_EOL;  // CalendarDate 1445-09-10
 
 // ساخت از تاریخ تقویمی
-Carbon::fromJalali(1403, 1, 1);                 // 2024-03-20 00:00
-Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱'); // رقم فارسی مجاز است
+echo Carbon::fromJalali(1403, 1, 1)->toDateTimeString(), PHP_EOL;  // 2024-03-20 00:00
+echo Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱')->toDateTimeString(), PHP_EOL;  // رقم فارسی مجاز است
 
 // قالب برای نمایش
-$date->calendarFormat('j F Y', 'jalali', 'fa', true);
+echo $date->calendarFormat('j F Y', 'jalali', 'fa', true), PHP_EOL;
 // ۱ فروردین ۱۴۰۳
 
 // جمع ماه تقویمی (روز به آخرین روز معتبر محدود می‌شود)
-Carbon::fromJalali(1403, 6, 31)->addCalendarMonths(1);
+echo Carbon::fromJalali(1403, 6, 31)->addCalendarMonths(1)->toCalendarDateString(), PHP_EOL;
 // 1403-07-30
 ```
 

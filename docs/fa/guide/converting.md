@@ -8,16 +8,21 @@ description: تاریخ میلادی Carbon را به CalendarDate جلالی/ش
 هر لحظهٔ `Boron\Carbon` را به تقویم دیگر تصویر کنید. timestamp عوض نمی‌شود؛ یک
 [`CalendarDate`](../api/calendar-date) تغییرناپذیر برای سال/ماه/روز می‌گیرید.
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20 15:30', 'Asia/Tehran');
 
-$date->toJalali();
-$date->toHijri();
-$date->toGregorianDate();
+echo $date->toJalali(), PHP_EOL;
+echo $date->toHijri(), PHP_EOL;
+echo $date->toGregorianDate(), PHP_EOL;
+echo $date->julianDayNumber(), PHP_EOL;
+```
+
+برای تقویم ام‌القری به افزونهٔ `intl` در PHP نیاز دارید.
+
+```php
 $date->toCalendarDate('hijri-umalqura');
-$date->julianDayNumber();
 ```
 
 ## CalendarDate
