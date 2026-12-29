@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { closeSync, copyFileSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { gzipSync } from 'node:zlib'
+import { constants, zstdCompressSync } from 'node:zlib'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 // Keep the docs independent of the developer's Laravel and test dependencies.
@@ -14,16 +14,31 @@ const loader = new URL('./asyncify/php_8_4.js', pkg)
 const { dependencyFilename } = await import(loader.href)
 mkdirSync('generated', { recursive: true })
 copyFileSync(loader, 'generated/loader.js')
-writeFileSync('generated/php.bin', gzipSync(readFileSync(new URL(dependencyFilename)), { level: 9 }))
+const wasm = new URL(dependencyFilename)
+const packed = statSync('generated/php.bin', { throwIfNoEntry: false })
+if (!packed || !isZstd('generated/php.bin') || packed.mtimeMs < Math.max(statSync(wasm).mtimeMs, statSync(import.meta.filename).mtimeMs)) {
+  writeFileSync('generated/php.bin', compress(readFileSync(wasm)))
+}
 
-const files = {}
-for (const [dir, target] of [['../../../src', 'src'], ['vendor', 'vendor']]) {
-  for (const name of readdirSync(dir, { recursive: true }).sort()) {
-    if (name.endsWith('.php') || name.endsWith('LICENSE')) {
-      files[`/app/${target}/${name.replaceAll('\\', '/')}`] = readFileSync(`${dir}/${name}`, 'utf8')
-    }
+const archive = execFileSync('php', ['pack.php', fileURLToPath(new URL('./LICENSE', pkg)), fileURLToPath(new URL('../LICENSE', import.meta.resolve('fzstd')))], { maxBuffer: 16 * 1024 * 1024 })
+writeFileSync('generated/app.bin', compress(archive))
+
+function isZstd(path) {
+  const fd = openSync(path, 'r')
+  try {
+    const magic = Buffer.alloc(4)
+    return readSync(fd, magic, 0, 4, 0) === 4 && magic.equals(Buffer.from([0x28, 0xb5, 0x2f, 0xfd]))
+  } finally {
+    closeSync(fd)
   }
 }
-files['/app/LICENSE'] = readFileSync('../../../LICENSE', 'utf8')
-files['/app/PHP-WASM-LICENSE'] = readFileSync(new URL('./LICENSE', pkg), 'utf8')
-writeFileSync('generated/app.bin', gzipSync(JSON.stringify(files), { level: 9 }))
+
+// Keep the streaming decoder's history window small (2 MiB), even on mobile.
+function compress(bytes) {
+  return zstdCompressSync(bytes, {
+    params: {
+      [constants.ZSTD_c_compressionLevel]: 19,
+      [constants.ZSTD_c_windowLog]: 21,
+    },
+  })
+}

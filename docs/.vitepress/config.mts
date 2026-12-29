@@ -42,7 +42,7 @@ export default defineConfig({
     optimizeDeps: {
       include: [
         '@codemirror/commands', '@codemirror/lang-php', '@codemirror/language',
-        '@codemirror/state', '@codemirror/view', '@lezer/highlight', '@php-wasm/universal',
+        '@codemirror/state', '@codemirror/view', '@lezer/highlight', '@php-wasm/universal', 'fzstd',
       ],
     },
     publicDir: fileURLToPath(new URL('../public', import.meta.url)),

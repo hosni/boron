@@ -1,12 +1,21 @@
 import { loadPHPRuntime, PHP, setPhpIniEntries } from '@php-wasm/universal'
-import loaderURL from './generated/loader.js?url'
+import { Decompress } from 'fzstd'
+import * as loader from './generated/loader.js'
 import binary from './generated/php.bin?url'
 import archive from './generated/app.bin?url'
 
 async function decompress(url: string, type: string) {
   const response = await fetch(url)
   if (!response.ok || !response.body) throw new Error('Missing playground asset')
-  return new Response(response.body.pipeThrough(new DecompressionStream('gzip')), {
+  let decoder: Decompress
+  const stream = new TransformStream<Uint8Array, Uint8Array>({
+    start(controller) {
+      decoder = new Decompress(chunk => { if (chunk.length) controller.enqueue(chunk) })
+    },
+    transform(chunk) { decoder.push(chunk) },
+    flush() { decoder.push(new Uint8Array(), true) },
+  })
+  return new Response(response.body.pipeThrough(stream), {
     headers: { 'Content-Type': type },
   })
 }
@@ -17,8 +26,7 @@ export interface Assets {
 }
 
 async function execute(source: string, assets?: Assets) {
-  const [loader, module, files] = await Promise.all([
-    import(/* @vite-ignore */ loaderURL),
+  const [module, files] = await Promise.all([
     assets?.module ?? WebAssembly.compileStreaming(decompress(binary, 'application/wasm')),
     assets?.files ?? decompress(archive, 'application/json').then(response => response.json() as Promise<Assets['files']>),
   ])

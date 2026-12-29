@@ -3,7 +3,13 @@
     "license": "MIT",
     "type": "project",
     "require": {
+        "php": "^8.3",
+        "ext-mbstring": "*",
         "nesbot/carbon": "^3.0"
+    },
+    "replace": {
+        "symfony/polyfill-php83": "^1.28",
+        "symfony/polyfill-mbstring": "^1.0"
     },
     "config": {
         "platform": { "php": "8.3.0" },
