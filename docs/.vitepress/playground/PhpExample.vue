@@ -39,7 +39,9 @@ onMounted(async () => {
 })
 
 // Keep compiled assets across example changes, but discard the previous run and undo history.
-watch(() => props.initial, source => {
+// Leave the editor alone if the visitor has already changed the generated example.
+watch(() => props.initial, (source, previous) => {
+  if (previous !== undefined && code.value !== previous && code.value !== source) return
   finish()
   code.value = source
   copied.value = false

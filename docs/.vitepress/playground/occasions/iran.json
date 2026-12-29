@@ -12,9 +12,9 @@
       "ar": "النوروز"
     },
     "description": {
-      "en": "The first day of Farvardin opens the Jalali year. Try changing the year to see when it falls in March.",
-      "fa": "سال خورشیدی با یکم فروردین شروع می‌شود. سال را تغییر دهید و ببینید نوروز چندم مارس است.",
-      "ar": "تبدأ السنة الشمسية في الأول من فروردين. غيّر السنة لترى في أي يوم من مارس يقع النوروز."
+      "en": "A new year begins with spring in the Persian calendar.",
+      "fa": "سال نو با بهار در تقویم ایرانی آغاز می‌شود.",
+      "ar": "تبدأ سنة جديدة مع الربيع في التقويم الفارسي."
     }
   },
   {
@@ -22,11 +22,16 @@
     "calendar": "jalali",
     "month": 1,
     "day": 13,
-    "emoji": "🌳",
+    "emoji": "🌿",
     "name": {
       "en": "Sizdah Bedar",
       "fa": "سیزده‌بدر",
-      "ar": "يوم الطبيعة في إيران"
+      "ar": "سيزده‌بدر"
+    },
+    "description": {
+      "en": "The thirteenth day of Nowruz, traditionally spent outdoors.",
+      "fa": "روز سیزدهم نوروز که معمولاً در فضای باز می‌گذرد.",
+      "ar": "اليوم الثالث عشر من النوروز، ويُقضى عادة في الهواء الطلق."
     }
   },
   {
@@ -39,6 +44,11 @@
       "en": "Persian Gulf Day",
       "fa": "روز ملی خلیج فارس",
       "ar": "يوم الخليج الفارسي"
+    },
+    "description": {
+      "en": "Celebrating the Persian Gulf and its historical name.",
+      "fa": "بزرگداشت خلیج فارس و نام تاریخی آن.",
+      "ar": "الاحتفاء بالخليج الفارسي وباسمه التاريخي."
     }
   },
   {
@@ -53,9 +63,9 @@
       "ar": "يوم اللغة الفارسية وذكرى الفردوسي"
     },
     "description": {
-      "en": "Ferdowsi, the Iranian poet of the Shahnameh, wrote “I suffered much in these thirty years; I revived the Persians with this Persian.”",
-      "fa": "فردوسی، شاعر ایرانی شاهنامه، سروده است: «بسی رنج بردم در این سال سی / عجم زنده کردم بدین پارسی».",
-      "ar": "الفردوسي، شاعر الشاهنامه الإيراني، قال إنه أحيا الفرس بهذه الفارسية."
+      "en": "Honoring the poet who helped preserve the Persian language. Ferdowsi wrote: “I suffered much in these thirty years; I revived the Persians with this Persian.”",
+      "fa": "بزرگداشت شاعری که زبان فارسی را زنده نگه داشت. فردوسی سروده است: «بسی رنج بردم در این سال سی / عجم زنده کردم بدین پارسی».",
+      "ar": "تكريم الشاعر الذي ساعد على حفظ اللغة الفارسية. قال الفردوسي إنه أحيا الفرس بهذه الفارسية."
     }
   },
   {
@@ -63,16 +73,16 @@
     "calendar": "jalali",
     "month": 2,
     "day": 28,
-    "emoji": "🌌",
+    "emoji": "🪐",
     "name": {
       "en": "Omar Khayyam Day",
       "fa": "بزرگداشت خیام",
       "ar": "ذكرى عمر الخيام"
     },
     "description": {
-      "en": "Omar Khayyam was an Iranian poet, mathematician, and astronomer from Nishapur. He is not Rumi.",
-      "fa": "خیام شاعر، ریاضی‌دان و اخترشناس ایرانی از نیشابور بود. او با مولانا فرق دارد.",
-      "ar": "كان عمر الخيام شاعرًا ورياضيًا وفلكيًا إيرانيًا من نيسابور. وهو غير الرومي."
+      "en": "Celebrating the Iranian mathematician, astronomer and poet who helped develop the Jalali calendar.",
+      "fa": "بزرگداشت خیام، ریاضی‌دان، اخترشناس و شاعر ایرانی که در شکل‌گیری تقویم جلالی نقش داشت.",
+      "ar": "الاحتفاء بعمر الخيام، الرياضي والفلكي والشاعر الإيراني الذي أسهم في تطوير التقويم الجلالي."
     }
   },
   {
@@ -87,9 +97,9 @@
       "ar": "ليلة يلدا"
     },
     "description": {
-      "en": "Yalda is the last night of autumn, the 30th of Azar. Open Hafez and take a fal.",
-      "fa": "یلدا آخرین شب پاییز، شب سی‌ام آذر است. دیوان حافظ را باز کنید و فال بگیرید.",
-      "ar": "ليلة يلدا هي آخر ليلة من الخريف، في الثلاثين من آذر. افتح ديوان حافظ واستخرج فألًا."
+      "en": "Gather with loved ones, enjoy watermelon and read your fortune from Hafez.",
+      "fa": "با عزیزان جمع شوید، هندوانه بخورید و از دیوان حافظ فال بگیرید.",
+      "ar": "اجتمعوا مع الأحبة، وتناولوا البطيخ، واستخرجوا فألًا من ديوان حافظ."
     }
   },
   {
@@ -106,9 +116,9 @@
       "ar": "تشهارشنبه سوري"
     },
     "description": {
-      "en": "Find the last Wednesday of the Jalali year, then go back one day to Tuesday evening.",
-      "fa": "آخرین چهارشنبهٔ سال خورشیدی را پیدا کنید و یک روز به عقب برگردید. جشن از غروب سه‌شنبه شروع می‌شود.",
-      "ar": "حدّد آخر أربعاء في السنة الشمسية ثم ارجع يومًا واحدًا. يبدأ الاحتفال مساء الثلاثاء."
+      "en": "Find the Tuesday evening before the last Wednesday of the Persian year.",
+      "fa": "غروب سه‌شنبه پیش از آخرین چهارشنبهٔ سال ایرانی را پیدا کنید.",
+      "ar": "اعثر على مساء الثلاثاء السابق لآخر أربعاء في السنة الفارسية."
     }
   },
   {
@@ -123,9 +133,9 @@
       "ar": "يوم الكبيسة في التقويم الجلالي"
     },
     "description": {
-      "en": "Only leap years have a 30th day of Esfand.",
-      "fa": "فقط در سال‌های کبیسه اسفند سی روز دارد.",
-      "ar": "لا يأتي الثلاثون من إسفند إلا في السنوات الكبيسة."
+      "en": "The extra day that extends Esfand to 30 days.",
+      "fa": "روز اضافه‌ای که اسفند را به ۳۰ روز می‌رساند.",
+      "ar": "اليوم الإضافي الذي يجعل إسفند ثلاثين يومًا."
     }
   }
 ]

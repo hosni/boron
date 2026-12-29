@@ -1,52 +1,5 @@
 [
   {
-    "id": "ps752",
-    "calendar": "jalali",
-    "year": 1398,
-    "month": 10,
-    "day": 18,
-    "memorial": true,
-    "emoji": "🕯️",
-    "name": {
-      "en": "In memory of Flight PS752",
-      "fa": "یاد جان‌باختگان پرواز PS752",
-      "ar": "في ذكرى ضحايا الرحلة PS752"
-    },
-    "description": {
-      "en": "Remembering the 176 people killed when Flight PS752 was shot down on January 8, 2020.",
-      "fa": "به یاد ۱۷۶ نفری که در پی شلیک به پرواز PS752 در ۱۸ دی ۱۳۹۸ جان باختند.",
-      "ar": "في ذكرى ١٧٦ شخصًا فقدوا حياتهم في إسقاط الرحلة PS752 في ٨ يناير ٢٠٢٠."
-    }
-  },
-  {
-    "id": "dey-18",
-    "calendar": "jalali",
-    "year": 1404,
-    "month": 10,
-    "day": 18,
-    "memorial": true,
-    "emoji": "🕯️",
-    "name": {
-      "en": "Iran’s protest victims · January 8, 2026",
-      "fa": "یاد جان‌باختگان کشتار ۱۸ دی ۱۴۰۴",
-      "ar": "ضحايا قمع الاحتجاجات في إيران · ٨ يناير ٢٠٢٦"
-    }
-  },
-  {
-    "id": "dey-19",
-    "calendar": "jalali",
-    "year": 1404,
-    "month": 10,
-    "day": 19,
-    "memorial": true,
-    "emoji": "🕯️",
-    "name": {
-      "en": "Iran’s protest victims · January 9, 2026",
-      "fa": "یاد جان‌باختگان کشتار ۱۹ دی ۱۴۰۴",
-      "ar": "ضحايا قمع الاحتجاجات في إيران · ٩ يناير ٢٠٢٦"
-    }
-  },
-  {
     "id": "sanchi-sinking",
     "calendar": "jalali",
     "year": 1396,
@@ -55,14 +8,33 @@
     "memorial": true,
     "emoji": "🕯️",
     "name": {
-      "en": "Sinking of the Sanchi",
-      "fa": "یادبود غرق شدن نفتکش سانچی",
-      "ar": "ذكرى غرق ناقلة سانتشي"
+      "en": "Sanchi Memorial",
+      "fa": "یادبود سانچی",
+      "ar": "ذكرى سانتشي"
     },
     "description": {
-      "en": "The Sanchi collided with another ship on January 6, 2018, and sank on January 14.",
-      "fa": "نفتکش سانچی در ۱۶ دی ۱۳۹۶ برخورد کرد و در ۲۴ دی غرق شد.",
-      "ar": "اصطدمت ناقلة سانتشي بسفينة أخرى في ٦ يناير ٢٠١٨ وغرقت في ١٤ يناير."
+      "en": "In memory of the crew who lost their lives aboard the Sanchi.",
+      "fa": "به یاد خدمه‌ای که در سانچی جان باختند.",
+      "ar": "في ذكرى أفراد الطاقم الذين فقدوا حياتهم على متن سانتشي."
+    }
+  },
+  {
+    "id": "ps752",
+    "calendar": "jalali",
+    "year": 1398,
+    "month": 10,
+    "day": 18,
+    "memorial": true,
+    "emoji": "🕯️",
+    "name": {
+      "en": "Flight PS752 Memorial",
+      "fa": "یادبود پرواز PS752",
+      "ar": "ذكرى الرحلة PS752"
+    },
+    "description": {
+      "en": "In memory of the passengers and crew of Flight PS752.",
+      "fa": "به یاد مسافران و خدمهٔ پرواز PS752.",
+      "ar": "في ذكرى ركاب وطاقم الرحلة PS752."
     }
   },
   {
@@ -72,11 +44,36 @@
     "month": 6,
     "day": 25,
     "memorial": true,
-    "emoji": "🕊️",
+    "emoji": "🖤",
     "name": {
-      "en": "In memory of Mahsa (Zhina) Amini",
-      "fa": "یادبود مهسا (ژینا) امینی",
-      "ar": "في ذكرى مهسا (جينا) أميني"
+      "en": "Mahsa (Jina) Amini",
+      "fa": "مهسا (ژینا) امینی",
+      "ar": "مهسا (جينا) أميني"
+    },
+    "description": {
+      "en": "Remembering Mahsa Jina Amini and the call for Woman, Life, Freedom.",
+      "fa": "یاد مهسا ژینا امینی و فراخوان زن، زندگی، آزادی.",
+      "ar": "في ذكرى مهسا جينا أميني ونداء المرأة والحياة والحرية."
+    }
+  },
+  {
+    "id": "january-2026-memorial",
+    "calendar": "jalali",
+    "year": 1404,
+    "month": 10,
+    "day": 18,
+    "endDay": 19,
+    "memorial": true,
+    "emoji": "🖤",
+    "name": {
+      "en": "In Memory of January 8 and 9, 2026",
+      "fa": "یادبود ۱۸ و ۱۹ دی ۱۴۰۴",
+      "ar": "في ذكرى ٨ و٩ يناير ٢٠٢٦"
+    },
+    "description": {
+      "en": "In memory of those who lost their lives in Iran on January 8 and 9, 2026.\nIn memory of those who were braver than us.",
+      "fa": "به یاد جان‌باختگان ۱۸ و ۱۹ دی ۱۴۰۴ در ایران.\nبه یاد کسانی که از ما شجاع‌تر بودند.",
+      "ar": "في ذكرى من فقدوا حياتهم في إيران يومي ٨ و٩ يناير ٢٠٢٦.\nفي ذكرى من كانوا أشجع منا."
     }
   }
 ]

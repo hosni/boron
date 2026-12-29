@@ -15,8 +15,11 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 
 function validateEvent(array $event): void
 {
-    $allowed = ['id', 'calendar', 'month', 'day', 'dayOfYear', 'lastWeekday', 'offsetDays',
-        'year', 'since', 'memorial', 'featured', 'emoji', 'name', 'description'];
+    $allowed = [
+        'id', 'calendar', 'month', 'day', 'endMonth', 'endDay', 'dayOfYear',
+        'lastWeekday', 'offsetDays', 'nth', 'nthWeekday', 'monthly', 'quiet',
+        'year', 'since', 'memorial', 'featured', 'emoji', 'name', 'description',
+    ];
     if ($unknown = array_diff(array_keys($event), $allowed)) {
         throw new InvalidArgumentException('Unknown fields: '.implode(', ', $unknown));
     }
@@ -27,33 +30,68 @@ function validateEvent(array $event): void
     }
     foreach (LANGUAGES as $lang) {
         foreach (['name', 'description'] as $key) {
-            if ($key === 'description' && !array_key_exists($key, $event)) {
-                continue;
-            }
             if (!is_string($event[$key][$lang] ?? null) || !trim($event[$key][$lang])) {
                 throw new InvalidArgumentException("Missing $key.$lang");
             }
         }
     }
-    foreach (['month' => 12, 'day' => 31, 'dayOfYear' => 366, 'year' => 9999, 'since' => 9999] as $key => $max) {
+    foreach (['month' => 12, 'day' => 31, 'endMonth' => 12, 'endDay' => 31, 'dayOfYear' => 366, 'year' => 9999, 'since' => 9999, 'nth' => 5] as $key => $max) {
         if (array_key_exists($key, $event) && (!is_int($event[$key]) || $event[$key] < 1 || $event[$key] > $max)) {
             throw new InvalidArgumentException("Invalid $key");
+        }
+    }
+    foreach (['featured', 'memorial', 'monthly', 'quiet'] as $key) {
+        if (array_key_exists($key, $event) && !is_bool($event[$key])) {
+            throw new InvalidArgumentException("Expected a boolean for $key");
         }
     }
     if (isset($event['year']) && (!isset($event['month'], $event['day']) || isset($event['since']))) {
         throw new InvalidArgumentException('A fixed year requires month and day and cannot be combined with since');
     }
-    if (count(array_intersect(['day', 'dayOfYear', 'lastWeekday'], array_keys($event))) !== 1
-        || isset($event['dayOfYear']) === isset($event['month'])
-        || (array_key_exists('lastWeekday', $event) && !in_array($event['lastWeekday'], WEEKDAYS, true))
-        || (array_key_exists('offsetDays', $event) && (!isset($event['lastWeekday']) || !is_int($event['offsetDays']) || abs($event['offsetDays']) > 6))) {
-        throw new InvalidArgumentException('Expected month + day, dayOfYear, or month + lastWeekday');
+    if (!empty($event['monthly'])) {
+        if ($event['calendar'] !== 'hijri' || isset($event['year'], $event['month'], $event['day'], $event['dayOfYear'], $event['lastWeekday'], $event['nthWeekday'])) {
+            throw new InvalidArgumentException('A monthly event belongs to the Hijri calendar and has no fixed day rule');
+        }
+
+        return;
     }
-    foreach (['featured', 'memorial'] as $key) {
-        if (array_key_exists($key, $event) && !is_bool($event[$key])) {
-            throw new InvalidArgumentException("Expected a boolean for $key");
+    $rules = (int) isset($event['day']) + (int) isset($event['dayOfYear']) + (int) isset($event['lastWeekday']) + (int) isset($event['nthWeekday']);
+    if ($rules !== 1) {
+        throw new InvalidArgumentException('Expected month + day, dayOfYear, month + lastWeekday, or month + nthWeekday');
+    }
+    if (isset($event['dayOfYear']) && isset($event['month'])) {
+        throw new InvalidArgumentException('dayOfYear cannot be combined with month');
+    }
+    if (!isset($event['dayOfYear']) && !isset($event['month'])) {
+        throw new InvalidArgumentException('This rule requires month');
+    }
+    if (array_key_exists('lastWeekday', $event) && (!isset($event['month']) || !in_array($event['lastWeekday'], WEEKDAYS, true))) {
+        throw new InvalidArgumentException('lastWeekday requires month and an English weekday name');
+    }
+    if (array_key_exists('offsetDays', $event) && (!isset($event['lastWeekday']) || !is_int($event['offsetDays']) || abs($event['offsetDays']) > 6)) {
+        throw new InvalidArgumentException('offsetDays requires lastWeekday and must be between -6 and 6');
+    }
+    if (array_key_exists('nthWeekday', $event) && (!isset($event['month'], $event['nth']) || !in_array($event['nthWeekday'], WEEKDAYS, true))) {
+        throw new InvalidArgumentException('nthWeekday requires month, nth and an English weekday name');
+    }
+    if (isset($event['endDay']) && !isset($event['day'])) {
+        throw new InvalidArgumentException('A date range requires month and day');
+    }
+    if (isset($event['endMonth']) && !isset($event['endDay'])) {
+        throw new InvalidArgumentException('endMonth requires endDay');
+    }
+}
+
+function formatDate(CarbonImmutable $date): array
+{
+    $formatted = [];
+    foreach (CALENDARS as $calendar) {
+        foreach (LANGUAGES as $lang) {
+            $formatted[$calendar][$lang] = $date->calendarFormat('l j F Y', $calendar, $lang, true);
         }
     }
+
+    return ['iso' => $date->toDateString(), 'formatted' => $formatted];
 }
 
 function occurrence(array $event, int $year): ?CarbonImmutable
@@ -73,6 +111,13 @@ function occurrence(array $event, int $year): ?CarbonImmutable
             ->previous(array_search($event['lastWeekday'], WEEKDAYS, true))
             ->addDays($event['offsetDays'] ?? 0);
     }
+    if (isset($event['nthWeekday'])) {
+        $start = CarbonImmutable::fromCalendar($calendar, $year, $event['month'], 1);
+        $weekday = array_search($event['nthWeekday'], WEEKDAYS, true);
+        $first = $start->dayOfWeek === $weekday ? $start : $start->next($weekday);
+
+        return $first->addWeeks($event['nth'] - 1);
+    }
     if (!$calendar->isValidDate($year, $event['month'], $event['day'])) {
         return null; // Skip leap days in common years.
     }
@@ -80,17 +125,63 @@ function occurrence(array $event, int $year): ?CarbonImmutable
     return CarbonImmutable::fromCalendar($calendar, $year, $event['month'], $event['day']);
 }
 
+function rangeEnd(array $event, int $year, CarbonImmutable $start): ?CarbonImmutable
+{
+    if (!isset($event['endDay'])) {
+        return null;
+    }
+    $calendar = CalendarRegistry::get($event['calendar']);
+    $month = $event['endMonth'] ?? $event['month'];
+    if (!$calendar->isValidDate($year, $month, $event['endDay'])) {
+        throw new InvalidArgumentException('Invalid range end');
+    }
+    $end = CarbonImmutable::fromCalendar($calendar, $year, $month, $event['endDay']);
+    if ($end->lt($start)) {
+        throw new InvalidArgumentException('Range end precedes the start');
+    }
+
+    return $end;
+}
+
+function yearWindow(CarbonImmutable $today, string $calendar): array
+{
+    $year = $today->toCalendarDate($calendar)->year;
+
+    return range($year - 2, $year + 20);
+}
+
+function buildMonthly(array $event, CarbonImmutable $today): array
+{
+    $years = yearWindow($today, $event['calendar']);
+    $months = [];
+    $dates = [];
+    foreach ($years as $year) {
+        $months[$year] = [];
+        foreach (range(1, 12) as $month) {
+            $date = CarbonImmutable::fromCalendar($event['calendar'], $year, $month, 1)->endOfCalendarMonth();
+            $entry = formatDate($date) + ['day' => $date->toCalendarDate($event['calendar'])->day];
+            $months[$year][$month] = $entry;
+            $dates[$year.'-'.str_pad((string) $month, 2, '0', STR_PAD_LEFT)] = $entry;
+        }
+    }
+
+    return $event + ['months' => $months, 'dates' => $dates];
+}
+
 function buildEvent(array $event, CarbonImmutable $today): array
 {
     validateEvent($event);
-    $year = $today->toCalendarDate($event['calendar'])->year;
-    $years = range($year - 4, $year + 10);
+    if (!empty($event['monthly'])) {
+        return buildMonthly($event, $today);
+    }
+    $years = yearWindow($today, $event['calendar']);
     $first = $event['year'] ?? $event['since'] ?? null;
     if ($first !== null) {
         $years[] = $first;
     }
     sort($years);
     $dates = [];
+    $windows = [];
     foreach (array_unique($years) as $y) {
         if ($y < ($first ?? 1)) {
             continue;
@@ -99,26 +190,38 @@ function buildEvent(array $event, CarbonImmutable $today): array
         if (!$date) {
             continue;
         }
+        $end = rangeEnd($event, $y, $date);
+        $window = ['start' => $date->toDateString(), 'end' => ($end ?? $date)->toDateString()];
         // Match historical events on anniversaries, but only format the original date.
         if (isset($event['year'])) {
-            $event['anniversaries'][] = $date->toDateString();
+            $event['anniversaries'][] = $window['start'];
+            if ($window['end'] !== $window['start']) {
+                $event['anniversaries'][] = $window['end'];
+            }
+            $windows[] = $window;
             if ($y !== $event['year']) {
                 continue;
             }
         }
-        $formatted = [];
-        foreach (CALENDARS as $calendar) {
-            foreach (LANGUAGES as $lang) {
-                $formatted[$calendar][$lang] = $date->calendarFormat('l j F Y', $calendar, $lang, true);
-            }
+        $entry = formatDate($date);
+        if ($end) {
+            $entry['end'] = $end->toDateString();
+            $entry['endFormatted'] = formatDate($end)['formatted'];
         }
-        $dates[$y] = ['iso' => $date->toDateString(), 'formatted' => $formatted];
+        $dates[$y] = $entry;
+        if (!isset($event['year'])) {
+            $windows[] = $window;
+        }
     }
     if (!$dates || ($first !== null && !isset($dates[$first]))) {
         throw new InvalidArgumentException('No valid date for this rule or its starting year');
     }
+    if (isset($event['anniversaries'])) {
+        $event['anniversaries'] = array_values(array_unique($event['anniversaries']));
+        sort($event['anniversaries']);
+    }
 
-    return $event + ['dates' => $dates];
+    return $event + ['dates' => $dates, 'windows' => $windows];
 }
 
 $today = CarbonImmutable::today();

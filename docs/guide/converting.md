@@ -51,7 +51,7 @@ $jalali->toCarbonImmutable();               // Boron\CarbonImmutable
 
 ## Try a date in three calendars
 
-Choose an occasion. Run the example to see how `calendarFormat()` localizes weekdays and months.
+Choose an occasion. Each example calculates a real date, then shows it in the three calendars.
 
 ```php run occasion
 use Boron\Calendar;

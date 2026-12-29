@@ -1,25 +1,49 @@
+import { exampleCode } from './examples.ts'
+
 export type Language = 'en' | 'fa' | 'ar'
 type Translation = Record<Language, string>
 const calendars = ['gregorian', 'jalali', 'hijri'] as const
-type Calendar = typeof calendars[number]
+export type Calendar = typeof calendars[number]
+
+export interface DatePreview {
+  iso: string
+  end?: string
+  formatted: Record<Calendar, Translation>
+  endFormatted?: Record<Calendar, Translation>
+  day?: number
+}
 
 export interface Occasion {
   id: string
   name: Translation
-  description?: Translation
+  description: Translation
   emoji: string
   calendar: Calendar
   memorial?: boolean
   featured?: boolean
+  quiet?: boolean
+  monthly?: boolean
   year?: number
   anniversaries?: string[]
   since?: number
   month?: number
   day?: number
+  endDay?: number
   dayOfYear?: number
   lastWeekday?: string
+  nth?: number
+  nthWeekday?: string
   offsetDays?: number
-  dates: Record<string, { iso: string, formatted: Record<Calendar, Translation> }>
+  dates: Record<string, DatePreview>
+  months?: Record<string, Record<string, DatePreview>>
+  windows?: { start: string, end: string }[]
+}
+
+export interface QueryState {
+  event: Occasion | null
+  year?: string
+  month?: string
+  invalid?: 'event' | 'year' | 'month'
 }
 
 export function localDay(date: Date) {
@@ -30,30 +54,77 @@ export function localDay(date: Date) {
 // Compare date-only values at UTC midnight so DST never changes the day count.
 const dayNumber = (iso: string) => Date.parse(iso) / 86400000
 
-export function recommendations(events: Occasion[], today: string) {
-  const day = dayNumber(today)
-  const upcoming = events.map(event => {
-    const next = event.anniversaries
-      ? event.anniversaries.find(iso => iso >= today)
-      : Object.values(event.dates).find(date => date.iso >= today)?.iso
-    return { event, days: next ? dayNumber(next) - day : Infinity }
+export function windows(event: Occasion) {
+  if (event.windows?.length) return event.windows
+  if (event.monthly && event.months) {
+    return Object.values(event.months).flatMap(year =>
+      Object.values(year).map(date => ({ start: date.iso, end: date.iso })))
+  }
+  return Object.values(event.dates).map(date => ({ start: date.iso, end: date.end ?? date.iso }))
+}
+
+export function daysUntil(event: Occasion, today: string) {
+  let best = Infinity
+  for (const window of windows(event)) {
+    if (today >= window.start && today <= window.end) return 0
+    if (window.start >= today) best = Math.min(best, dayNumber(window.start) - dayNumber(today))
+  }
+  return best
+}
+
+function unique(picks: { event: Occasion, days: number }[]) {
+  const seen = new Set<string>()
+  return picks.filter(pick => {
+    if (seen.has(pick.event.id)) return false
+    seen.add(pick.event.id)
+    return true
   })
-  // Give memorials precedence and prefer annual festivals over historical anniversaries.
-  const rank = (event: Occasion) => event.memorial ? 0 : event.year ? 2 : 1
-  upcoming.sort((a, b) => rank(a.event) - rank(b.event))
-  const matches = upcoming.filter(item => item.days === 0)
-  if (matches.length) return matches
-  const regular = upcoming.filter(item => !item.event.memorial && Number.isFinite(item.days))
-  const nearest = Math.min(...regular.map(item => item.days))
-  if (nearest <= 7) return regular.filter(item => item.days === nearest)
-  // Stable for the whole day, even across different documentation languages.
-  return regular.length ? [regular[Math.abs(day) % regular.length]] : []
+}
+
+export function recommendations(events: Occasion[], today: string, limit = 3) {
+  const ranked = events
+    .map(event => ({ event, days: daysUntil(event, today) }))
+    .filter(item => Number.isFinite(item.days))
+  const meaningful = ranked.filter(item => !item.event.quiet)
+  const nearbyMeaningful = meaningful.some(item => item.days <= 30)
+  const pool = nearbyMeaningful ? meaningful : ranked
+  const byDays = (a: typeof pool[number], b: typeof pool[number]) =>
+    a.days - b.days || Number(!!b.event.memorial) - Number(!!a.event.memorial) || a.event.id.localeCompare(b.event.id)
+  const todayHits = pool.filter(item => item.days === 0).sort(byDays)
+  const upcoming = pool.filter(item => item.days > 0).sort(byDays)
+  return unique([...todayHits, ...upcoming]).slice(0, limit)
+}
+
+export function monthKeys(event: Occasion, year: string) {
+  return Object.keys(event.months?.[year] ?? {})
+}
+
+export function nearestMonth(event: Occasion, today: string, year?: string) {
+  const years = year ? [year] : Object.keys(event.months ?? {})
+  for (const y of years) {
+    for (const month of monthKeys(event, y)) {
+      if ((event.months?.[y][month].iso ?? '') >= today) return { year: y, month }
+    }
+  }
+  const lastYear = years.at(-1) ?? ''
+  return { year: lastYear, month: monthKeys(event, lastYear).at(-1) ?? '1' }
 }
 
 export function exampleYear(event: Occasion, today: string) {
   if (event.year) return String(event.year)
+  if (event.monthly) return nearestMonth(event, today).year
   const years = Object.keys(event.dates)
-  return years.find(year => event.dates[year].iso >= today) ?? years.at(-1)!
+  return years.find(year => (event.dates[year].end ?? event.dates[year].iso) >= today) ?? years.at(-1)!
+}
+
+export function exampleMonth(event: Occasion, today: string, year: string) {
+  if (!event.monthly) return ''
+  return nearestMonth(event, today, year).month
+}
+
+export function previewDate(event: Occasion, year: string, month = '') {
+  if (event.monthly) return event.months?.[year]?.[month]
+  return event.dates[year]
 }
 
 export function calendarOrder(source: Calendar) {
@@ -64,50 +135,55 @@ export function localeOrder(lang: Language): Language[] {
   return [lang, lang === 'en' ? 'fa' : 'en']
 }
 
-const calendarCases = {
-  gregorian: 'Calendar::Gregorian',
-  jalali: 'Calendar::Jalali',
-  hijri: 'Calendar::Hijri',
-}
-
-function dateExpression(event: Occasion, year: string) {
-  const args = [
-    `calendar: ${calendarCases[event.calendar]}`,
-    `year: ${event.year ?? year}`,
-  ]
-  if (event.month) args.push(`month: ${event.month}`)
-  if (event.day) args.push(`day: ${event.day}`)
-  args.push("timezone: 'UTC'")
-  const start = `Carbon::fromCalendar(
-    ${args.join(',\n    ')},
-)`
-  if (event.dayOfYear) return `${start}->addDays(${event.dayOfYear} - 1)`
-  if (!event.lastWeekday) return start
-  const offset = event.offsetDays ?? 0
-  const adjust = offset === -1 ? '\n    ->subDay()' : offset ? `\n    ->addDays(${offset})` : ''
-  return `${start}
-    ->endOfCalendarMonth()
-    ->addDay()
-    ->previous(Carbon::${event.lastWeekday.toUpperCase()})${adjust}`
-}
-
-export function exampleCode(event: Occasion, year: string, lang: Language) {
-  const comment = (text: string) => '// ' + text.replace(/[\r\n]/g, ' ').replaceAll('?>', '')
-  const title = comment(`${event.emoji} ${event.name[lang]}`)
-  const locales = localeOrder(lang)
-  const cases = calendarOrder(event.calendar).map(calendar => calendarCases[calendar])
-  return `use Boron\\Calendar;
-use Boron\\Carbon;
-
-${title}${lang === 'en' ? '\n' + comment(event.name.fa) : ''}
-$date = ${dateExpression(event, year)};
-
-$calendars = [${cases.join(', ')}];
-
-foreach (['${locales.join("', '")}'] as $locale) {
-    foreach ($calendars as $calendar) {
-        echo $date->calendarFormat('l j F Y', $calendar, $locale, true), PHP_EOL;
+export function parsePlaygroundQuery(search: string, events: Occasion[]): QueryState {
+  const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search)
+  const id = params.get('event')
+  if (!id) return { event: null }
+  if (!/^[a-z0-9-]+$/.test(id)) return { event: null, invalid: 'event' }
+  const event = events.find(item => item.id === id) ?? null
+  if (!event) return { event: null, invalid: 'event' }
+  if (event.year) return { event }
+  const yearRaw = params.get('year')
+  const monthRaw = params.get('month')
+  let year: string | undefined
+  let month: string | undefined
+  let invalid: QueryState['invalid']
+  if (yearRaw !== null) {
+    if (!/^\d{1,4}$/.test(yearRaw) || (event.monthly ? !event.months?.[yearRaw] : !event.dates[yearRaw])) {
+      invalid = 'year'
+    } else {
+      year = yearRaw
     }
-    echo PHP_EOL;
-}`
+  }
+  if (event.monthly && monthRaw !== null) {
+    const resolvedYear = year ?? Object.keys(event.months ?? {})[0]
+    const key = String(Number(monthRaw))
+    if (!/^\d{1,2}$/.test(monthRaw) || Number(monthRaw) < 1 || Number(monthRaw) > 12 || !event.months?.[resolvedYear]?.[key]) {
+      invalid = invalid ?? 'month'
+    } else {
+      month = key
+    }
+  }
+  return { event, year, month, invalid }
 }
+
+export function playgroundSearch(href: string, state: { event?: string, year?: string, month?: string } | null) {
+  const url = new URL(href)
+  url.searchParams.delete('event')
+  url.searchParams.delete('year')
+  url.searchParams.delete('month')
+  if (state?.event) {
+    url.searchParams.set('event', state.event)
+    if (state.year) url.searchParams.set('year', state.year)
+    if (state.month) url.searchParams.set('month', state.month)
+  }
+  return url
+}
+
+export function shareState(event: Occasion, year: string, month = '') {
+  if (event.year) return { event: event.id }
+  if (event.monthly) return { event: event.id, year, month }
+  return { event: event.id, year }
+}
+
+export { exampleCode }

@@ -5,7 +5,7 @@ aside: false
 
 # Boron Playground
 
-Pick an occasion to see one date in three calendars. For annual occasions, try a different year. Edit the PHP and run it in your browser. The first run downloads PHP and Boron.
+The playground opens on a nearby occasion for today's date. Choose another occasion, or share the current example with Copy link. Edit the PHP and run it in your browser. The first run downloads PHP and Boron.
 
 ```php run occasion
 use Boron\Calendar;
