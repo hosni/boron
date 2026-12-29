@@ -1,0 +1,127 @@
+[
+  {
+    "id": "new-year",
+    "calendar": "gregorian",
+    "month": 1,
+    "day": 1,
+    "emoji": "🎆",
+    "name": {
+      "en": "New Year’s Day",
+      "fa": "سال نو میلادی",
+      "ar": "رأس السنة الميلادية"
+    }
+  },
+  {
+    "id": "valentines",
+    "calendar": "gregorian",
+    "month": 2,
+    "day": 14,
+    "emoji": "❤️",
+    "name": {
+      "en": "Valentine’s Day",
+      "fa": "ولنتاین",
+      "ar": "عيد الحب"
+    }
+  },
+  {
+    "id": "gregorian-leap-day",
+    "calendar": "gregorian",
+    "month": 2,
+    "day": 29,
+    "emoji": "📅",
+    "name": {
+      "en": "Gregorian Leap Day",
+      "fa": "روز کبیسهٔ میلادی",
+      "ar": "يوم الكبيسة الميلادي"
+    }
+  },
+  {
+    "id": "women",
+    "calendar": "gregorian",
+    "month": 3,
+    "day": 8,
+    "emoji": "💜",
+    "name": {
+      "en": "International Women’s Day",
+      "fa": "روز جهانی زن",
+      "ar": "اليوم العالمي للمرأة"
+    }
+  },
+  {
+    "id": "pi",
+    "calendar": "gregorian",
+    "month": 3,
+    "day": 14,
+    "emoji": "🥧",
+    "name": {
+      "en": "Pi Day",
+      "fa": "روز عدد پی",
+      "ar": "يوم العدد ط"
+    }
+  },
+  {
+    "id": "mirzakhani",
+    "calendar": "gregorian",
+    "month": 5,
+    "day": 12,
+    "emoji": "📐",
+    "name": {
+      "en": "Maryam Mirzakhani Day",
+      "fa": "روز مریم میرزاخانی",
+      "ar": "يوم مريم ميرزاخاني"
+    },
+    "description": {
+      "en": "May 12 is the birthday of mathematician Maryam Mirzakhani.",
+      "fa": "دوازدهم مه زادروز مریم میرزاخانی، ریاضی‌دان ایرانی است.",
+      "ar": "يوافق الثاني عشر من مايو ميلاد عالمة الرياضيات مريم ميرزاخاني."
+    }
+  },
+  {
+    "id": "halloween",
+    "calendar": "gregorian",
+    "month": 10,
+    "day": 31,
+    "emoji": "🎃",
+    "name": {
+      "en": "Halloween",
+      "fa": "هالووین",
+      "ar": "الهالوين"
+    }
+  },
+  {
+    "id": "human-rights",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 10,
+    "emoji": "🕊️",
+    "name": {
+      "en": "Human Rights Day",
+      "fa": "روز حقوق بشر",
+      "ar": "يوم حقوق الإنسان"
+    }
+  },
+  {
+    "id": "christmas",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 25,
+    "emoji": "🎄",
+    "name": {
+      "en": "Christmas",
+      "fa": "کریسمس",
+      "ar": "عيد الميلاد"
+    }
+  },
+  {
+    "id": "new-years-eve",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 31,
+    "emoji": "🥂",
+    "name": {
+      "en": "New Year’s Eve",
+      "fa": "شب سال نو میلادی",
+      "ar": "ليلة رأس السنة الميلادية"
+    }
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ps752",
+    "calendar": "jalali",
+    "year": 1398,
+    "month": 10,
+    "day": 18,
+    "memorial": true,
+    "emoji": "🕯️",
+    "name": {
+      "en": "In memory of Flight PS752",
+      "fa": "یاد جان‌باختگان پرواز PS752",
+      "ar": "في ذكرى ضحايا الرحلة PS752"
+    },
+    "description": {
+      "en": "Remembering the 176 people killed when Flight PS752 was shot down on January 8, 2020.",
+      "fa": "به یاد ۱۷۶ نفری که در پی شلیک به پرواز PS752 در ۱۸ دی ۱۳۹۸ جان باختند.",
+      "ar": "في ذكرى ١٧٦ شخصًا فقدوا حياتهم في إسقاط الرحلة PS752 في ٨ يناير ٢٠٢٠."
+    }
+  },
+  {
+    "id": "dey-18",
+    "calendar": "jalali",
+    "year": 1404,
+    "month": 10,
+    "day": 18,
+    "memorial": true,
+    "emoji": "🕯️",
+    "name": {
+      "en": "Iran’s protest victims · January 8, 2026",
+      "fa": "یاد جان‌باختگان کشتار ۱۸ دی ۱۴۰۴",
+      "ar": "ضحايا قمع الاحتجاجات في إيران · ٨ يناير ٢٠٢٦"
+    }
+  },
+  {
+    "id": "dey-19",
+    "calendar": "jalali",
+    "year": 1404,
+    "month": 10,
+    "day": 19,
+    "memorial": true,
+    "emoji": "🕯️",
+    "name": {
+      "en": "Iran’s protest victims · January 9, 2026",
+      "fa": "یاد جان‌باختگان کشتار ۱۹ دی ۱۴۰۴",
+      "ar": "ضحايا قمع الاحتجاجات في إيران · ٩ يناير ٢٠٢٦"
+    }
+  },
+  {
+    "id": "sanchi-sinking",
+    "calendar": "jalali",
+    "year": 1396,
+    "month": 10,
+    "day": 24,
+    "memorial": true,
+    "emoji": "🕯️",
+    "name": {
+      "en": "Sinking of the Sanchi",
+      "fa": "یادبود غرق شدن نفتکش سانچی",
+      "ar": "ذكرى غرق ناقلة سانتشي"
+    },
+    "description": {
+      "en": "The Sanchi collided with another ship on January 6, 2018, and sank on January 14.",
+      "fa": "نفتکش سانچی در ۱۶ دی ۱۳۹۶ برخورد کرد و در ۲۴ دی غرق شد.",
+      "ar": "اصطدمت ناقلة سانتشي بسفينة أخرى في ٦ يناير ٢٠١٨ وغرقت في ١٤ يناير."
+    }
+  },
+  {
+    "id": "mahsa-amini",
+    "calendar": "jalali",
+    "year": 1401,
+    "month": 6,
+    "day": 25,
+    "memorial": true,
+    "emoji": "🕊️",
+    "name": {
+      "en": "In memory of Mahsa (Zhina) Amini",
+      "fa": "یادبود مهسا (ژینا) امینی",
+      "ar": "في ذكرى مهسا (جينا) أميني"
+    }
+  }
+]

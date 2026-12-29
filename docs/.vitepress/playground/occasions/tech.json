@@ -1,0 +1,80 @@
+[
+  {
+    "id": "unix-epoch",
+    "calendar": "gregorian",
+    "year": 1970,
+    "month": 1,
+    "day": 1,
+    "emoji": "⏱️",
+    "name": {
+      "en": "Unix Epoch",
+      "fa": "مبدأ زمان یونیکس",
+      "ar": "بداية توقيت يونكس"
+    },
+    "description": {
+      "en": "Unix time starts at midnight UTC on January 1, 1970.",
+      "fa": "مبدأ زمان یونیکس نیمه‌شب اول ژانویهٔ ۱۹۷۰ به وقت UTC است.",
+      "ar": "يبدأ توقيت يونكس في منتصف ليل الأول من يناير ١٩٧٠ بالتوقيت العالمي."
+    }
+  },
+  {
+    "id": "web",
+    "calendar": "gregorian",
+    "year": 1993,
+    "month": 4,
+    "day": 30,
+    "emoji": "🌐",
+    "name": {
+      "en": "The Web enters the public domain",
+      "fa": "انتشار عمومی نرم‌افزار وب",
+      "ar": "إتاحة برمجيات الويب للعموم"
+    }
+  },
+  {
+    "id": "php",
+    "calendar": "gregorian",
+    "year": 1995,
+    "month": 6,
+    "day": 8,
+    "emoji": "🐘",
+    "name": {
+      "en": "PHP’s first public release",
+      "fa": "اولین انتشار عمومی PHP",
+      "ar": "أول إصدار عام للغة PHP"
+    }
+  },
+  {
+    "id": "sysadmin",
+    "calendar": "gregorian",
+    "month": 7,
+    "lastWeekday": "Friday",
+    "emoji": "🖥️",
+    "name": {
+      "en": "SysAdmin Day",
+      "fa": "روز مدیر سیستم",
+      "ar": "يوم مسؤول الأنظمة"
+    },
+    "description": {
+      "en": "SysAdmin Day falls on the last Friday of July.",
+      "fa": "روز مدیر سیستم آخرین جمعهٔ ژوئیه است.",
+      "ar": "يصادف يوم مسؤول الأنظمة آخر جمعة من يوليو."
+    }
+  },
+  {
+    "id": "programmers-day",
+    "featured": true,
+    "calendar": "gregorian",
+    "dayOfYear": 256,
+    "emoji": "💻",
+    "name": {
+      "en": "Programmer’s Day",
+      "fa": "روز برنامه‌نویس",
+      "ar": "يوم المبرمج"
+    },
+    "description": {
+      "en": "The 256th day is September 12 in leap years and September 13 otherwise. January 1 already counts as day one.",
+      "fa": "اگر اول ژانویه را روز اول بشماریم، روز شمارهٔ ۲۵۶ در سال‌های کبیسه ۱۲ سپتامبر و در سال‌های عادی ۱۳ سپتامبر است.",
+      "ar": "يوافق اليوم رقم ٢٥٦ يوم ١٢ سبتمبر في السنة الكبيسة و١٣ سبتمبر في السنة العادية. الأول من يناير هو اليوم الأول."
+    }
+  }
+]

@@ -1,0 +1,131 @@
+[
+  {
+    "id": "nowruz",
+    "featured": true,
+    "calendar": "jalali",
+    "month": 1,
+    "day": 1,
+    "emoji": "🌱",
+    "name": {
+      "en": "Nowruz",
+      "fa": "نوروز",
+      "ar": "النوروز"
+    },
+    "description": {
+      "en": "The first day of Farvardin opens the Jalali year. Try changing the year to see when it falls in March.",
+      "fa": "سال خورشیدی با یکم فروردین شروع می‌شود. سال را تغییر دهید و ببینید نوروز چندم مارس است.",
+      "ar": "تبدأ السنة الشمسية في الأول من فروردين. غيّر السنة لترى في أي يوم من مارس يقع النوروز."
+    }
+  },
+  {
+    "id": "nature-day",
+    "calendar": "jalali",
+    "month": 1,
+    "day": 13,
+    "emoji": "🌳",
+    "name": {
+      "en": "Sizdah Bedar",
+      "fa": "سیزده‌بدر",
+      "ar": "يوم الطبيعة في إيران"
+    }
+  },
+  {
+    "id": "persian-gulf",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 10,
+    "emoji": "🌊",
+    "name": {
+      "en": "Persian Gulf Day",
+      "fa": "روز ملی خلیج فارس",
+      "ar": "يوم الخليج الفارسي"
+    }
+  },
+  {
+    "id": "ferdowsi",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 25,
+    "emoji": "📜",
+    "name": {
+      "en": "Persian Language and Ferdowsi Day",
+      "fa": "روز زبان فارسی و بزرگداشت فردوسی",
+      "ar": "يوم اللغة الفارسية وذكرى الفردوسي"
+    },
+    "description": {
+      "en": "Ferdowsi, the Iranian poet of the Shahnameh, wrote “I suffered much in these thirty years; I revived the Persians with this Persian.”",
+      "fa": "فردوسی، شاعر ایرانی شاهنامه، سروده است: «بسی رنج بردم در این سال سی / عجم زنده کردم بدین پارسی».",
+      "ar": "الفردوسي، شاعر الشاهنامه الإيراني، قال إنه أحيا الفرس بهذه الفارسية."
+    }
+  },
+  {
+    "id": "khayyam",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 28,
+    "emoji": "🌌",
+    "name": {
+      "en": "Omar Khayyam Day",
+      "fa": "بزرگداشت خیام",
+      "ar": "ذكرى عمر الخيام"
+    },
+    "description": {
+      "en": "Omar Khayyam was an Iranian poet, mathematician, and astronomer from Nishapur. He is not Rumi.",
+      "fa": "خیام شاعر، ریاضی‌دان و اخترشناس ایرانی از نیشابور بود. او با مولانا فرق دارد.",
+      "ar": "كان عمر الخيام شاعرًا ورياضيًا وفلكيًا إيرانيًا من نيسابور. وهو غير الرومي."
+    }
+  },
+  {
+    "id": "yalda",
+    "calendar": "jalali",
+    "month": 9,
+    "day": 30,
+    "emoji": "🍉",
+    "name": {
+      "en": "Yalda Night",
+      "fa": "شب یلدا",
+      "ar": "ليلة يلدا"
+    },
+    "description": {
+      "en": "Yalda is the last night of autumn, the 30th of Azar. Open Hafez and take a fal.",
+      "fa": "یلدا آخرین شب پاییز، شب سی‌ام آذر است. دیوان حافظ را باز کنید و فال بگیرید.",
+      "ar": "ليلة يلدا هي آخر ليلة من الخريف، في الثلاثين من آذر. افتح ديوان حافظ واستخرج فألًا."
+    }
+  },
+  {
+    "id": "chaharshanbe-suri",
+    "featured": true,
+    "calendar": "jalali",
+    "month": 12,
+    "lastWeekday": "Wednesday",
+    "offsetDays": -1,
+    "emoji": "🔥",
+    "name": {
+      "en": "Chaharshanbe Suri",
+      "fa": "چهارشنبه‌سوری",
+      "ar": "تشهارشنبه سوري"
+    },
+    "description": {
+      "en": "Find the last Wednesday of the Jalali year, then go back one day to Tuesday evening.",
+      "fa": "آخرین چهارشنبهٔ سال خورشیدی را پیدا کنید و یک روز به عقب برگردید. جشن از غروب سه‌شنبه شروع می‌شود.",
+      "ar": "حدّد آخر أربعاء في السنة الشمسية ثم ارجع يومًا واحدًا. يبدأ الاحتفال مساء الثلاثاء."
+    }
+  },
+  {
+    "id": "jalali-leap-day",
+    "calendar": "jalali",
+    "month": 12,
+    "day": 30,
+    "emoji": "📆",
+    "name": {
+      "en": "Jalali Leap Day",
+      "fa": "سی‌ام اسفند",
+      "ar": "يوم الكبيسة في التقويم الجلالي"
+    },
+    "description": {
+      "en": "Only leap years have a 30th day of Esfand.",
+      "fa": "فقط در سال‌های کبیسه اسفند سی روز دارد.",
+      "ar": "لا يأتي الثلاثون من إسفند إلا في السنوات الكبيسة."
+    }
+  }
+]
