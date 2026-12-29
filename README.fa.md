@@ -16,15 +16,14 @@
 > بورون (B) عنصر **۵** جدول تناوبی است. کربن (C) عنصر **۶**.
 > بورون درست کنار کربن نشسته؛ کمی سبک‌تر است و تقویم‌های بیشتری می‌شناسد.
 
-<p align="center">
-  <a href="https://hosni.github.io/boron/fa/"><img alt="مستندات فارسی" src="https://img.shields.io/badge/Docs-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-English-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/ar/"><img alt="التوثيق بالعربية" src="https://img.shields.io/badge/Docs-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/fa/playground.html"><img alt="آزمایشگاه" src="https://img.shields.io/badge/Playground-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86-115e59?style=for-the-badge"></a>
-</p>
-
-<p align="center">
-  <a href="README.md">README انگلیسی</a>
+<p align="center" dir="rtl">
+  <strong>مستندات</strong>&nbsp;&nbsp;
+  <a href="https://hosni.github.io/boron/fa/">فارسی</a> ·
+  <a href="https://hosni.github.io/boron/" dir="ltr">English</a> ·
+  <a href="https://hosni.github.io/boron/ar/">العربية</a>
+  <br>
+  <strong><a href="https://hosni.github.io/boron/fa/playground.html">آزمایشگاه بورون</a></strong> ·
+  <a href="README.md" dir="ltr">Read in English</a>
 </p>
 
 بورون یک **سامانهٔ چندتقویمی** روی Carbon اضافه می‌کند: جلالی (شمسی / هجری شمسی)،

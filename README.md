@@ -18,15 +18,14 @@ Install once, keep the Carbon API, and convert or format at the UI boundary.
 The periodic-table nod next to Carbon is only the name; see
 [Why the name?](https://hosni.github.io/boron/why-the-name.html).
 
-<p align="center">
-  <a href="https://hosni.github.io/boron/"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-English-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/fa/"><img alt="مستندات فارسی" src="https://img.shields.io/badge/Docs-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/ar/"><img alt="التوثيق بالعربية" src="https://img.shields.io/badge/Docs-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-0f766e?style=for-the-badge"></a>
-  <a href="https://hosni.github.io/boron/playground.html"><img alt="Playground" src="https://img.shields.io/badge/Playground-Try%20online-115e59?style=for-the-badge"></a>
-</p>
-
-<p align="center">
-  <a href="README.fa.md">README فارسی</a>
+<p align="center" dir="ltr">
+  <strong>Docs</strong>&nbsp;&nbsp;
+  <a href="https://hosni.github.io/boron/">English</a> ·
+  <a href="https://hosni.github.io/boron/fa/" dir="rtl">فارسی</a> ·
+  <a href="https://hosni.github.io/boron/ar/" dir="rtl">العربية</a>
+  <br>
+  <strong><a href="https://hosni.github.io/boron/playground.html">Try Boron online</a></strong> ·
+  <a href="README.fa.md" dir="rtl">این صفحه به فارسی</a>
 </p>
 
 Boron adds a **multi-calendar system** on top of Carbon: Jalali (Shamsi /
