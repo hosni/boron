@@ -63,6 +63,20 @@ html[dir='rtl'] body {
   font-feature-settings: 'ss01';
 }
 
+/* Native selects often ignore inherited webfonts and fall back to the OS UI font. */
+html[lang='fa-IR'] select,
+html[lang='fa-IR'] option,
+html[lang='fa-IR'] optgroup,
+html[lang='ar'] select,
+html[lang='ar'] option,
+html[lang='ar'] optgroup,
+html[dir='rtl'] select,
+html[dir='rtl'] option,
+html[dir='rtl'] optgroup {
+  font-family: var(--vp-font-family-base);
+  font-feature-settings: 'ss01';
+}
+
 [dir='rtl'] .vp-doc th,
 [dir='rtl'] .vp-doc td {
   text-align: start;

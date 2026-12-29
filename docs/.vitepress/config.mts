@@ -30,9 +30,11 @@ export default defineConfig({
       const fence = md.renderer.rules.fence!
       md.renderer.rules.fence = (tokens, index, ...rest) => {
         const token = tokens[index]
-        if (token.info.trim() !== 'php run') return fence(tokens, index, ...rest)
+        const info = token.info.trim()
+        if (info !== 'php run' && info !== 'php run occasion') return fence(tokens, index, ...rest)
         const source = md.utils.escapeHtml(JSON.stringify(token.content.trimEnd()))
-        return `<PhpExample :initial="${source}" />`
+        const component = info === 'php run occasion' ? 'OccasionExample' : 'PhpExample'
+        return `<${component} :initial="${source}" />`
       }
     },
   },

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "unix-epoch",
+    "calendar": "gregorian",
+    "year": 1970,
+    "month": 1,
+    "day": 1,
+    "emoji": "🐧",
+    "name": {
+      "en": "Unix Epoch",
+      "fa": "مبدأ زمان یونیکس",
+      "ar": "بداية توقيت يونكس"
+    },
+    "description": {
+      "en": "The moment Unix time began counting from zero.",
+      "fa": "لحظه‌ای که شمارش زمان یونیکس از صفر آغاز شد.",
+      "ar": "اللحظة التي بدأ فيها توقيت يونكس العد من الصفر."
+    }
+  },
+  {
+    "id": "web",
+    "calendar": "gregorian",
+    "year": 1993,
+    "month": 4,
+    "day": 30,
+    "emoji": "🌐",
+    "name": {
+      "en": "The Web Enters the Public Domain",
+      "fa": "ورود وب به مالکیت عمومی",
+      "ar": "دخول الويب إلى الملك العام"
+    },
+    "description": {
+      "en": "The day CERN placed the World Wide Web software in the public domain.",
+      "fa": "روزی که سرن نرم‌افزار وب جهان‌گستر را در مالکیت عمومی گذاشت.",
+      "ar": "اليوم الذي وضعت فيه سيرن برمجيات الشبكة العنكبوتية في الملك العام."
+    }
+  },
+  {
+    "id": "php",
+    "calendar": "gregorian",
+    "year": 1995,
+    "month": 6,
+    "day": 8,
+    "emoji": "🐘",
+    "name": {
+      "en": "PHP's First Public Release",
+      "fa": "اولین انتشار عمومی PHP",
+      "ar": "أول إصدار عام للغة PHP"
+    },
+    "description": {
+      "en": "The first public release of the language powering this playground.",
+      "fa": "اولین انتشار عمومی زبانی که این آزمایشگاه را اجرا می‌کند.",
+      "ar": "أول إصدار عام للغة التي تشغّل هذا المختبر."
+    }
+  },
+  {
+    "id": "sysadmin",
+    "calendar": "gregorian",
+    "month": 7,
+    "lastWeekday": "Friday",
+    "emoji": "🖥️",
+    "name": {
+      "en": "System Administrator Appreciation Day",
+      "fa": "روز قدردانی از مدیر سیستم",
+      "ar": "يوم تقدير مسؤولي الأنظمة"
+    },
+    "description": {
+      "en": "Find the last Friday of July and thank your sysadmin.",
+      "fa": "آخرین جمعهٔ ژوئیه را پیدا کنید و از مدیر سیستم تشکر کنید.",
+      "ar": "اعثر على آخر جمعة من يوليو واشكر مسؤول الأنظمة."
+    }
+  },
+  {
+    "id": "programmers-day",
+    "featured": true,
+    "calendar": "gregorian",
+    "dayOfYear": 256,
+    "emoji": "👨‍💻",
+    "name": {
+      "en": "Programmer's Day",
+      "fa": "روز برنامه‌نویس",
+      "ar": "يوم المبرمج"
+    },
+    "description": {
+      "en": "Find the 256th day of the year. That's 2⁸, of course.",
+      "fa": "روز دویست‌وپنجاه‌وششم سال را پیدا کنید. البته که ۲ به توان ۸ است.",
+      "ar": "اعثر على اليوم رقم ٢٥٦ من السنة. إنه ٢ أس ٨ بالطبع."
+    }
+  }
+]

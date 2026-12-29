@@ -41,7 +41,7 @@ export const ar: LocaleDefinition = {
     overview: 'نظرة عامة',
     drivers: 'محركات التقويم',
     project: 'المشروع',
-    publishing: 'نشر المستندات',
+    publishing: 'المستندات',
     author: 'المؤلف',
     whyName: 'لماذا هذا الاسم؟',
     changelog: 'سجل التغييرات',

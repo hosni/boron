@@ -1,0 +1,141 @@
+[
+  {
+    "id": "nowruz",
+    "featured": true,
+    "calendar": "jalali",
+    "month": 1,
+    "day": 1,
+    "emoji": "🌱",
+    "name": {
+      "en": "Nowruz",
+      "fa": "نوروز",
+      "ar": "النوروز"
+    },
+    "description": {
+      "en": "A new year begins with spring in the Persian calendar.",
+      "fa": "سال نو با بهار در تقویم ایرانی آغاز می‌شود.",
+      "ar": "تبدأ سنة جديدة مع الربيع في التقويم الفارسي."
+    }
+  },
+  {
+    "id": "nature-day",
+    "calendar": "jalali",
+    "month": 1,
+    "day": 13,
+    "emoji": "🌿",
+    "name": {
+      "en": "Sizdah Bedar",
+      "fa": "سیزده‌بدر",
+      "ar": "سيزده‌بدر"
+    },
+    "description": {
+      "en": "The thirteenth day of Nowruz, traditionally spent outdoors.",
+      "fa": "روز سیزدهم نوروز که معمولاً در فضای باز می‌گذرد.",
+      "ar": "اليوم الثالث عشر من النوروز، ويُقضى عادة في الهواء الطلق."
+    }
+  },
+  {
+    "id": "persian-gulf",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 10,
+    "emoji": "🌊",
+    "name": {
+      "en": "Persian Gulf Day",
+      "fa": "روز ملی خلیج فارس",
+      "ar": "يوم الخليج الفارسي"
+    },
+    "description": {
+      "en": "Celebrating the Persian Gulf and its historical name.",
+      "fa": "بزرگداشت خلیج فارس و نام تاریخی آن.",
+      "ar": "الاحتفاء بالخليج الفارسي وباسمه التاريخي."
+    }
+  },
+  {
+    "id": "ferdowsi",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 25,
+    "emoji": "📜",
+    "name": {
+      "en": "Persian Language and Ferdowsi Day",
+      "fa": "روز زبان فارسی و بزرگداشت فردوسی",
+      "ar": "يوم اللغة الفارسية وذكرى الفردوسي"
+    },
+    "description": {
+      "en": "Honoring the poet who helped preserve the Persian language. Ferdowsi wrote: “I suffered much in these thirty years; I revived the Persians with this Persian.”",
+      "fa": "بزرگداشت شاعری که زبان فارسی را زنده نگه داشت. فردوسی سروده است: «بسی رنج بردم در این سال سی / عجم زنده کردم بدین پارسی».",
+      "ar": "تكريم الشاعر الذي ساعد على حفظ اللغة الفارسية. قال الفردوسي إنه أحيا الفرس بهذه الفارسية."
+    }
+  },
+  {
+    "id": "khayyam",
+    "calendar": "jalali",
+    "month": 2,
+    "day": 28,
+    "emoji": "🪐",
+    "name": {
+      "en": "Omar Khayyam Day",
+      "fa": "بزرگداشت خیام",
+      "ar": "ذكرى عمر الخيام"
+    },
+    "description": {
+      "en": "Celebrating the Iranian mathematician, astronomer and poet who helped develop the Jalali calendar.",
+      "fa": "بزرگداشت خیام، ریاضی‌دان، اخترشناس و شاعر ایرانی که در شکل‌گیری تقویم جلالی نقش داشت.",
+      "ar": "الاحتفاء بعمر الخيام، الرياضي والفلكي والشاعر الإيراني الذي أسهم في تطوير التقويم الجلالي."
+    }
+  },
+  {
+    "id": "yalda",
+    "calendar": "jalali",
+    "month": 9,
+    "day": 30,
+    "emoji": "🍉",
+    "name": {
+      "en": "Yalda Night",
+      "fa": "شب یلدا",
+      "ar": "ليلة يلدا"
+    },
+    "description": {
+      "en": "Gather with loved ones, enjoy watermelon and read your fortune from Hafez.",
+      "fa": "با عزیزان جمع شوید، هندوانه بخورید و از دیوان حافظ فال بگیرید.",
+      "ar": "اجتمعوا مع الأحبة، وتناولوا البطيخ، واستخرجوا فألًا من ديوان حافظ."
+    }
+  },
+  {
+    "id": "chaharshanbe-suri",
+    "featured": true,
+    "calendar": "jalali",
+    "month": 12,
+    "lastWeekday": "Wednesday",
+    "offsetDays": -1,
+    "emoji": "🔥",
+    "name": {
+      "en": "Chaharshanbe Suri",
+      "fa": "چهارشنبه‌سوری",
+      "ar": "تشهارشنبه سوري"
+    },
+    "description": {
+      "en": "Find the Tuesday evening before the last Wednesday of the Persian year.",
+      "fa": "غروب سه‌شنبه پیش از آخرین چهارشنبهٔ سال ایرانی را پیدا کنید.",
+      "ar": "اعثر على مساء الثلاثاء السابق لآخر أربعاء في السنة الفارسية."
+    }
+  },
+  {
+    "id": "jalali-leap-day",
+    "calendar": "jalali",
+    "month": 12,
+    "day": 30,
+    "emoji": "📆",
+    "name": {
+      "en": "Jalali Leap Day",
+      "fa": "سی‌ام اسفند",
+      "ar": "يوم الكبيسة في التقويم الجلالي"
+    },
+    "description": {
+      "en": "The extra day that extends Esfand to 30 days.",
+      "fa": "روز اضافه‌ای که اسفند را به ۳۰ روز می‌رساند.",
+      "ar": "اليوم الإضافي الذي يجعل إسفند ثلاثين يومًا."
+    }
+  }
+]

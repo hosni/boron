@@ -1,0 +1,224 @@
+[
+  {
+    "id": "new-year",
+    "calendar": "gregorian",
+    "month": 1,
+    "day": 1,
+    "emoji": "🎉",
+    "name": {
+      "en": "New Year's Day",
+      "fa": "سال نو میلادی",
+      "ar": "رأس السنة الميلادية"
+    },
+    "description": {
+      "en": "The first day of the Gregorian year.",
+      "fa": "نخستین روز سال میلادی.",
+      "ar": "اليوم الأول من السنة الميلادية."
+    }
+  },
+  {
+    "id": "valentines",
+    "calendar": "gregorian",
+    "month": 2,
+    "day": 14,
+    "emoji": "💌",
+    "name": {
+      "en": "Valentine's Day",
+      "fa": "ولنتاین",
+      "ar": "عيد الحب"
+    },
+    "description": {
+      "en": "A day to celebrate love and affection.",
+      "fa": "روزی برای جشن گرفتن عشق و مهر.",
+      "ar": "يوم للاحتفاء بالحب والمودة."
+    }
+  },
+  {
+    "id": "gregorian-leap-day",
+    "calendar": "gregorian",
+    "month": 2,
+    "day": 29,
+    "emoji": "🗓️",
+    "name": {
+      "en": "Gregorian Leap Day",
+      "fa": "روز کبیسهٔ میلادی",
+      "ar": "يوم الكبيسة الميلادي"
+    },
+    "description": {
+      "en": "An extra day in February, following the Gregorian leap-year rules.",
+      "fa": "روز اضافه‌ای در فوریه، مطابق قاعدهٔ کبیسهٔ میلادی.",
+      "ar": "يوم إضافي في فبراير وفق قواعد السنة الكبيسة الميلادية."
+    }
+  },
+  {
+    "id": "pi",
+    "calendar": "gregorian",
+    "month": 3,
+    "day": 14,
+    "emoji": "🥧",
+    "name": {
+      "en": "Pi Day",
+      "fa": "روز عدد پی",
+      "ar": "يوم العدد ط"
+    },
+    "description": {
+      "en": "March 14, inspired by the first digits of π.",
+      "fa": "چهاردهم مارس، برگرفته از رقم‌های نخست عدد پی.",
+      "ar": "الرابع عشر من مارس، مستوحى من الأرقام الأولى للعدد ط."
+    }
+  },
+  {
+    "id": "mirzakhani",
+    "calendar": "gregorian",
+    "month": 5,
+    "day": 12,
+    "emoji": "📐",
+    "name": {
+      "en": "Maryam Mirzakhani's Birthday",
+      "fa": "زادروز مریم میرزاخانی",
+      "ar": "ميلاد مريم ميرزاخاني"
+    },
+    "description": {
+      "en": "Remembering the Iranian mathematician and first woman to receive the Fields Medal.",
+      "fa": "یاد ریاضی‌دان ایرانی و نخستین زنی که مدال فیلدز گرفت.",
+      "ar": "في ذكرى عالمة الرياضيات الإيرانية وأول امرأة تنال ميدالية فيلدز."
+    }
+  },
+  {
+    "id": "middle-day",
+    "calendar": "gregorian",
+    "dayOfYear": 183,
+    "emoji": "🌓",
+    "name": {
+      "en": "Middle Day of the Year",
+      "fa": "روز میانی سال",
+      "ar": "اليوم الأوسط من السنة"
+    },
+    "description": {
+      "en": "Halfway through the year. See how leap years shift the calendar.",
+      "fa": "نیمهٔ سال. ببینید سال کبیسه تقویم را چطور جابه‌جا می‌کند.",
+      "ar": "منتصف السنة. انظر كيف تزيح السنة الكبيسة التقويم."
+    }
+  },
+  {
+    "id": "photography",
+    "calendar": "gregorian",
+    "month": 8,
+    "day": 19,
+    "emoji": "📸",
+    "name": {
+      "en": "World Photography Day",
+      "fa": "روز جهانی عکاسی",
+      "ar": "اليوم العالمي للتصوير"
+    },
+    "description": {
+      "en": "Every photograph captures a moment. Every calendar tells it differently.",
+      "fa": "هر عکس یک لحظه را ثبت می‌کند. هر تقویم آن را جور دیگری می‌گوید.",
+      "ar": "كل صورة تلتقط لحظة. وكل تقويم يرويها بطريقة مختلفة."
+    }
+  },
+  {
+    "id": "space-week",
+    "calendar": "gregorian",
+    "month": 10,
+    "day": 4,
+    "endDay": 10,
+    "emoji": "🚀",
+    "name": {
+      "en": "World Space Week",
+      "fa": "هفتهٔ جهانی فضا",
+      "ar": "أسبوع الفضاء العالمي"
+    },
+    "description": {
+      "en": "Seven days celebrating humanity's exploration of the universe.",
+      "fa": "هفت روز برای بزرگداشت کاوش انسان در کیهان.",
+      "ar": "سبعة أيام للاحتفاء باستكشاف البشرية للكون."
+    }
+  },
+  {
+    "id": "halloween",
+    "calendar": "gregorian",
+    "month": 10,
+    "day": 31,
+    "emoji": "🎃",
+    "name": {
+      "en": "Halloween",
+      "fa": "هالووین",
+      "ar": "الهالوين"
+    },
+    "description": {
+      "en": "The last night of October, filled with costumes and pumpkins.",
+      "fa": "آخرین شب اکتبر، با لباس مبدل و کدو.",
+      "ar": "آخر ليلة في أكتوبر، مليئة بالأزياء واليقطين."
+    }
+  },
+  {
+    "id": "philosophy-day",
+    "calendar": "gregorian",
+    "month": 11,
+    "nth": 3,
+    "nthWeekday": "Thursday",
+    "emoji": "🧠",
+    "name": {
+      "en": "World Philosophy Day",
+      "fa": "روز جهانی فلسفه",
+      "ar": "اليوم العالمي للفلسفة"
+    },
+    "description": {
+      "en": "A day to question what we know, including how we measure time.",
+      "fa": "روزی برای پرسیدن از آنچه می‌دانیم، از جمله شیوهٔ سنجش زمان.",
+      "ar": "يوم لمساءلة ما نعرفه، بما في ذلك طريقة قياسنا للزمن."
+    }
+  },
+  {
+    "id": "human-rights",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 10,
+    "emoji": "🕊️",
+    "name": {
+      "en": "Human Rights Day",
+      "fa": "روز حقوق بشر",
+      "ar": "يوم حقوق الإنسان"
+    },
+    "description": {
+      "en": "A reminder that freedom and dignity belong to everyone.",
+      "fa": "یادآوری اینکه آزادی و کرامت حق همگان است.",
+      "ar": "تذكير بأن الحرية والكرامة حق للجميع."
+    }
+  },
+  {
+    "id": "christmas",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 25,
+    "emoji": "🎄",
+    "name": {
+      "en": "Christmas",
+      "fa": "کریسمس",
+      "ar": "عيد الميلاد"
+    },
+    "description": {
+      "en": "December 25, a day of traditions, gatherings and giving.",
+      "fa": "بیست‌وپنجم دسامبر، روز آیین‌ها، دورهمی و هدیه دادن.",
+      "ar": "الخامس والعشرون من ديسمبر، يوم التقاليد والاجتماع والعطاء."
+    }
+  },
+  {
+    "id": "new-years-eve",
+    "calendar": "gregorian",
+    "month": 12,
+    "day": 31,
+    "emoji": "🎆",
+    "name": {
+      "en": "New Year's Eve",
+      "fa": "شب سال نو میلادی",
+      "ar": "ليلة رأس السنة الميلادية"
+    },
+    "description": {
+      "en": "The final day before a new Gregorian year begins.",
+      "fa": "آخرین روز پیش از آغاز سال نو میلادی.",
+      "ar": "اليوم الأخير قبل بدء سنة ميلادية جديدة."
+    }
+  }
+]

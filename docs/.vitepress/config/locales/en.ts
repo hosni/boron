@@ -42,7 +42,7 @@ export const en: LocaleDefinition = {
     overview: 'Overview',
     drivers: 'Calendar drivers',
     project: 'Project',
-    publishing: 'Publishing docs',
+    publishing: 'Docs',
     author: 'Author',
     whyName: 'Why the name?',
     changelog: 'Changelog',

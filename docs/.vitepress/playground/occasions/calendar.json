@@ -1,0 +1,19 @@
+[
+  {
+    "id": "hijri-month-end",
+    "calendar": "hijri",
+    "monthly": true,
+    "quiet": true,
+    "emoji": "🌙",
+    "name": {
+      "en": "Last Day of the Hijri Month",
+      "fa": "آخرین روز ماه قمری",
+      "ar": "آخر يوم من الشهر الهجري"
+    },
+    "description": {
+      "en": "A lunar month can have 29 or 30 days. Let Boron find the last one. This example uses the tabular Hijri calendar, which can differ from observational calendars and Umm al-Qura.",
+      "fa": "ماه قمری ۲۹ یا ۳۰ روز دارد. بگذارید بورون آخرین روز را پیدا کند. این مثال از تقویم هجری جدولی استفاده می‌کند که ممکن است با تقویم‌های رصدی و ام‌القری فرق کند.",
+      "ar": "قد يكون الشهر القمري ٢٩ أو ٣٠ يومًا. دع بورون يجد آخر يوم. يستخدم هذا المثال التقويم الهجري الجدولي، وقد يختلف عن التقاويم الرصدية وأم القرى."
+    }
+  }
+]

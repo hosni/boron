@@ -43,6 +43,33 @@ $jalali->toCarbon('Asia/Tehran');
 ! note
     `(string) $jalali` همیشه `YYYY-MM-DD` در همان تقویم است (رقم لاتین).
 
+## یک تاریخ در سه تقویم
+
+یک مناسبت انتخاب کنید. هر مثال یک تاریخ واقعی را حساب می‌کند و آن را در سه تقویم نشان می‌دهد.
+
+```php run occasion
+use Boron\Calendar;
+use Boron\Carbon;
+
+// 🌱 نوروز
+$date = Carbon::fromCalendar(
+    calendar: Calendar::Jalali,
+    year: 1403,
+    month: 1,
+    day: 1,
+    timezone: 'UTC',
+);
+
+$calendars = [Calendar::Jalali, Calendar::Gregorian, Calendar::Hijri];
+
+foreach (['fa', 'en'] as $locale) {
+    foreach ($calendars as $calendar) {
+        echo $date->calendarFormat('l j F Y', $calendar, $locale, true), PHP_EOL;
+    }
+    echo PHP_EOL;
+}
+```
+
 ## کی تبدیل کنیم؟
 
 | موقعیت | ترجیح |

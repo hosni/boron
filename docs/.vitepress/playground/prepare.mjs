@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { closeSync, copyFileSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs'
+import { basename, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { constants, zstdCompressSync } from 'node:zlib'
 
@@ -13,6 +14,10 @@ const pkg = import.meta.resolve('@php-wasm/web-8-4')
 const loader = new URL('./asyncify/php_8_4.js', pkg)
 const { dependencyFilename } = await import(loader.href)
 mkdirSync('generated', { recursive: true })
+execFileSync('php', ['build-occasions.php'], { stdio: 'inherit' })
+// The WebAssembly artifact lives under a versioned directory, e.g. 8_4_29.
+const phpVersion = basename(dirname(fileURLToPath(dependencyFilename))).replaceAll('_', '.')
+writeFileSync('generated/runtime.json', JSON.stringify({ phpVersion }))
 copyFileSync(loader, 'generated/loader.js')
 const wasm = new URL(dependencyFilename)
 const packed = statSync('generated/php.bin', { throwIfNoEntry: false })
