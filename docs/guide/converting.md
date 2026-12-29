@@ -49,6 +49,34 @@ $jalali->toCarbonImmutable();               // Boron\CarbonImmutable
 `(string) $jalali` is always `YYYY-MM-DD` in that calendar (Latin digits).
 :::
 
+## Try a date in three calendars
+
+Choose an occasion. Run the example to see how `calendarFormat()` localizes weekdays and months.
+
+```php run occasion
+use Boron\Calendar;
+use Boron\Carbon;
+
+// 🌱 Nowruz
+// نوروز
+$date = Carbon::fromCalendar(
+    calendar: Calendar::Jalali,
+    year: 1403,
+    month: 1,
+    day: 1,
+    timezone: 'UTC',
+);
+
+$calendars = [Calendar::Jalali, Calendar::Gregorian, Calendar::Hijri];
+
+foreach (['en', 'fa'] as $locale) {
+    foreach ($calendars as $calendar) {
+        echo $date->calendarFormat('l j F Y', $calendar, $locale, true), PHP_EOL;
+    }
+    echo PHP_EOL;
+}
+```
+
 ## When to convert
 
 | Situation | Prefer |

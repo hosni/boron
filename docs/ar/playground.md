@@ -5,16 +5,29 @@ aside: false
 
 # مختبر بورون
 
-غيّر التاريخ في المثال واضغط على **تشغيل الكود**. يُنزّل المتصفح PHP وبورون عند التشغيل الأول وينفّذ الكود على جهازك.
+اختر مناسبة لعرض تاريخها في ثلاثة تقاويم. يمكنك تغيير السنة للمناسبات السنوية. عدّل الكود وشغّله في متصفحك. يُنزّل المتصفح PHP وبورون عند التشغيل الأول.
 
-```php run
+```php run occasion
+use Boron\Calendar;
 use Boron\Carbon;
 
-$date = Carbon::parse('2024-03-20');
+// 🌱 النوروز
+$date = Carbon::fromCalendar(
+    calendar: Calendar::Jalali,
+    year: 1403,
+    month: 1,
+    day: 1,
+    timezone: 'UTC',
+);
 
-echo $date->toJalali(), PHP_EOL;
-echo $date->toHijri(), PHP_EOL;
-echo $date->calendarFormat('l j F Y', 'hijri', 'ar', true);
+$calendars = [Calendar::Jalali, Calendar::Gregorian, Calendar::Hijri];
+
+foreach (['ar', 'en'] as $locale) {
+    foreach ($calendars as $calendar) {
+        echo $date->calendarFormat('l j F Y', $calendar, $locale, true), PHP_EOL;
+    }
+    echo PHP_EOL;
+}
 ```
 
 جرّب [تحليل الأرقام الفارسية](./guide/creating) أو [إضافة أشهر تقويمية](./guide/arithmetic). يستخدم المختبر توقيت UTC ويعمل بدون Laravel أو إضافة `intl`.
