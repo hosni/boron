@@ -11,6 +11,9 @@ hero:
   tagline: Jalali/Shamsi, Hijri, and Gregorian as a drop-in Carbon replacement — install once, keep the Carbon API.
   actions:
     - theme: brand
+      text: Try Boron online
+      link: ./playground
+    - theme: alt
       text: Get Started
       link: /quick-start
     - theme: alt

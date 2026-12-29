@@ -19,6 +19,7 @@ export const fa: LocaleDefinition = {
   sidebar: {
     gettingStarted: 'شروع کار',
     installation: 'نصب',
+    playground: 'آزمایشگاه',
     quickStart: 'شروع سریع',
     mentalModel: 'مدل ذهنی',
     comparison: 'مقایسه',

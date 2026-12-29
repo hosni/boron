@@ -22,12 +22,12 @@ description: محركات الجلالي والهجري والميلادي وICU
 | `hijri-astronomical` | — | ICU | ICU `islamic` |
 | `gregorian-intl` | — | ICU | ميلادي ICU (استباقي قسرًا) |
 
-```php
+```php run
 use Boron\CalendarRegistry;
 
-CalendarRegistry::names();
-CalendarRegistry::has('jalali');
-CalendarRegistry::get('shamsi');
+echo implode(', ', CalendarRegistry::names()), PHP_EOL;
+echo var_export(CalendarRegistry::has('jalali'), true), PHP_EOL;
+echo CalendarRegistry::get('shamsi')->getName(), PHP_EOL;
 ```
 
 ## اختيار المحرك

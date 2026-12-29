@@ -9,16 +9,21 @@ Take any `Boron\Carbon` instant and project it into another calendar. The
 underlying timestamp does not change — you get an immutable
 [`CalendarDate`](../api/calendar-date) for year/month/day in that system.
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20 15:30', 'Asia/Tehran');
 
-$date->toJalali();                          // CalendarDate: 1403-01-01
-$date->toHijri();                           // CalendarDate: 1445-09-10
-$date->toGregorianDate();                   // CalendarDate: 2024-03-20
+echo $date->toJalali(), PHP_EOL;  // CalendarDate: 1403-01-01
+echo $date->toHijri(), PHP_EOL;  // CalendarDate: 1445-09-10
+echo $date->toGregorianDate(), PHP_EOL;  // CalendarDate: 2024-03-20
+echo $date->julianDayNumber(), PHP_EOL;  // 2460390
+```
+
+For Umm al-Qura, use PHP with the `intl` extension enabled:
+
+```php
 $date->toCalendarDate('hijri-umalqura');    // any registered calendar
-$date->julianDayNumber();                   // 2460390
 ```
 
 ## CalendarDate

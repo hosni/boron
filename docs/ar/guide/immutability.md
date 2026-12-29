@@ -5,13 +5,15 @@ description: استخدم Boron\\CarbonImmutable لتواريخ تقويمية �
 
 # عدم القابلية للتغيير
 
-```php
+```php run
 use Boron\Carbon;
 use Boron\CarbonImmutable;
 
 $date = CarbonImmutable::now()->withCalendar('jalali');
 $next = $date->addDay();
-$next->getCalendar()->getName(); // jalali
+echo $date->toCalendarDateString(), PHP_EOL;
+echo $next->toCalendarDateString(), PHP_EOL;
+echo $next->getCalendar()->getName(), PHP_EOL;  // jalali
 ```
 
 ```php

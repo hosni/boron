@@ -18,6 +18,7 @@ export const ar: LocaleDefinition = {
   sidebar: {
     gettingStarted: 'ابدأ',
     installation: 'التثبيت',
+    playground: 'المختبر',
     quickStart: 'بدء سريع',
     mentalModel: 'الفهم الذهني',
     comparison: 'المقارنة',

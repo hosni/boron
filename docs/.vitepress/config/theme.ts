@@ -22,6 +22,7 @@ export function buildTheme(
   return {
     nav: [
       { text: ui.navGuide, link: `${prefix}/quick-start` },
+      { text: locale.sidebar.playground, link: `${prefix}/playground` },
       { text: ui.navLaravel, link: `${prefix}/laravel/integration` },
       { text: ui.navApi, link: `${prefix}/api/` },
       { text: 'GitHub', link: github },

@@ -22,12 +22,12 @@ description: درایورهای داخلی جلالی، هجری، میلادی 
 | `hijri-astronomical` | — | ICU | ICU `islamic` |
 | `gregorian-intl` | — | ICU | میلادی ICU (اجباراً پیش‌نگر) |
 
-```php
+```php run
 use Boron\CalendarRegistry;
 
-CalendarRegistry::names();
-CalendarRegistry::has('jalali');
-CalendarRegistry::get('shamsi');
+echo implode(', ', CalendarRegistry::names()), PHP_EOL;
+echo var_export(CalendarRegistry::has('jalali'), true), PHP_EOL;
+echo CalendarRegistry::get('shamsi')->getName(), PHP_EOL;
 ```
 
 ## انتخاب درایور

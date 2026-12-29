@@ -10,16 +10,16 @@ getterها و formatterهای Carbon را عوض **نمی‌کند**.
 
 ## برای هر نمونه
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20')->withCalendar('jalali');
 
-$date->calendarYear;             // 1403
-$date->calendarMonth;            // 1
-$date->toCalendarDateString();   // 1403-01-01
-$date->year;                     // 2024
-$date->format('Y-m-d');          // 2024-03-20
+echo $date->calendarYear, PHP_EOL;  // 1403
+echo $date->calendarMonth, PHP_EOL;  // 1
+echo $date->toCalendarDateString(), PHP_EOL;  // 1403-01-01
+echo $date->year, PHP_EOL;  // 2024
+echo $date->format('Y-m-d'), PHP_EOL;  // 2024-03-20
 ```
 
 `withCalendar(null)` override را پاک می‌کند تا دوباره از پیش‌فرض سراسری پیروی کند.

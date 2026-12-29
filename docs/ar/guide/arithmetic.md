@@ -8,12 +8,12 @@ description: أضف شهورًا وسنوات جلالي أو هجري مع ال
 `addMonth()` / `startOfMonth()` في Carbon تعمل على الشهور **الميلادية**. للتقويم
 النشط استخدم الدوال الواعية بالتقويم.
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::fromJalali(1403, 6, 31);
-$date->addCalendarMonths(1);  // 1403-07-30
-Carbon::fromJalali(1403, 12, 30)->addCalendarYears(1);
+echo $date->addCalendarMonths(1)->toCalendarDateString(), PHP_EOL;  // 1403-07-30
+echo Carbon::fromJalali(1403, 12, 30)->addCalendarYears(1)->toCalendarDateString(), PHP_EOL;
 ```
 
 ### الحدود

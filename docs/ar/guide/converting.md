@@ -8,16 +8,21 @@ description: حوّل تواريخ Carbon الميلادية إلى كائنات
 خذ أي لحظة `Boron\Carbon` واعرضها في تقويم آخر. الختم الزمني لا يتغير — تحصل على
 [`CalendarDate`](../api/calendar-date) غير قابل للتغيير للسنة/الشهر/اليوم.
 
-```php
+```php run
 use Boron\Carbon;
 
 $date = Carbon::parse('2024-03-20 15:30', 'Asia/Tehran');
 
-$date->toJalali();
-$date->toHijri();
-$date->toGregorianDate();
+echo $date->toJalali(), PHP_EOL;
+echo $date->toHijri(), PHP_EOL;
+echo $date->toGregorianDate(), PHP_EOL;
+echo $date->julianDayNumber(), PHP_EOL;
+```
+
+يتطلّب تقويم أم القرى تفعيل إضافة `intl` في PHP.
+
+```php
 $date->toCalendarDate('hijri-umalqura');
-$date->julianDayNumber();
 ```
 
 ## CalendarDate

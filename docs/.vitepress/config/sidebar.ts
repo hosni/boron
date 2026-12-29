@@ -10,6 +10,7 @@ export function buildSidebar(prefix: string, labels: SidebarLabels): DefaultThem
       items: [
         { text: labels.installation, link: p('/installation') },
         { text: labels.quickStart, link: p('/quick-start') },
+        { text: labels.playground, link: p('/playground') },
         { text: labels.mentalModel, link: p('/mental-model') },
         { text: labels.comparison, link: p('/comparison') },
       ],

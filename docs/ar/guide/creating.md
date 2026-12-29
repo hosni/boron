@@ -24,10 +24,12 @@ Carbon::fromJalali(1403, 1, 1, 0, 0, 0, 'Asia/Tehran');
 
 `parseFromCalendar()` يقبل `Y/m/d` و`Y-m-d` و`Y.m.d` ووقتًا اختياريًا وأرقامًا فارسية/عربية:
 
-```php
-Carbon::parseFromCalendar('jalali', '1403/01/01');
-Carbon::parseFromCalendar('jalali', '1403-1-1 14:30');
-Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱');
+```php run
+use Boron\Carbon;
+
+echo Carbon::parseFromCalendar('jalali', '1403/01/01')->toDateTimeString(), PHP_EOL;
+echo Carbon::parseFromCalendar('jalali', '1403-1-1 14:30')->toDateTimeString(), PHP_EOL;
+echo Carbon::parseFromCalendar('jalali', '۱۴۰۳/۰۱/۰۱')->toDateTimeString(), PHP_EOL;
 ```
 
 الإدخال السيئ يرمي [`InvalidFormatException`](exceptions).
