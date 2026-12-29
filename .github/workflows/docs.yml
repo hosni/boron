@@ -54,6 +54,9 @@ jobs:
         env:
           DOCS_BASE: /boron/
 
+      - name: Run interactive examples in Chrome
+        run: npm run docs:test
+
       - name: Configure Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5

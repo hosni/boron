@@ -16,6 +16,8 @@ description: نشر وثائق Boron على GitHub Pages وRead the Docs على 
 
 ## المعاينة المحلية
 
+يتطلب البناء Node.js 24 وPHP 8.2 أو أحدث وComposer 2. أعد تشغيل المعاينة بعد تعديل ملفات PHP. استخدم `php run` لتعريف مثال قابل للتشغيل و`echo` لعرض النتيجة.
+
 ```bash
 npm install
 npm run docs:dev

@@ -36,6 +36,8 @@ the site root (see `DOCS_LOCALE` / `READTHEDOCS_LANGUAGE` in
 
 ## Local preview (all languages, GH Pages layout)
 
+Use Node.js 24, PHP 8.2+ and Composer 2. The dev and build commands package the current Boron sources with the locked playground dependencies. Restart the dev command after editing PHP. Mark self-contained examples with `php run` on the opening fence and use `echo` to display results. After building, run `npm run docs:test` with Chrome installed.
+
 ```bash
 npm install
 npm run docs:dev
