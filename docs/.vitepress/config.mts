@@ -25,7 +25,26 @@ const docsRoot = fileURLToPath(new URL('..', import.meta.url))
 export default defineConfig({
   base,
   srcDir: resolveSrcDir(localeMode),
+  markdown: {
+    config(md) {
+      const fence = md.renderer.rules.fence!
+      md.renderer.rules.fence = (tokens, index, ...rest) => {
+        const token = tokens[index]
+        if (token.info.trim() !== 'php run') return fence(tokens, index, ...rest)
+        const source = md.utils.escapeHtml(JSON.stringify(token.content.trimEnd()))
+        return `<PhpExample :initial="${source}" />`
+      }
+    },
+  },
   vite: {
+    worker: { format: 'es' },
+    // Avoid a dev-server reload on the first edit or run of a lazy example.
+    optimizeDeps: {
+      include: [
+        '@codemirror/commands', '@codemirror/lang-php', '@codemirror/language',
+        '@codemirror/state', '@codemirror/view', '@lezer/highlight', '@php-wasm/universal',
+      ],
+    },
     publicDir: fileURLToPath(new URL('../public', import.meta.url)),
     plugins: [serveMachineReadableDocs(localeMode, base, srcExclude)],
   },
