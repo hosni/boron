@@ -1,15 +1,19 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { exampleCode } from './examples.ts'
 import {
-  calendarOrder, daysUntil, exampleCode, exampleMonth, exampleYear, localeOrder,
+  calendarOrder, daysUntil, exampleYear, localeOrder,
   parsePlaygroundQuery, playgroundSearch, recommendations, shareState,
 } from './occasions.ts'
 
 const { events } = JSON.parse(readFileSync(new URL('./generated/occasions.json', import.meta.url)))
 const byId = Object.fromEntries(events.map(event => [event.id, event]))
 
-assert.equal(events.length, 31)
+const catalog = new URL('./occasions/', import.meta.url)
+const ids = readdirSync(catalog).filter(name => name.endsWith('.json'))
+  .flatMap(name => JSON.parse(readFileSync(new URL(name, catalog))).map(event => event.id))
+assert.deepEqual(events.map(event => event.id).sort(), ids.sort())
 assert.equal(byId.women, undefined)
 assert.equal(byId['dey-18'], undefined)
 assert.equal(byId['january-2026-memorial'].endDay, 19)
@@ -45,6 +49,9 @@ assert.equal(daysUntil(range, '2027-10-10'), 0)
 assert.equal(daysUntil(range, '2027-10-11'), Infinity)
 assert.deepEqual(picks([annual, other, third], '2026-12-31'), ['annual', 'other', 'third'])
 assert.equal(exampleYear(memorial, '2027-01-01'), '1998')
+assert.deepEqual(localeOrder('en'), ['en', 'fa'])
+assert.deepEqual(localeOrder('fa'), ['fa', 'en'])
+assert.deepEqual(localeOrder('ar'), ['ar', 'en'])
 assert.deepEqual(calendarOrder('hijri'), ['hijri', 'gregorian', 'jalali'])
 assert.deepEqual(picks([quiet, annual], '2026-12-20'), ['annual'])
 assert.ok(picks([quiet], '2026-06-20').includes('quiet'))
@@ -119,7 +126,7 @@ use Boron\\Calendar;
 use Boron\\Carbon;`]
 const expected = []
 for (const event of events) {
-  const years = event.year ? [String(event.year)] : event.monthly ? Object.keys(event.months).slice(0, 3) : Object.keys(event.dates)
+  const years = event.year ? [String(event.year)] : event.monthly ? Object.keys(event.months) : Object.keys(event.dates)
   for (const year of years) {
     const months = event.monthly ? Object.keys(event.months[year]) : ['']
     for (const month of months) {
@@ -137,7 +144,12 @@ for (const event of events) {
         assert.match(code, /use Boron\\Carbon;/)
         snippets.push(`echo "===== ${event.id} ${year} ${month} ${lang} =====\\n";`)
         snippets.push(code.replace(/^use Boron\\(?:Calendar|Carbon);\n/gm, ''))
-        expected.push({ id: event.id, iso: preview.iso, end: preview.end, lang })
+        const lines = localeOrder(lang).flatMap(locale =>
+          calendarOrder(event.calendar).flatMap(calendar => {
+            const start = preview.formatted[calendar][locale]
+            return preview.endFormatted ? [start, preview.endFormatted[calendar][locale]] : [start]
+          }))
+        expected.push(lines)
       }
     }
   }
@@ -148,9 +160,8 @@ const output = execFileSync('php', [], {
 const blocks = output.split(/^===== /m).slice(1)
 assert.equal(blocks.length, expected.length)
 blocks.forEach((block, i) => {
-  const body = block.slice(block.indexOf('\n') + 1)
-  assert.ok(body.includes(expected[i].iso), `${expected[i].id} ${expected[i].lang} missing ${expected[i].iso}\n${body}`)
-  if (expected[i].end) assert.ok(body.includes(expected[i].end), `${expected[i].id} missing range end ${expected[i].end}`)
+  const [name, ...lines] = block.trim().split('\n')
+  assert.deepEqual(lines.filter(Boolean), expected[i], name)
 })
 
 const coverage = execFileSync('php', ['coverage-occasions.php'], {
@@ -160,5 +171,3 @@ assert.match(coverage, /Schedule matches Boron/)
 assert.match(coverage, /largest gap:/)
 console.log(coverage.trim())
 console.log(`Occasion selection, URL state and ${expected.length} localized PHP examples OK`)
-void exampleMonth
-void localeOrder

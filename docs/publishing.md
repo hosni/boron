@@ -70,7 +70,7 @@ Occasion examples come from the catalog, not from the Markdown fallback.
 1. Add an object to a JSON file in `docs/.vitepress/playground/occasions/`, or add a new `*.json` file with an array of objects.
 2. Give it a stable `id`, an `emoji`, a source `calendar`, and a localized `name` and `description`.
 3. Choose one date rule, such as `month` + `day`, `dayOfYear`, `lastWeekday`, `nthWeekday`, a historical `year`, or `monthly` for the last day of each Hijri month.
-4. Add a matching generator in `docs/.vitepress/playground/examples.ts`. The PHP should calculate the date with Boron or Carbon, not paste a precomputed result.
+4. The date rule generates the PHP example automatically. Edit `docs/.vitepress/playground/examples.ts` only to demonstrate a specific API, such as reading a Unix timestamp.
 5. Rebuild the schedule and run the docs tests.
 
 ```json
@@ -89,16 +89,7 @@ Occasion examples come from the catalog, not from the Markdown fallback.
 }
 ```
 
-```ts
-nowruz: (_event, year) => `$date = Carbon::fromJalali(
-    year: ${year},
-    month: 1,
-    day: 1,
-    timezone: 'UTC',
-);
-
-echo $date->toDateString(), PHP_EOL;`,
-```
+The generated example prints each date in three calendars. English pages show English first, then Persian. Persian and Arabic pages start with the page language and follow it with English.
 
 ```bash
 php docs/.vitepress/playground/build-occasions.php

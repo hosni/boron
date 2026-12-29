@@ -1,5 +1,3 @@
-import { exampleCode } from './examples.ts'
-
 export type Language = 'en' | 'fa' | 'ar'
 type Translation = Record<Language, string>
 const calendars = ['gregorian', 'jalali', 'hijri'] as const
@@ -28,6 +26,7 @@ export interface Occasion {
   since?: number
   month?: number
   day?: number
+  endMonth?: number
   endDay?: number
   dayOfYear?: number
   lastWeekday?: string
@@ -185,5 +184,3 @@ export function shareState(event: Occasion, year: string, month = '') {
   if (event.monthly) return { event: event.id, year, month }
   return { event: event.id, year }
 }
-
-export { exampleCode }

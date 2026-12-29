@@ -41,13 +41,14 @@ try {
   async function checkDates(example = page) {
     const first = (await page.locator('html').getAttribute('lang')).split('-')[0]
     const locales = [first, first === 'en' ? 'fa' : 'en']
+    const expected = []
     for (const lang of locales) {
       const dates = await page.locator(`.dates span[lang="${lang}"]`).allTextContents()
-      assert.ok(dates.length >= 3, 'Each calendar should show a localized date')
+      assert.ok(dates.length === 3 || dates.length === 6)
+      expected.push(dates.map(date => date.trim()).join('\n'))
     }
     const output = await example.locator('.result pre').textContent()
-    const preview = (await page.locator('.dates span[lang="en"]').first().textContent())?.trim()
-    assert.ok(output && preview, 'The example should print a calculated date')
+    assert.equal(output.trim(), expected.join('\n\n'))
   }
 
   await page.goto(origin + base)
@@ -123,12 +124,12 @@ try {
     assert.match(page.url(), /[?&]event=unix-epoch(?:&|$)/)
     assert.doesNotMatch(page.url(), /[?&]year=/)
     const epoch = await copiedCode()
-    assert.match(epoch, /createFromTimestamp\(0/)
+    assert.match(epoch, /createFromTimestamp\(\s*timestamp: 0,/)
     assert.match(epoch, /مبدأ زمان یونیکس/)
     await execute()
     await checkDates()
   }
-  for (const id of ['programmers-day', 'chaharshanbe-suri']) {
+  for (const id of ['new-years-eve', 'programmers-day', 'chaharshanbe-suri', 'space-week']) {
     if (!await picker.locator(`option[value="${id}"]`).count()) continue
     await picker.selectOption(id)
     await years.selectOption({ index: 0 })
@@ -142,6 +143,7 @@ try {
   assert.match(page.url(), /event=hijri-month-end/)
   assert.match(page.url(), /month=8/)
   await execute()
+  await checkDates()
   await page.evaluate(() => {
     navigator.clipboard.writeText = async text => { window.copiedLink = text }
   })
@@ -165,10 +167,14 @@ try {
   assert.match(await picker.evaluate(el => getComputedStyle(el).fontFamily), /Vazirmatn/)
   assert.equal(await years.count(), 0)
   assert.match(await page.locator('.preview').innerText(), /به یاد کسانی که از ما شجاع‌تر بودند/)
+  await execute()
+  await checkDates()
   await page.goto(origin + base + 'ar/playground.html?event=php')
   await editor.waitFor()
   assert.equal(await picker.inputValue(), 'php')
   assert.equal(await years.count(), 0)
+  await execute()
+  await checkDates()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(origin + base + 'playground.html')
   await editor.waitFor()

@@ -68,7 +68,7 @@ echo $date->toDateString(), PHP_EOL;
 1. یک شیء به فایل JSON در `docs/.vitepress/playground/occasions/` اضافه کنید، یا یک فایل `*.json` تازه با آرایه‌ای از این شیءها بسازید.
 2. برای آن `id` پایدار، `emoji`، تقویم مبدأ، و `name` و `description` سه‌زبانه بگذارید.
 3. یکی از قاعده‌های تاریخ را انتخاب کنید؛ مثل `month` و `day`، یا `dayOfYear`، یا `lastWeekday`، یا `nthWeekday`، یا `year` تاریخی، یا `monthly` برای آخرین روز هر ماه قمری.
-4. یک سازندهٔ متناظر در `docs/.vitepress/playground/examples.ts` بنویسید. کد PHP باید تاریخ را با بورون یا Carbon حساب کند، نه اینکه نتیجهٔ ازپیش‌حساب‌شده را بچسباند.
+4. کد PHP به‌طور خودکار از روی قاعدهٔ تاریخ ساخته می‌شود. فقط اگر می‌خواهید روش خاصی مثل خواندن زمان یونیکس را نشان دهید، `docs/.vitepress/playground/examples.ts` را ویرایش کنید.
 5. برنامهٔ تاریخ‌ها را دوباره بسازید و تست مستندات را اجرا کنید.
 
 ```json
@@ -87,16 +87,7 @@ echo $date->toDateString(), PHP_EOL;
 }
 ```
 
-```ts
-nowruz: (_event, year) => `$date = Carbon::fromJalali(
-    year: ${year},
-    month: 1,
-    day: 1,
-    timezone: 'UTC',
-);
-
-echo $date->toDateString(), PHP_EOL;`,
-```
+مثال هر تاریخ را در سه تقویم نشان می‌دهد. در صفحهٔ انگلیسی، خروجی اول انگلیسی و بعد فارسی است. در صفحه‌های فارسی و عربی، تاریخ‌ها ابتدا به زبان صفحه و سپس به انگلیسی چاپ می‌شوند.
 
 ```bash
 php docs/.vitepress/playground/build-occasions.php

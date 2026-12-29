@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
+import { exampleCode } from './examples'
 import PhpExample from './PhpExample.vue'
 import schedule from './generated/occasions.json'
 import {
-  calendarOrder, exampleCode, exampleMonth, exampleYear, localeOrder, localDay,
+  calendarOrder, exampleMonth, exampleYear, localeOrder, localDay,
   parsePlaygroundQuery, playgroundSearch, previewDate, recommendations, shareState,
   type Language, type Occasion,
 } from './occasions'

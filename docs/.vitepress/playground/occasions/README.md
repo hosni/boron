@@ -7,9 +7,11 @@ separate group.
 
 Every occasion needs a stable `id`, an `emoji`, a localized `name` and
 `description`, and a source `calendar` of `gregorian`, `jalali` or `hijri`
-(Boron's tabular calendar). Enter numbers in that calendar. Add a matching
-example in `examples.ts`. The PHP snippet should calculate the date with Boron
-or Carbon instead of pasting a precomputed result.
+(Boron's tabular calendar). Enter numbers in that calendar. The generator in
+`examples.ts` turns the date rule into PHP and prints all three calendars
+in the page language, followed by Persian on English pages or English elsewhere.
+Only add a custom date expression to demonstrate a particular API, such as
+creating the Unix epoch from a timestamp.
 
 Choose one rule.
 

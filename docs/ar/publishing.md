@@ -68,7 +68,7 @@ echo $date->toDateString(), PHP_EOL;
 1. أضف كائنًا إلى ملف JSON في `docs/.vitepress/playground/occasions/`، أو أنشئ ملف `*.json` جديدًا يحتوي مصفوفة من هذه الكائنات.
 2. امنحه `id` ثابتًا و`emoji` وتقويم المصدر و`name` و`description` باللغات الثلاث.
 3. اختر قاعدة تاريخ واحدة، مثل `month` مع `day`، أو `dayOfYear`، أو `lastWeekday`، أو `nthWeekday`، أو `year` تاريخي، أو `monthly` لآخر يوم من كل شهر هجري.
-4. أضف مولّدًا مطابقًا في `docs/.vitepress/playground/examples.ts`. يجب أن يحسب PHP التاريخ بـ Boron أو Carbon، لا أن يلصق نتيجة محسوبة مسبقًا.
+4. تُولّد قاعدة التاريخ مثال PHP تلقائيًا. عدّل `docs/.vitepress/playground/examples.ts` فقط لشرح طريقة محددة، مثل قراءة طابع يونكس الزمني.
 5. أعد بناء جدول التواريخ وشغّل اختبارات التوثيق.
 
 ```json
@@ -87,16 +87,7 @@ echo $date->toDateString(), PHP_EOL;
 }
 ```
 
-```ts
-nowruz: (_event, year) => `$date = Carbon::fromJalali(
-    year: ${year},
-    month: 1,
-    day: 1,
-    timezone: 'UTC',
-);
-
-echo $date->toDateString(), PHP_EOL;`,
-```
+يعرض المثال كل تاريخ بثلاثة تقاويم. في الصفحات الإنجليزية تظهر التواريخ بالإنجليزية ثم بالفارسية. وفي الصفحات الفارسية والعربية تظهر بلغة الصفحة أولًا ثم بالإنجليزية.
 
 ```bash
 php docs/.vitepress/playground/build-occasions.php
