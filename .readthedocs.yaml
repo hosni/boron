@@ -11,7 +11,9 @@ version: 2
 build:
   os: ubuntu-24.04
   tools:
-    nodejs: "20"
+    nodejs: "24"
+  apt_packages:
+    - composer
   jobs:
     install:
       - npm ci
