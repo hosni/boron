@@ -1,9 +1,16 @@
+<script lang="ts">
+import type { Assets } from './worker'
+
+// Editors on the same page can reuse the compiled module and read-only files.
+let assets: Assets | undefined
+</script>
+
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { labels } from './labels'
+import { phpVersion } from './generated/runtime.json'
 import type { createEditor } from './editor'
-import type { Assets } from './worker'
 
 const props = defineProps<{ initial: string }>()
 const { lang } = useData()
@@ -18,7 +25,6 @@ const text = ref('')
 const busy = computed(() => status.value === 'loading' || status.value === 'running')
 let editor: ReturnType<typeof createEditor> | undefined
 let worker: Worker | undefined
-let assets: Assets | undefined
 let timer: number
 let copyTimer: number
 
@@ -30,6 +36,14 @@ onMounted(async () => {
     finish()
   })
   ready.value = true
+})
+
+// Keep compiled assets across example changes, but discard the previous run and undo history.
+watch(() => props.initial, source => {
+  finish()
+  code.value = source
+  copied.value = false
+  editor?.replace(source)
 })
 
 function finish(next?: Status, output = '') {
@@ -96,7 +110,10 @@ onBeforeUnmount(() => {
     <div class="toolbar">
       <span class="hint">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M4 20l5-1L21 7a2.83 2.83 0 0 0-4-4L5 15z"/></svg>
-        {{ t.edit }}
+        <span>
+          {{ t.edit }}
+          <small class="runtime" dir="ltr">PHP {{ phpVersion }}<span> · WebAssembly</span></small>
+        </span>
       </span>
       <button type="button" :title="copied ? t.copied : t.copy" :aria-label="copied ? t.copied : t.copy" @click="copy">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -148,6 +165,8 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid var(--vp-c-divider);
 }
 .hint { margin-inline-end: auto; color: var(--php-string); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.runtime { display: block; font: 12px/1.5 var(--vp-font-family-base); font-feature-settings: normal; color: var(--vp-c-text-2); }
+.hint:dir(rtl) .runtime { text-align: right; }
 svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 button { justify-content: center; min-width: 34px; min-height: 34px; border-radius: 7px; color: var(--vp-c-text-2); }
 button:disabled { opacity: .45; cursor: default; }
@@ -157,6 +176,10 @@ button.run:hover:enabled { background: #115e59; }
 button.stop, button.stop:hover:enabled { background: #ae3636; }
 .source, pre { text-align: left; }
 pre, .source :deep(.cm-scroller) { margin: 0; font: 14px/1.75 var(--vp-font-family-mono); max-height: 440px; overflow: auto; }
+.php-example[data-occasion] > pre, .php-example[data-occasion] .source :deep(.cm-scroller) {
+  max-height: none;
+  line-height: 1.55;
+}
 .source :deep(.cm-content) { padding: 14px 12px; caret-color: var(--vp-c-text-1); }
 .source :deep(.cm-gutters) { background: transparent; color: var(--vp-c-text-2); border-color: var(--vp-c-divider); padding: 0 6px; }
 .source :deep(.cm-focused) { outline: 2px solid var(--vp-c-brand-2); outline-offset: -2px; }
@@ -164,12 +187,12 @@ pre, .source :deep(.cm-scroller) { margin: 0; font: 14px/1.75 var(--vp-font-fami
 pre { padding: 14px 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .result { padding: 12px 18px; font-size: 14px; background: var(--vp-c-bg); border-top: 1px solid var(--vp-c-divider); }
 .result strong { color: var(--php-string); }
-.result pre { padding: 6px 0 0; font-family: var(--vp-font-family-base); white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.result pre { font-feature-settings: normal; padding: 6px 0 0; font-family: var(--vp-font-family-base); white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
 .problem strong { color: var(--vp-c-danger-1); }
 @media (max-width: 540px) {
   .toolbar { flex-wrap: wrap; gap: 3px; padding: 8px; }
   .hint { font-size: 13px; flex: 1; }
-  .hint svg { display: none; }
+  .hint svg, .runtime span { display: none; }
   button.run { padding: 0 9px; }
   pre, .source :deep(.cm-scroller) { font-size: 13px; }
 }

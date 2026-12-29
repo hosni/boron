@@ -13,19 +13,21 @@ const colors = HighlightStyle.define([
 ])
 
 export function createEditor(parent: HTMLElement, doc: string, label: string, onChange: (code: string) => void) {
-  const view = new EditorView({
-    parent, doc,
-    extensions: [
-      phpLanguage.configure({ top: 'Program' }), lineNumbers(), EditorView.lineWrapping, history(), bracketMatching(),
-      syntaxHighlighting(colors), keymap.of([...defaultKeymap, ...historyKeymap]),
-      EditorState.tabSize.of(4),
-      EditorView.contentAttributes.of({ 'aria-label': label, 'aria-keyshortcuts': 'Control+Enter Meta+Enter' }),
-      EditorView.updateListener.of(update => {
-        if (update.docChanged) onChange(update.state.doc.toString())
-      }),
-    ],
-  })
+  const extensions = [
+    phpLanguage.configure({ top: 'Program' }), lineNumbers(), EditorView.lineWrapping, history(), bracketMatching(),
+    syntaxHighlighting(colors), keymap.of([...defaultKeymap, ...historyKeymap]),
+    EditorState.tabSize.of(4),
+    EditorView.contentAttributes.of({ 'aria-label': label, 'aria-keyshortcuts': 'Control+Enter Meta+Enter' }),
+    EditorView.updateListener.of(update => {
+      if (update.docChanged) onChange(update.state.doc.toString())
+    }),
+  ]
+  const view = new EditorView({ parent, doc, extensions })
   return {
+    replace(value: string) {
+      doc = value
+      view.setState(EditorState.create({ doc, extensions }))
+    },
     selectAll() {
       view.focus()
       view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } })
